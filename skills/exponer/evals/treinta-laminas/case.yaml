@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: treinta-laminas
+expected_outcome: |
+  Dice en el primer mensaje que 30 no caben en 8 minutos, propone cuáles quedan y pasa el resto a respaldo

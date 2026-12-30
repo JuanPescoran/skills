@@ -1,0 +1,66 @@
+[
+  {
+    "query": "tengo que exponer esto el jueves, 10 minutos",
+    "should_trigger": true
+  },
+  {
+    "query": "hazme las diapositivas para presentarle la propuesta a mi jefe",
+    "should_trigger": true
+  },
+  {
+    "query": "apóyame con el guion de este ppt",
+    "should_trigger": true
+  },
+  {
+    "query": "¿qué me van a preguntar en la presentación?",
+    "should_trigger": true
+  },
+  {
+    "query": "copia el diseño de esta plantilla y pon mi contenido",
+    "should_trigger": true
+  },
+  {
+    "query": "escríbele a mi jefe que la presentación está lista",
+    "should_trigger": false
+  },
+  {
+    "query": "quiero aprender terraform, tengo una hora",
+    "should_trigger": false
+  },
+  {
+    "query": "investiga si conviene usar NotebookLM",
+    "should_trigger": false
+  },
+  {
+    "query": "pásame este pptx a pdf",
+    "should_trigger": false
+  },
+  {
+    "query": "hazme un informe de tres páginas del avance",
+    "should_trigger": false
+  },
+  {
+    "query": "el sábado sustento el avance del curso, 12 minutos, te dejo la rúbrica",
+    "should_trigger": true
+  },
+  {
+    "query": "tengo 25 láminas y solo 8 minutos, ayúdame a recortar",
+    "should_trigger": true
+  },
+  {
+    "query": "revísame esta ppt, siento que tiene mucho texto",
+    "should_trigger": true
+  },
+  {
+    "query": "¿vale la pena esta propuesta o la dejo?",
+    "should_trigger": false
+  },
+  {
+    "query": "resúmeme esta presentación que me mandaron",
+    "should_trigger": false
+  },
+  {
+    "query": "hazme un gráfico de barras con estos números",
+    "should_trigger": false
+  }
+]

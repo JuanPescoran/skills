@@ -1,0 +1,138 @@
+[
+  {
+    "id": "oficio-1",
+    "afirmacion": "El título de cada lámina es una frase que afirma algo, y debajo va la imagen o el dato que lo prueba",
+    "url": "https://www.ijee.ie/articles/Vol29-6/23_ijee2791ns.pdf",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Garner y Alley, un curso de ingeniería: alguien lo midió y publicó cómo. Con 110 estudiantes, comprensión de 9,39 contra 6,73 sobre 15 frente a láminas con viñetas",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 3, los títulos; y paso 4, «un visual va donde prueba algo»"
+  },
+  {
+    "id": "oficio-2",
+    "afirmacion": "La lámina no repite lo que se dice: poco texto y con otras palabras",
+    "url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2014.00710/pdf",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Fenesi y otros, universidad McMaster: alguien lo midió y publicó cómo. Con 80 estudiantes, en preguntas de aplicar: 63 % cuando se repetía el texto y 76 % con imagen y texto breve",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 4, 25 palabras; y paso 6, «cada idea agrega algo que no se ve»"
+  },
+  {
+    "id": "oficio-3",
+    "afirmacion": "Planear la charla 25 % más corta que el tiempo dado, con una lámina por minuto como mucho, y ensayarla dos veces con reloj",
+    "url": "https://ocw.mit.edu/courses/21g-225-advanced-workshop-in-writing-for-science-and-engineering-els-spring-2016/2f515636bd6541bd45758b5e30a0a69a_MIT21G_225S16_Speaking.pdf",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "Un curso del MIT para hablar en público: está en su manual o en su trabajo",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 2, tres cuartos del tiempo y una lámina por minuto; y paso 8, ensayar dos veces"
+  },
+  {
+    "id": "oficio-4",
+    "afirmacion": "Hablar con notas por ideas, sin memorizar ni leer un texto",
+    "url": "https://ocw.mit.edu/courses/21g-225-advanced-workshop-in-writing-for-science-and-engineering-els-spring-2016/2f515636bd6541bd45758b5e30a0a69a_MIT21G_225S16_Speaking.pdf",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "El mismo curso del MIT: lo cuentan dos que no trabajan juntos",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 6, ideas en lo de en medio y enteros solo la apertura y el cierre"
+  },
+  {
+    "id": "oficio-5",
+    "afirmacion": "Si el público decide algo, empezar por lo que pides y no por el contexto, y dejar tiempo para que pregunten",
+    "url": "https://leaddev.com/?p=15998",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "Dan Na, director de ingeniería: lo cuentan dos que no trabajan juntos",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 3, lo que se pide va en la portada o en la segunda lámina"
+  },
+  {
+    "id": "oficio-6",
+    "afirmacion": "Revisar antes si faltan el riesgo, el dinero y lo que se gana",
+    "url": "https://www.asisonline.org/link/c913416fea6646ada4ba67975059a903.aspx",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "Alvar Orellana, director de una consultora de riesgos, contó cómo le pasó: está en su manual o en su trabajo",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 1, la tabla de lo que tiene que estar"
+  },
+  {
+    "id": "oficio-7",
+    "afirmacion": "Anotar primero las cinco peores preguntas y preparar láminas de respaldo",
+    "url": "https://review.firstround.com/powerful-tips-from-techs-top-media-trainer-and-speaking-coach.md",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "Joe Dolce, entrenador de voceros: lo cuentan dos que no trabajan juntos",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 7, cinco o más, la peor primero, con su lámina de respaldo"
+  },
+  {
+    "id": "oficio-8",
+    "afirmacion": "Medir las láminas con código además de mirar las capturas",
+    "url": "https://arxiv.org/pdf/2604.22840",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Los autores de AeSlides, 2026: alguien lo midió y publicó cómo. En el sistema que revisaba mirando, cerca del 70 % de las presentaciones paró tras una sola vuelta, porque la IA las dio por buenas antes de tiempo",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 5: laminas.py mide y después se miran las capturas"
+  },
+  {
+    "id": "oficio-9",
+    "afirmacion": "Que cada cifra tenga su origen en el material",
+    "url": "https://arxiv.org/html/2603.07244v1",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "PresentBench, comparación de generadores de láminas, 2026: alguien lo midió y publicó cómo. El mejor de los sistemas sacó 62,5 de 100, y 45,1 en ser fiel al material, en 238 encargos",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "«Toda cifra sale del material», y laminas.py medir --material"
+  },
+  {
+    "id": "presentaciones-de-claude",
+    "afirmacion": "Una presentación de Claude se edita en la app y se exporta a PowerPoint, PDF o Google Slides",
+    "url": "https://claude.com/features/artifacts",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Página del producto. El formato de sus archivos (project/deck.json y una lámina por archivo) lo dan las instrucciones del tipo Slides, leídas el mismo día, igual que los estilos de base que usa la vista previa",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29",
+    "cubre": [
+      "El formato de las presentaciones de Claude y cómo se exportan"
+    ],
+    "sostiene": "Paso 4, dónde se hacen; laminas.py lee project/deck.json"
+  },
+  {
+    "id": "python-pptx",
+    "afirmacion": "python-pptx lee y escribe .pptx sin PowerPoint instalado, y no dibuja láminas",
+    "url": "https://python-pptx.readthedocs.io/en/latest/",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Documentación de la versión 1.0. Que LibreOffice las dibuja, y con qué diferencias, se comprobó corriéndolo",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-06-29",
+    "cubre": [
+      "El formato .pptx y LibreOffice, para las capturas"
+    ],
+    "sostiene": "Paso 5: laminas.py lee con python-pptx y dibuja con LibreOffice"
+  }
+]

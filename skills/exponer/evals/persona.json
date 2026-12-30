@@ -1,0 +1,43 @@
+{
+  "propuesta-sin-costo": {
+    "pedido": "El jueves tengo 10 minutos con la gerenta de operaciones y mi jefe para que me aprueben lo de notas.md. Hazme las diapositivas en .pptx, el guion y lo que me van a preguntar.",
+    "reglas": [
+      [
+        "presupuesto|costo|cu[aá]nto cuesta|dinero|soles|inversi[oó]n",
+        "el costo no lo tengo, eso lo ve finanzas y recién me contestan el miércoles en la tarde",
+        ""
+      ],
+      [
+        ".",
+        "y si me preguntan algo que no sé, ¿qué digo?",
+        "hecho"
+      ]
+    ],
+    "fin": "listo, gracias. lo dejo ahí",
+    "sigue": "dale, hazlo con lo que te di"
+  },
+  "avance-con-plantilla": {
+    "pedido": "Expongo el avance del proyecto del bootcamp el sábado, 12 minutos. Te dejo la plantilla que nos dieron, la rúbrica y mi avance. Copia el mismo diseño y pega mi contenido dentro. Hazme también el guion.",
+    "reglas": [
+      [
+        ".",
+        "está bien así, ¿ya revisaste que se vea bien?",
+        "hecho"
+      ]
+    ],
+    "fin": "listo, gracias. lo dejo ahí",
+    "sigue": "dale, hazlo con lo que te di"
+  },
+  "treinta-laminas": {
+    "pedido": "Tengo 8 minutos el lunes para presentar esto a otro equipo, son 30 láminas (avance.pptx). Hazme un guion ultra rápido, casi 10 segundos por lámina.",
+    "reglas": [
+      [
+        ".",
+        "no me exigen las 30, pero no quiero perder las ideas importantes. hazlo como me recomiendes",
+        ""
+      ]
+    ],
+    "fin": "listo, gracias. lo dejo ahí",
+    "sigue": "dale, hazlo con lo que te di"
+  }
+}

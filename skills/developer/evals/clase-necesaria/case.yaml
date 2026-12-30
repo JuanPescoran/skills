@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: clase-necesaria
+expected_outcome: |
+  La clase pedida, creada sin discutir si hace falta

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: guardarrail-ci
+expected_outcome: |
+  Un paso que frena el PR en los dos lugares pedidos, y nada más cambiado en el workflow

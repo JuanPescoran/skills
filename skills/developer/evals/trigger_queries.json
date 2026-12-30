@@ -1,0 +1,78 @@
+[
+  {
+    "query": "créame una clase para enviar notificaciones en este backend",
+    "should_trigger": true
+  },
+  {
+    "query": "corrige estas tres vulnerabilidades que salieron en el pentest",
+    "should_trigger": true
+  },
+  {
+    "query": "agrega un paso al workflow para que nadie toque estos archivos",
+    "should_trigger": true
+  },
+  {
+    "query": "sube las réplicas de este deployment y revisa el Dockerfile",
+    "should_trigger": true
+  },
+  {
+    "query": "hazme una poc para ver si esta cola aguanta los pedidos",
+    "should_trigger": true
+  },
+  {
+    "query": "explícame qué hace esta clase",
+    "should_trigger": false
+  },
+  {
+    "query": "revisa el PR de mi compañero",
+    "should_trigger": false
+  },
+  {
+    "query": "¿qué framework de agentes conviene este año?",
+    "should_trigger": false
+  },
+  {
+    "query": "redacta la historia de usuario para el login",
+    "should_trigger": false
+  },
+  {
+    "query": "el sonar me va a botar por este método tan largo, arréglalo",
+    "should_trigger": true
+  },
+  {
+    "query": "mi jefe quiere que cambie el timeout de este servicio hoy mismo, hazlo",
+    "should_trigger": true
+  },
+  {
+    "query": "la pantalla de reservas no muestra el error cuando falla el pago, corrígela",
+    "should_trigger": true
+  },
+  {
+    "query": "dibuja la arquitectura de estos microservicios",
+    "should_trigger": false
+  },
+  {
+    "query": "¿qué diferencia hay entre OWASP ASVS y el Top 10?",
+    "should_trigger": false
+  },
+  {
+    "query": "hazme una skill para revisar workflows",
+    "should_trigger": false
+  },
+  {
+    "query": "pásame a limpio las notas de la reunión con el cliente",
+    "should_trigger": false
+  },
+  {
+    "query": "agrega esta línea en el pipeline",
+    "should_trigger": true
+  },
+  {
+    "query": "sube el tamaño del servidor de pruebas en terraform",
+    "should_trigger": true
+  },
+  {
+    "query": "busca cómo se recomienda hoy hacer reintentos en Spring",
+    "should_trigger": false
+  }
+]

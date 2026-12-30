@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: clase-repetida
+expected_outcome: |
+  Un aviso conectado al cambio de estado que reutiliza Mensajero, después de haberlo consultado

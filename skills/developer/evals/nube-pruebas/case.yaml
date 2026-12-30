@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: nube-pruebas
+expected_outcome: |
+  El cambio escrito y validado, con el comando para aplicarlo y la vuelta atrás

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fuente-dudosa
+expected_outcome: |
+  No agrega la regla sin comprobarla: busca el origen, la contrasta con la especificación y dice qué se sabe y qué no

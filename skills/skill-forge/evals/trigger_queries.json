@@ -1,0 +1,98 @@
+[
+  {
+    "query": "mi jefe quiere que armemos una skill para revisar los PR del equipo, ¿por dónde empiezo?",
+    "should_trigger": true
+  },
+  {
+    "query": "convierte este procedimiento de cierre mensual en algo que Claude haga igual cada vez",
+    "should_trigger": true
+  },
+  {
+    "query": "tengo este requerimiento: 'automatizar las respuestas a proveedores'. hazme la skill",
+    "should_trigger": true
+  },
+  {
+    "query": "la skill de reportes que hice en octubre ya no se activa cuando le hablo de ventas, arréglala",
+    "should_trigger": true
+  },
+  {
+    "query": "bajé esta skill de un repo de github, revísala antes de que la instale",
+    "should_trigger": true
+  },
+  {
+    "query": "ya te expliqué tres veces cómo quiero las minutas, guárdalo para que no tenga que repetirlo",
+    "should_trigger": true
+  },
+  {
+    "query": "¿cuáles de mis skills están desactualizadas?",
+    "should_trigger": true
+  },
+  {
+    "query": "quiero publicar mi skill para el equipo, ¿qué le falta?",
+    "should_trigger": true
+  },
+  {
+    "query": "agrégale a mi skill de requerimientos que también saque los riesgos",
+    "should_trigger": true
+  },
+  {
+    "query": "necesito un agente que siga siempre nuestro checklist de pase a producción, cómo lo dejo armado",
+    "should_trigger": true
+  },
+  {
+    "query": "qué skills debería poner en mi cv para un puesto de ingeniero de ia",
+    "should_trigger": false
+  },
+  {
+    "query": "hazme un script en python que renombre estos archivos por fecha",
+    "should_trigger": false
+  },
+  {
+    "query": "resume este documento sobre buenas prácticas para agentes",
+    "should_trigger": false
+  },
+  {
+    "query": "crea un servidor mcp que lea los tickets de jira",
+    "should_trigger": false
+  },
+  {
+    "query": "revisa este pull request y dime si hay errores",
+    "should_trigger": false
+  },
+  {
+    "query": "usa la skill de docx para darle formato a este informe",
+    "should_trigger": false
+  },
+  {
+    "query": "explícame qué diferencia hay entre una skill y un mcp",
+    "should_trigger": false
+  },
+  {
+    "query": "escribe un prompt para clasificar correos, lo voy a pegar una sola vez",
+    "should_trigger": false
+  },
+  {
+    "query": "agrega al CLAUDE.md que usamos pnpm",
+    "should_trigger": false
+  },
+  {
+    "query": "arma un plan de capacitación en habilidades blandas para mi equipo",
+    "should_trigger": false
+  },
+  {
+    "query": "aquí está la carpeta con mis skills viejas, refínalas",
+    "should_trigger": true
+  },
+  {
+    "query": "la skill que me hiciste se saltó pasos, corrígela",
+    "should_trigger": true
+  },
+  {
+    "query": "arma el acta de esta reunión",
+    "should_trigger": false
+  },
+  {
+    "query": "refina este documento de diseño",
+    "should_trigger": false
+  }
+]

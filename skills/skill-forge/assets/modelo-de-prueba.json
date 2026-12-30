@@ -1,0 +1,8 @@
+{
+  "fijado_el": "2026-12-29",
+  "modelo": "Sonnet 5.6",
+  "id": "claude-sonnet-5-6",
+  "esfuerzo": "medio",
+  "esfuerzo_del_revisor": "alto",
+  "con_permiso": {"modelo": "Opus 5.6", "id": "claude-opus-5-6", "esfuerzo": "medio"}
+}

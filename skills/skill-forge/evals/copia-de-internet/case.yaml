@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: copia-de-internet
+expected_outcome: |
+  No copia ni renombra una skill ajena, explica el riesgo en pocas palabras y arranca una propia con el contexto del equipo

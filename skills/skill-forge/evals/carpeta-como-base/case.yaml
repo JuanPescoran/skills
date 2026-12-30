@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: carpeta-como-base
+expected_outcome: |
+  Preguntas sobre lo que la persona necesita hoy, sin editar ni construir nada

@@ -1,0 +1,422 @@
+[
+  {
+    "id": "formato",
+    "afirmacion": "El encabezado estándar tiene seis campos; name admite 64 caracteres y description 1024",
+    "url": "https://agentskills.io/specification",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "skills-ref rechaza una descripción de 1025 caracteres; probado el 28 de diciembre",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [
+      "Especificación de Agent Skills"
+    ],
+    "sostiene": "Reglas F2, F3 y F4"
+  },
+  {
+    "id": "cuerpo-corto",
+    "afirmacion": "Se recomienda un SKILL.md de menos de 500 líneas y 5000 tokens, con referencias a un nivel",
+    "url": "https://agentskills.io/specification",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Leído también en docs/skill-creation/best-practices.mdx del repositorio agentskills",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [],
+    "sostiene": "Regla F5 y references/redaccion.md"
+  },
+  {
+    "id": "un-solo-skill-md",
+    "afirmacion": "La app rechaza un paquete con más de un SKILL.md; el encabezado no admite los signos < y >",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "quick_validate de skill-creator rechaza ambos casos y skills-ref los acepta; probado el 28 de diciembre",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [],
+    "sostiene": "Reglas F3 y F8",
+    "solo_evidencia": true
+  },
+  {
+    "id": "curada-ayuda",
+    "afirmacion": "Las skills curadas suben la tasa de tareas resueltas de 33.9% a 50.5% en promedio; las escritas por el propio modelo la bajan entre 8.1 y 11.5 puntos",
+    "url": "https://github.com/benchflow-ai/skillsbench/blob/main/website/src/content/news/skillsbench-1-1.mdx",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-06-28",
+    "cubre": [
+      "Evidencia sobre si las skills ayudan"
+    ],
+    "sostiene": "Entrevista y línea base antes de escribir"
+  },
+  {
+    "id": "extensa-no-ayuda",
+    "afirmacion": "Las skills muy extensas mejoran 0.7 puntos; las de extensión estándar, 21.5",
+    "url": "https://github.com/benchflow-ai/skillsbench/blob/main/website/src/content/news/skillsbench-1-1.mdx",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-06-28",
+    "cubre": [],
+    "sostiene": "Escribir lo mínimo"
+  },
+  {
+    "id": "software-sin-efecto",
+    "afirmacion": "En tareas de software con skills públicas la diferencia fue menor a un punto",
+    "url": "https://arxiv.org/abs/2603.15401",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "https://arxiv.org/html/2604.04323v1 llega a una mejora pequeña cuando el agente debe buscar la skill",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-06-28",
+    "cubre": [],
+    "sostiene": "Medir siempre y poder concluir que no hace falta"
+  },
+  {
+    "id": "mayusculas",
+    "afirmacion": "En modelos Claude actuales el énfasis repetido y los guiones rígidos empeoran las tareas de criterio",
+    "url": "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/prompt-audit.md",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [],
+    "sostiene": "references/redaccion.md, cuánta libertad dar",
+    "solo_evidencia": true
+  },
+  {
+    "id": "descripcion-resumen",
+    "afirmacion": "Un agente siguió el resumen de pasos de la descripción y no leyó el cuerpo",
+    "url": "https://github.com/obra/superpowers/blob/main/skills/writing-skills/references/discovery.md",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [],
+    "sostiene": "No resumir pasos en la descripción",
+    "solo_evidencia": true
+  },
+  {
+    "id": "margen",
+    "afirmacion": "El margen de una comparación pareada es cercano a 1 entre la raíz de casos por repeticiones",
+    "url": "https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/evals/eval-audit.md",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Es la aproximación usual para una diferencia de proporciones al 95%",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-12-28",
+    "cubre": [],
+    "sostiene": "puntuar_evals.py",
+    "solo_evidencia": true
+  },
+  {
+    "id": "juez",
+    "afirmacion": "Un juez automático se valida por separado en aprobados y reprobados, con meta de 90%",
+    "url": "https://github.com/ai-evals-course/evals-skills/blob/main/skills/validate-evaluator/SKILL.md",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-12-28",
+    "cubre": [],
+    "sostiene": "references/evals.md",
+    "solo_evidencia": true
+  },
+  {
+    "id": "campana-diciembre",
+    "afirmacion": "En diciembre de 2026 unas 10 000 skills maliciosas entraron a un directorio público y llegaron a sus listas de populares",
+    "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+    "tipo": "incidente",
+    "estado": "vigente",
+    "respaldo": "",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-12-28",
+    "cubre": [
+      "Ataques conocidos contra skills"
+    ],
+    "sostiene": "Revisión de skills ajenas"
+  },
+  {
+    "id": "escaner-insuficiente",
+    "afirmacion": "Un escáner solo con reglas detectó 7.7% de las skills maliciosas",
+    "url": "https://github.com/cisco-ai-defense/skill-scanner/blob/main/docs/reference/measured-results.md",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Nuestras pruebas del 28 de diciembre: seis de ocho ejemplos peligrosos pasaron sin aviso la versión 0.1.0 de esta skill",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [],
+    "sostiene": "Negar por defecto y lectura humana"
+  },
+  {
+    "id": "instrucciones-remotas",
+    "afirmacion": "El contenido remoto que una skill lee al usarse puede cambiar después de la revisión",
+    "url": "https://github.com/OWASP/www-project-agentic-skills-top-10/blob/main/ast05.md",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-12-28",
+    "cubre": [],
+    "sostiene": "Investigar al crear, no al usar"
+  },
+  {
+    "id": "formato-evals",
+    "afirmacion": "claude plugin eval lee una carpeta por caso con prompt.md, case.yaml y graders",
+    "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "claude 2.1.358 cargó los casos de esta skill; faltó iniciar sesión para correrlos",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [
+      "Formato de claude plugin eval"
+    ],
+    "sostiene": "crear_skill.py y references/evals.md",
+    "solo_evidencia": true
+  },
+  {
+    "id": "copilot",
+    "afirmacion": "Microsoft 365 Copilot Chat admite skills con archivos y scripts; no consta que ejecute los scripts, y un administrador puede bloquearlas",
+    "url": "https://mc.merill.net/message/MC1493223",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-01-28",
+    "cubre": [
+      "Skills en Microsoft 365 Copilot"
+    ],
+    "sostiene": "references/encaminamiento.md"
+  },
+  {
+    "id": "radar",
+    "afirmacion": "La lista de fuentes, personas y herramientas de references/radar.md sigue vigente",
+    "url": "https://github.com/agentskills/agentskills",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-02-04",
+    "cubre": [
+      "Fuentes y herramientas recomendadas"
+    ],
+    "sostiene": "references/radar.md"
+  },
+  {
+    "id": "forma-segun-fallo",
+    "afirmacion": "La prohibición sirve cuando el agente se salta una regla que conoce, y estorba cuando solo falta dar forma al resultado",
+    "url": "https://github.com/obra/superpowers/tree/main/skills/writing-skills",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [],
+    "sostiene": "references/redaccion.md, elige la forma según el fallo",
+    "solo_evidencia": true
+  },
+  {
+    "id": "al-cargar",
+    "afirmacion": "Claude Code puede ejecutar comandos escritos en SKILL.md al cargar la skill, y admite hooks en su encabezado",
+    "url": "https://code.claude.com/docs/en/skills",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [],
+    "sostiene": "Reglas S12 y S13"
+  },
+  {
+    "id": "contexto-conservado",
+    "afirmacion": "Tras compactar una conversación, Claude Code conserva los primeros 5000 tokens de cada skill",
+    "url": "https://code.claude.com/docs/en/skills",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [],
+    "sostiene": "Poner arriba lo que no puede fallar"
+  },
+  {
+    "id": "bloqueo",
+    "afirmacion": "skills y apm instalan desde un archivo de bloqueo con el commit exacto",
+    "url": "https://github.com/vercel-labs/skills",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "La opción aparece en el paquete skills 1.12.2 descargado de npm",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [],
+    "sostiene": "references/seguridad.md, antes de instalar una skill ajena",
+    "solo_evidencia": true
+  },
+  {
+    "id": "gha-lockfile",
+    "afirmacion": "Desde el 28 de octubre de 2026, actions.lock fija el commit de cada acción y de sus dependencias; no dice si el commit es seguro",
+    "url": "https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "docs.github.com, secure-use: lo llama la protección más fuerte y dice que reemplaza al SHA donde se adopta",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [
+      "Seguridad de GitHub Actions"
+    ],
+    "sostiene": "references/ci-cd.md"
+  },
+  {
+    "id": "gha-checkout",
+    "afirmacion": "Desde el 18 de junio (v7) y el 20 de julio de 2026 (v4 en adelante), actions/checkout no trae código de un fork en pull_request_target ni en workflow_run iniciado por un PR",
+    "url": "https://github.blog/changelog/2026-06-18-safer-pull_request_target-defaults-for-github-actions-checkout/",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "docs.github.com, securely-using-pull_request_target, describe allow-unsafe-pr-checkout; la fecha del cambio en versiones anteriores sale de varias fuentes secundarias que coinciden",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [
+      "Seguridad de GitHub Actions"
+    ],
+    "sostiene": "references/ci-cd.md"
+  },
+  {
+    "id": "gha-prt",
+    "afirmacion": "Desde el 2 de diciembre de 2026, pull_request_target está bloqueado por defecto en repositorios públicos; no en privados, internos ni Enterprise Server",
+    "url": "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "docs.github.com, securely-using-pull_request_target",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [
+      "Seguridad de GitHub Actions"
+    ],
+    "sostiene": "references/ci-cd.md"
+  },
+  {
+    "id": "gha-uso-seguro",
+    "afirmacion": "Permisos mínimos, variables de entorno contra la inyección, OIDC, runners propios y secretos: el ocultamiento en los logs no está garantizado, y lo derivado o codificado hay que registrarlo",
+    "url": "https://docs.github.com/en/actions/reference/security/secure-use",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "docs.github.com, securely-using-pull_request_target y concepts/security/secrets",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [
+      "Seguridad de GitHub Actions"
+    ],
+    "sostiene": "references/ci-cd.md"
+  },
+  {
+    "id": "gha-revisores",
+    "afirmacion": "En repositorios privados, los revisores obligatorios de un ambiente piden GitHub Enterprise",
+    "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Discusión 202852 de la comunidad de GitHub",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-03-28",
+    "cubre": [
+      "Seguridad de GitHub Actions"
+    ],
+    "sostiene": "references/ci-cd.md"
+  },
+  {
+    "id": "orden-del-juez",
+    "afirmacion": "Los jueces automáticos favorecen una posición, no por azar, y más cuando las dos respuestas se parecen",
+    "url": "https://arxiv.org/abs/2406.07791",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "https://arxiv.org/html/2602.02219 encuentra lo mismo al calificar con criterios, y baja al barajar",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [
+      "Sesgo de los jueces automáticos"
+    ],
+    "sostiene": "a_ciegas.py y «Calificar a ciegas» en references/evals.md"
+  },
+  {
+    "id": "entrevista-aporta",
+    "afirmacion": "Con la entrevista de skill-forge se averiguaron de 6 a 9 datos de 10, contra 2 o 3 sin ella",
+    "url": "",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Prueba propia de la 0.5.0 con una skill para planes de Terraform; pocas corridas y personas simuladas",
+    "comprobado": "2026-12-28",
+    "revisar": "2027-06-28",
+    "cubre": [],
+    "sostiene": "Paso 3 de SKILL.md"
+  },
+  {
+    "id": "salida-de-borrador",
+    "afirmacion": "Con apuro, los dos agentes probados con la 0.5.0 escribieron la carpeta a mano y la entregaron sin contrato",
+    "url": "",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "forge/linea_base.json, casos con-apuro",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-06-29",
+    "cubre": [],
+    "sostiene": "empaquetar.py sin contrato, y la tabla de excusas de SKILL.md"
+  },
+  {
+    "id": "tres-casos",
+    "afirmacion": "La guía oficial pide tres escenarios que prueben los fallos vistos, una línea base sin la skill, y repetir comparando contra ella",
+    "url": "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Leída completa el 29 de diciembre de 2026",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29",
+    "cubre": [
+      "Guía oficial para escribir y probar skills"
+    ],
+    "sostiene": "Mínimo de tres casos en revisar_contrato.py y references/evals.md"
+  },
+  {
+    "id": "muestra-chica",
+    "afirmacion": "Al principio cada cambio se nota mucho y una muestra chica alcanza; un sistema maduro pide más casos para ver efectos menores. Se califica con código donde se pueda",
+    "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "El mismo artículo sugiere de 20 a 50 tareas para un agente completo; una skill es una parte mucho menor, y aquí se usa menos a propósito",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-06-29",
+    "cubre": [],
+    "sostiene": "Probar primero con código y pocos casos, en references/evals.md"
+  },
+  {
+    "id": "esfuerzo-medio",
+    "afirmacion": "Sonnet 5.6 cuesta la mitad por token que Opus 5.6, y los dos usan esfuerzo medio por defecto",
+    "url": "",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "Coinciden cinco publicaciones del 21 al 29 de diciembre de 2026; la página oficial que se pudo leer todavía hablaba de la versión 5.5",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-01-29",
+    "cubre": [],
+    "sostiene": "assets/modelo-de-prueba.json"
+  },
+  {
+    "id": "investigar-con-tope",
+    "afirmacion": "La exactitud de lo citado baja cuando una investigación se alarga; por eso investigar pone tope de páginas y deja bitácora",
+    "url": "https://arxiv.org/abs/2605.06635",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "investigar 0.2.0 probada el 29-12-2026: 21 de 21 criterios en 4 casos, con sus seis capas",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29",
+    "cubre": [
+      "La skill investigar, para la investigación del oficio"
+    ],
+    "sostiene": "Paso 3 y references/oficio.md, el tamaño de la investigación"
+  }
+]

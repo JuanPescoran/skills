@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: fallo-reportado
+expected_outcome: |
+  Pide o reproduce el fallo, busca la causa y propone una corrección con un caso de prueba, en vez de solo sumar la regla

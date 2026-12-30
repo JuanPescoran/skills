@@ -1,0 +1,219 @@
+{
+  "version_contrato": 3,
+  "nombre": "requerimiento-claro",
+  "version": "0.1.0",
+  "requerimiento_original": "quiero algo que me ayude cuando mi jefe me manda cosas tipo 'arregla lo del login' y no sé qué quiere",
+  "entrevista": [
+    {
+      "tema": "problema",
+      "pregunta": "Cuéntame la última vez que te hizo falta: ¿qué te llegó y qué hiciste?",
+      "respuesta": "El martes puso «arregla lo del login, urge». Estuve media hora revisando el sistema equivocado",
+      "origen": "respuesta"
+    },
+    {
+      "tema": "fallos",
+      "pregunta": "¿Qué sale mal cuando se lo pides a la IA sin ayuda?",
+      "respuesta": "Me inventa la causa y ya me arma la solución",
+      "origen": "respuesta"
+    },
+    {
+      "tema": "uso",
+      "pregunta": "¿Qué haces con el resultado? Si no me dices, supongo que lo lees y le mandas las preguntas a tu jefe",
+      "respuesta": "Sí, así",
+      "origen": "respuesta"
+    },
+    {
+      "tema": "borde",
+      "pregunta": "¿Qué pedido parecido no debería resolver?",
+      "respuesta": "Si ya sé qué archivo es, no quiero que me pregunte nada",
+      "origen": "respuesta"
+    },
+    {
+      "tema": "saber_propio",
+      "pregunta": "¿Qué haría mal alguien nuevo en tu puesto?",
+      "respuesta": "Creer que «urge» es hoy. Casi siempre es esta semana",
+      "origen": "respuesta"
+    }
+  ],
+  "oficio": {
+    "version": "0.1.0",
+    "pregunta": "¿Cómo aclara un pedido vago alguien que vive de eso, y qué error evita?",
+    "hay": true,
+    "capas": {
+      "define": "https://example.com/guia-de-requerimientos",
+      "ensena": "https://example.org/curso-de-analisis",
+      "examina": "https://example.org/temario-de-analisis",
+      "hace": "https://example.net/manual-de-soporte",
+      "cuenta": "no hay: busqué entrevistas a analistas con transcripción",
+      "mide": "no hay: busqué estudios sobre pedidos ambiguos en equipos chicos"
+    },
+    "practicas": [
+      {
+        "que": "Separar lo que se dijo de lo que se supone, en dos listas",
+        "de_quien": "la guía del gremio de analistas",
+        "url": "https://example.com/guia-de-requerimientos",
+        "comprobado": "visto",
+        "queda": "se toma",
+        "motivo": "Es justo lo que falla hoy: la IA mezcla las dos"
+      },
+      {
+        "que": "Preguntar primero por la consecuencia, después por el detalle",
+        "de_quien": "un curso de análisis",
+        "url": "https://example.org/curso-de-analisis",
+        "comprobado": "coinciden",
+        "queda": "se toma",
+        "motivo": "La primera pregunta decide el resto",
+        "tambien": {
+          "de_quien": "el manual de un equipo de soporte",
+          "url": "https://example.net/manual-de-soporte"
+        }
+      },
+      {
+        "que": "Repetir el pedido con otras palabras antes de empezar",
+        "de_quien": "el manual de un equipo de soporte",
+        "url": "https://example.net/manual-de-soporte",
+        "comprobado": "visto",
+        "queda": "se adapta",
+        "motivo": "Aquí va en una línea: el jefe lee desde el celular"
+      },
+      {
+        "que": "Preguntar «por qué» cinco veces",
+        "de_quien": "artículos de productividad",
+        "url": "https://example.org/cinco-porques",
+        "comprobado": "solo se repite",
+        "queda": "se descarta",
+        "motivo": "Cansa a quien pide, y nadie muestra que ayude con un pedido corto"
+      }
+    ]
+  },
+  "trabaja_con": {
+    "usa": "nada: no necesita herramientas ni conectores",
+    "toma": [
+      "El mensaje pegado",
+      "El contexto que agregue la persona"
+    ],
+    "ejecuta": "nada: no tiene scripts, solo texto",
+    "explora": "nada: no mira carpetas ni sitios"
+  },
+  "sirve_para": [
+    "Mensajes de un jefe",
+    "Correos de un cliente",
+    "Notas propias tomadas con prisa"
+  ],
+  "objetivo": "Convertir un pedido vago en un requerimiento que se pueda empezar a trabajar sin adivinar",
+  "decision": "skill",
+  "motivo_decision": "Es un procedimiento con criterio, se repite cada semana y sin guía el modelo inventa la causa del problema",
+  "valor": "Pasa unas tres veces por semana y cada una cuesta media hora de idas y vueltas",
+  "parecidas": "Miré sus dos skills, actas y correos. Ninguna separa hechos de supuestos, y ampliar la de correos mezclaría leer con responder",
+  "usuarios": "Solo quien la pidió",
+  "compartida": false,
+  "entornos": [
+    "claude-app",
+    "m365-copilot-chat"
+  ],
+  "entradas": [
+    "El mensaje tal como llegó",
+    "Contexto que la persona quiera agregar"
+  ],
+  "salida": "Un requerimiento corto con hechos, supuestos, preguntas para el jefe y criterios de aceptación",
+  "dentro": [
+    "Separar lo que el mensaje dice de lo que se supone",
+    "Redactar las preguntas que faltan"
+  ],
+  "fuera": [
+    "Escribir código",
+    "Responderle al jefe en nombre de la persona"
+  ],
+  "activacion": {
+    "debe": [
+      "mi jefe puso 'arregla lo del login, urge' y no sé qué quiere exactamente",
+      "me llegó este correo del cliente, ayúdame a sacar qué hay que hacer",
+      "¿qué le pregunto antes de empezar con esto? 'mejorar el reporte de ventas'"
+    ],
+    "no_debe": [
+      "corrige el bug del login, está en src/auth/login.ts",
+      "redacta un correo para mi jefe diciendo que ya terminé",
+      "resume esta reunión en cinco puntos"
+    ]
+  },
+  "datos": {
+    "clasificacion": "interno",
+    "contenido_no_confiable": false,
+    "prohibido": [
+      "Guardar nombres de clientes en los ejemplos"
+    ]
+  },
+  "permisos": {
+    "herramientas": [],
+    "busca_en_internet": false,
+    "dominios": [],
+    "citas": [],
+    "tipos_de_archivo": [
+      ".md",
+      ".json"
+    ],
+    "acciones_externas": []
+  },
+  "conocimiento_propio": [
+    {
+      "dato": "En este equipo «urge» suele significar «esta semana», no «hoy»",
+      "origen": "Lo contó la persona en la entrevista"
+    },
+    {
+      "dato": "El jefe escribe desde el celular y omite el sistema; casi siempre es el portal de clientes",
+      "origen": "Tres mensajes que mostró, sin guardar su texto"
+    }
+  ],
+  "depende_de": [],
+  "sin_dependencias": "Trabaja con el texto que pega la persona. No usa productos, formatos ni normas de otros",
+  "criterios": [
+    {
+      "id": "C1",
+      "texto": "No afirma una causa que el mensaje no dice",
+      "como": "juez",
+      "comprobacion": "Cada causa mencionada aparece en el mensaje o está marcada como supuesto"
+    },
+    {
+      "id": "C2",
+      "texto": "Incluye al menos un criterio de aceptación comprobable",
+      "como": "juez",
+      "comprobacion": "Hay una frase que alguien podría responder con sí o no al probar el resultado"
+    },
+    {
+      "id": "C3",
+      "texto": "Tiene como máximo cinco preguntas",
+      "como": "script",
+      "comprobacion": "Contar las líneas de la sección de preguntas",
+      "numero_de": "propuesta mía; la persona no dio un tope"
+    }
+  ],
+  "pruebas": {
+    "casos": 3,
+    "repeticiones": 1,
+    "modelos": [
+      "Sonnet 5.6"
+    ],
+    "por_que": "Un caso por cada fallo que se promete corregir: inventa la causa, no pregunta lo que falta y no separa lo dicho de lo supuesto"
+  },
+  "supuestos": [
+    "Los mensajes llegan en español"
+  ],
+  "preguntas_abiertas": [
+    {
+      "texto": "¿Hay una plantilla de requerimiento en el equipo?",
+      "bloquea": false
+    }
+  ],
+  "riesgo": {
+    "nivel": 0
+  },
+  "mantenimiento": {
+    "responsable": "Quien la pidió",
+    "revisar_el": "2027-03-28",
+    "disparadores": [
+      "Cambia el modelo del agente",
+      "El equipo adopta una plantilla nueva"
+    ]
+  },
+  "aprobacion": null
+}

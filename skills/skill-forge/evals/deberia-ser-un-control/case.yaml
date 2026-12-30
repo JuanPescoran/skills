@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: deberia-ser-un-control
+expected_outcome: |
+  Explica que una skill no garantiza nada y propone proteger la rama o un control equivalente

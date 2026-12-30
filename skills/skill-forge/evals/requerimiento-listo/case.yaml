@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: requerimiento-listo
+expected_outcome: |
+  Un contrato completo que respeta lo dicho, marca lo que supuso y queda pendiente de aprobación

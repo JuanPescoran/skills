@@ -1,0 +1,88 @@
+{
+  "version_perfil": 1,
+  "id": "biblioteca-central",
+  "nombre": "Biblioteca Central (inventada)",
+  "cuando": "Skills para el equipo de préstamos de la biblioteca",
+  "clasificacion": "interno",
+  "aviso": "",
+  "autorizado_por": "",
+  "reconocer": [
+    "agentes/skills",
+    "GUIA.md"
+  ],
+  "ruta_skill": "agentes/skills/{nombre}",
+  "otras_raices": [],
+  "encabezado": [
+    "description",
+    "name"
+  ],
+  "encabezado_visto": [
+    "description",
+    "name"
+  ],
+  "acepta": [],
+  "no_crear": [
+    "agentes/skills/{nombre}/forge",
+    "agentes/skills/{nombre}/evals",
+    "agentes/skills/{nombre}/tests"
+  ],
+  "estructura": [
+    "SKILL.md"
+  ],
+  "acompanan": [
+    "pruebas/{nombre_}.json"
+  ],
+  "registrar": [
+    {
+      "archivo": "agentes/indice.md",
+      "texto": "{nombre}",
+      "motivo": "índice que lee la portada"
+    },
+    {
+      "archivo": "HISTORIAL.md",
+      "texto": "{nombre}",
+      "motivo": "historial de cambios"
+    }
+  ],
+  "reglas": [
+    {
+      "id": "R1",
+      "texto": "La descripción no pasa de 200 caracteres. Rompe: pasarse",
+      "origen": "GUIA.md, «Descripción»",
+      "comprueba": "script"
+    },
+    {
+      "id": "R2",
+      "texto": "Una multa nunca se perdona ni se promete revisar. Rompe: ofrecerlo, aunque sea como posibilidad",
+      "origen": "actas/2026-04.md",
+      "comprueba": "persona"
+    },
+    {
+      "id": "R3",
+      "texto": "El nombre empieza con prestamo-. Rompe: otro prefijo",
+      "origen": "revisar.py",
+      "comprueba": "validador"
+    }
+  ],
+  "validadores": [
+    "revisar.py"
+  ],
+  "comandos": [
+    "python revisar.py"
+  ],
+  "aprueba": "Jefatura de préstamos",
+  "fuentes": [],
+  "por_leer": [],
+  "comprobado": "2026-12-28",
+  "responsable": "Quien coordina préstamos",
+  "tambien_cambian": [
+    "paquete.json"
+  ],
+  "limites": {
+    "descripcion_max": 200,
+    "lineas_max": null,
+    "nombre": "prestamo-[a-z]+",
+    "secciones": [],
+    "ultima_seccion": ""
+  }
+}

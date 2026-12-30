@@ -1,0 +1,100 @@
+{
+  "name": "skills-de-trabajo",
+  "owner": {
+    "name": "JuanPescoran",
+    "url": "https://github.com/JuanPescoran"
+  },
+  "metadata": {
+    "description": "Ocho skills en español para trabajar con agentes sin perder el control"
+  },
+  "plugins": [
+    {
+      "name": "developer",
+      "description": "Desarrolla un cambio de código y lo deja explicado archivo por archivo. Hace commits solo donde el repositorio lo permite.",
+      "version": "0.2.0",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "skills": [
+        "./skills/developer"
+      ]
+    },
+    {
+      "name": "po",
+      "description": "Convierte un pedido vago en uno claro, busca si ya está hecho y registra lo acordado con su fuente.",
+      "version": "0.3.0",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "skills": [
+        "./skills/po"
+      ]
+    },
+    {
+      "name": "investigar",
+      "description": "Dice si algo va o no va hoy, con lo que está a favor, lo que está en contra y sus fuentes comprobadas.",
+      "version": "0.2.0",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "skills": [
+        "./skills/investigar"
+      ]
+    },
+    {
+      "name": "tribunal",
+      "description": "Pone a prueba una idea o una decisión cara de deshacer y dice si pasa.",
+      "version": "0.1.0",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "skills": [
+        "./skills/tribunal"
+      ]
+    },
+    {
+      "name": "exponer",
+      "description": "Prepara una exposición: láminas, guion con tiempo y preguntas difíciles.",
+      "version": "0.1.0",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "skills": [
+        "./skills/exponer"
+      ]
+    },
+    {
+      "name": "estudiar",
+      "description": "Enseña un tema con casos y lleva el registro de qué toca repasar.",
+      "version": "0.1.0",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "skills": [
+        "./skills/estudiar"
+      ]
+    },
+    {
+      "name": "frontend",
+      "description": "Diseña y construye páginas y pantallas con una idea propia, y las mide en el celular.",
+      "version": "0.2.0",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "skills": [
+        "./skills/frontend"
+      ]
+    },
+    {
+      "name": "skill-forge",
+      "description": "Convierte un requerimiento en una skill probada, o decide que no hace falta una.",
+      "version": "0.7.0",
+      "source": "./",
+      "strict": false,
+      "license": "MIT",
+      "skills": [
+        "./skills/skill-forge"
+      ]
+    }
+  ]
+}

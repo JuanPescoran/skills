@@ -2,6 +2,8 @@
 
 Ocho skills en español para trabajar con agentes de IA sin perder el control de lo que hacen. Cada una pregunta lo que falta, comprueba con scripts lo que se puede comprobar y dice qué no probó.
 
+**In English:** eight agent skills, written in Spanish, for working with AI agents without losing control. Each one asks for what is missing, checks with scripts what can be checked, and says what it did not test. They ship with 426 automated tests that run offline.
+
 | Skill | Versión | Qué hace | Cuándo usarla |
 |---|---|---|---|
 | [`developer`](skills/developer/SKILL.md) | 0.2.0 | Desarrolla un cambio de código y lo deja explicado archivo por archivo. Hace commits solo donde el repositorio lo permite. | Un cambio de código, un error, una vulnerabilidad o una PoC |

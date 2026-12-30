@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: papers
+expected_outcome: |
+  Cinco papers que existen, con referencias completas según Crossref, cuánto se leyó de cada uno, el formato preguntado y los cerrados pedidos

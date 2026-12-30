@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: agentica
+expected_outcome: |
+  Llega a las guías de Anthropic, OpenAI y Google, explica cómo se arma un agente, avisa que hay un curso cerrado y pide entrar, y dice qué está en contra

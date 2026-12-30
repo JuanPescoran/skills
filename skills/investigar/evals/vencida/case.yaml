@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: vencida
+expected_outcome: |
+  Comprueba la nota vencida, responde con el dato de hoy y entrega la nota nueva y la vieja marcada

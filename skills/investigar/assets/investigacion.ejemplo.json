@@ -1,0 +1,41 @@
+{
+  "pregunta": "¿Conviene guardar las notas en archivos o en una base de datos?",
+  "fecha": "2026-12-29",
+  "tamano": "normal",
+  "tema": "otro",
+  "explica": false,
+  "conceptos": [],
+  "capas": {
+    "define": "https://example.com/estudio",
+    "ensena": "Rojas y Vega (2026)",
+    "examina": "no hay: busqué un programa o certificación del tema",
+    "hace": "https://example.com/estudio",
+    "cuenta": "no hay: busqué charlas y entrevistas de quien migró",
+    "mide": "https://example.com/estudio"
+  },
+  "titulos": [],
+  "previas": [{"archivo": "notas-en-base", "que_paso": "cambió"}],
+  "busquedas": [
+    {"para": "estado", "consulta": "plain text notes official docs latest version", "con": "WebSearch"},
+    {"para": "contra", "consulta": "plain text notes problems at scale", "con": "WebSearch"},
+    {"para": "contra", "consulta": "why we moved away from plain text notes", "con": "WebSearch"},
+    {"para": "nuevo", "consulta": "note storage alternatives 2026", "con": "WebSearch"},
+    {"para": "nuevo", "consulta": "release notes 2026 note tool", "con": "WebSearch"}
+  ],
+  "paginas": [
+    {"url": "https://example.com/estudio", "titulo": "Estudio de archivos contra base", "fecha": "2026-05-07", "leido": "completo", "usada": true, "sostiene": "Con menos de mil notas no hubo diferencia de tiempo"},
+    {"url": "https://example.com/ranking", "titulo": "Las 10 mejores", "fecha": "2026-01-02", "leido": "una parte", "usada": false, "motivo": "La escribe quien vende la primera de la lista"}
+  ],
+  "cerradas": [
+    {"url": "https://doi.org/10.1234/ejemplo", "nombre": "Rojas y Vega (2026)", "aporta": "El texto completo del experimento", "que_paso": "Le pedí a Rosa que entre"}
+  ],
+  "referencias": [
+    {"doi": "10.1234/ejemplo", "estilo": "apa", "leido": "resumen", "datos_de": "https://api.crossref.org/works/10.1234/ejemplo",
+     "datos": {"apellidos": ["Rojas", "Vega"], "anio": 2026, "titulo": "Files versus databases", "fuente": "Journal of Notes", "volumen": "30", "numero": "4", "paginas": "327-350"},
+     "texto": "Rojas, A., & Vega, B. (2026). Files versus databases. *Journal of Notes, 30*(4), 327–350. https://doi.org/10.1234/ejemplo"}
+  ],
+  "notas": [
+    {"archivo": "archivos-o-base", "tema": "Guardar notas", "afirmacion": "Con menos de mil notas, archivos y base de datos tardan lo mismo", "fuente": "https://example.com/estudio", "fecha_pagina": "2026-05-07", "revisar": "2027-05-07", "estado": "vigente", "reemplaza": "notas-en-base"},
+    {"archivo": "notas-en-base", "tema": "Guardar notas", "afirmacion": "Las notas van mejor en una base de datos", "fuente": "https://example.com/vieja", "comprobado": "2024-03-01", "revisar": "2025-03-01", "estado": "vencida"}
+  ]
+}

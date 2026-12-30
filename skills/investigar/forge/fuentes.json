@@ -1,0 +1,168 @@
+[
+  {
+    "id": "servicio-de-citas",
+    "afirmacion": "El servicio de citas de doi.org entrega la referencia ya armada en APA, IEEE y otros estilos de CSL",
+    "url": "https://crossref.org/documentation/retrieve-metadata/content-negotiation/",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Probado el 29-12-2026 con 10.1037/bul0000151 en citation.doi.org: salió completa",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29",
+    "cubre": [
+      "Servicio de citas de doi.org y los estilos que ofrece"
+    ],
+    "sostiene": "Paso 5"
+  },
+  {
+    "id": "referencias-con-datos",
+    "afirmacion": "Los modelos con buscador armaron bien 50,9 % de las referencias y 78,3 % cuando una herramienta les dio los datos",
+    "url": "https://arxiv.org/abs/2604.03159",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "En la línea base, una referencia salió como anticipada y Crossref ya le daba volumen y páginas",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-06-29",
+    "cubre": [],
+    "sostiene": "Paso 5 y revisar_referencia"
+  },
+  {
+    "id": "apa-e-ieee",
+    "afirmacion": "APA 7 nombra hasta 20 autores; el servicio de citas entrega los dos estilos",
+    "url": "https://doi.org/10.1037/0000165-000",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Abierta el 29-12-2026 la página de APA Style sobre los elementos de una referencia: hasta 20 autores, y desde 21 los 19 primeros y el último",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [
+      "Norma APA 7 y estilo IEEE"
+    ],
+    "sostiene": "references/citas.md"
+  },
+  {
+    "id": "openalex",
+    "afirmacion": "OpenAlex sigue abierto; sin clave deja un uso diario pequeño. Ordenar por citas trae artículos que no tienen que ver",
+    "url": "https://developers.openalex.org/api-reference/authentication",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Probado el 29-12-2026: «speed reading» ordenado por citas devolvió los informes de Llama y Qwen",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29",
+    "cubre": [
+      "Índices abiertos de papers: OpenAlex, Crossref, arXiv, PubMed y SciELO"
+    ],
+    "sostiene": "references/donde-buscar.md"
+  },
+  {
+    "id": "guias-de-laboratorios",
+    "afirmacion": "Anthropic, OpenAI y Google publican guías para diseñar agentes",
+    "url": "https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Abiertas o halladas el 29-12-2026: developers.openai.com/tracks/building-agents y docs.cloud.google.com/architecture/agentic-ai-overview",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29",
+    "cubre": [
+      "Páginas de Anthropic, OpenAI y Google donde publican guías y cursos"
+    ],
+    "sostiene": "references/donde-buscar.md, fila IA y agentes"
+  },
+  {
+    "id": "academias",
+    "afirmacion": "Anthropic tiene cursos abiertos en academy.claude.com y en anthropic.skilljar.com; la preparación de certificaciones está en la academia de socios y pide sesión",
+    "url": "https://academy.claude.com/",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Abiertas el 29-12-2026: anthropic.com/learn ya lleva a academy.claude.com. La de socios pidió iniciar sesión en un caso real de diciembre de 2026",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29",
+    "cubre": [],
+    "sostiene": "references/donde-buscar.md, fila Aprender IA"
+  },
+  {
+    "id": "mas-pasos-menos-exactitud",
+    "afirmacion": "La exactitud de lo citado bajó cerca de 42 % al pasar de 2 a 150 pasos",
+    "url": "https://arxiv.org/abs/2605.06635",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Un segundo estudio halla que las páginas citadas no siempre sostienen lo que se les atribuye: arXiv 2604.03173, sobre enlaces",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-06-29",
+    "cubre": [],
+    "sostiene": "Paso 1, tope de páginas"
+  },
+  {
+    "id": "lectura-lateral",
+    "afirmacion": "Los verificadores profesionales salen de la página y aciertan más que historiadores y universitarios",
+    "url": "https://doi.org/10.1177/016146811912101102",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Resumen de la universidad: news.stanford.edu, 24-10-2017",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 3"
+  },
+  {
+    "id": "informar-busqueda",
+    "afirmacion": "PRISMA-S pide bases, estrategia, fechas y descartes para que otro repita la búsqueda",
+    "url": "https://doi.org/10.1186/s13643-020-01542-z",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "También publicada en J Med Libr Assoc, doi 10.5195/jmla.2021.962",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Bitácora"
+  },
+  {
+    "id": "guia-de-examen-google",
+    "afirmacion": "Google publica entera la guía de su examen Professional Agentic Architect, con cinco secciones y su peso",
+    "url": "https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Abierta el 29-12-2026. AWS hace lo mismo en docs.aws.amazon.com/aws-certification",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29",
+    "cubre": [
+      "Academias, guías de examen y entrevistas públicas de Anthropic, OpenAI, Google y AWS"
+    ],
+    "sostiene": "references/donde-se-estudia.md, capa examina"
+  },
+  {
+    "id": "academia-openai",
+    "afirmacion": "Los cursos de OpenAI Academy son gratis, se miran sin cuenta y para hacerlos piden la de ChatGPT; sus insignias no son certificación",
+    "url": "https://help.openai.com/en/articles/20001270-openai-academy-courses",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29",
+    "cubre": [],
+    "sostiene": "references/donde-se-estudia.md"
+  },
+  {
+    "id": "academia-de-socios",
+    "afirmacion": "La página de cada certificación de Anthropic, en la academia de socios, tiene la guía del examen, los cursos de preparación y el registro",
+    "url": "https://anthropic-partners.skilljar.com/page/faq-certifications",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Coincide con la página del programa en Pearson VUE y con claude.com/blog/four-role-based-claude-certifications",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29",
+    "cubre": [],
+    "sostiene": "references/donde-se-estudia.md y paso 2"
+  },
+  {
+    "id": "expertos-omiten",
+    "afirmacion": "Los expertos omiten pasos sin darse cuenta cuando describen cómo hacen un procedimiento",
+    "url": "https://doi.org/10.1097/ACM.0000000000000224",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Estudio chico, con cirujanos. Otra revisión sobre análisis de tareas en salud también halla incompletas las entrevistas a expertos: PMC10012243",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "references/donde-se-estudia.md, cómo se usa una entrevista"
+  }
+]

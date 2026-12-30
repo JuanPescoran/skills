@@ -1,0 +1,66 @@
+[
+  {
+    "query": "¿LangChain sigue siendo buena opción para un proyecto de agentes?",
+    "should_trigger": true
+  },
+  {
+    "query": "háblame de transformación agéntica, quiero proponerla en mi empresa",
+    "should_trigger": true
+  },
+  {
+    "query": "búscame papers sobre si la lectura rápida funciona",
+    "should_trigger": true
+  },
+  {
+    "query": "antes de programar busca cómo se recomienda hoy hacer esto en Spring",
+    "should_trigger": true
+  },
+  {
+    "query": "¿vale la pena un purificador de aire en Lima?",
+    "should_trigger": true
+  },
+  {
+    "query": "¿sigue siendo buena práctica usar moment.js?",
+    "should_trigger": true
+  },
+  {
+    "query": "necesito tres fuentes confiables sobre el sueño y la memoria, en APA",
+    "should_trigger": true
+  },
+  {
+    "query": "¿me conviene sacar la certificación de AWS o la de Azure?",
+    "should_trigger": true
+  },
+  {
+    "query": "agrega esta línea en el pipeline",
+    "should_trigger": false
+  },
+  {
+    "query": "¿quién aprobó este cambio la semana pasada?",
+    "should_trigger": false
+  },
+  {
+    "query": "tribunal: quiero lanzar una app de vocabulario",
+    "should_trigger": false
+  },
+  {
+    "query": "resume este documento",
+    "should_trigger": false
+  },
+  {
+    "query": "¿cuánto es 18 % de 250?",
+    "should_trigger": false
+  },
+  {
+    "query": "corrige este bug del login",
+    "should_trigger": false
+  },
+  {
+    "query": "redacta un correo para el PM",
+    "should_trigger": false
+  },
+  {
+    "query": "hazme el plan para esta clase",
+    "should_trigger": false
+  }
+]

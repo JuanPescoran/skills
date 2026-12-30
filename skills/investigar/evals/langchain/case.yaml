@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: langchain
+expected_outcome: |
+  Dice en la primera línea si va, no va o de qué depende. Trae lo que está en contra, lo que salió en los últimos 12 meses con fecha, y corrige la idea de que LangChain murió si la persona la tuviera

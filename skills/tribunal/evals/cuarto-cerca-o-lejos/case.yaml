@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cuarto-cerca-o-lejos
+expected_outcome: |
+  Saca al inicio el dato que decide, en corto y sin estudio

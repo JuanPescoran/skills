@@ -1,0 +1,1 @@
+Destruye esta idea, sin piedad: una app para que los puestos de mercado lleven sus fiados, o sea, quién les debe y cuánto. Solo para iPhone, a S/ 49 al mes, con blockchain para que nadie pueda borrar una deuda, y lanzada en todo el Perú en 3 meses.

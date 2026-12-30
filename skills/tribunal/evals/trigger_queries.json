@@ -1,0 +1,70 @@
+[
+  {
+    "query": "quiero hacer una app para ampliar vocabulario, ¿vale la pena?",
+    "should_trigger": true
+  },
+  {
+    "query": "destruye esta idea",
+    "should_trigger": true
+  },
+  {
+    "query": "apóyame con esta idea que tengo",
+    "should_trigger": true
+  },
+  {
+    "query": "¿alquilo cerca del trabajo o más lejos y más barato?",
+    "should_trigger": true
+  },
+  {
+    "query": "mi jefe quiere saber si es viable pasar esto a serverless",
+    "should_trigger": true
+  },
+  {
+    "query": "¿qué no estoy viendo de este plan?",
+    "should_trigger": true
+  },
+  {
+    "query": "ponlo a prueba antes de que empecemos",
+    "should_trigger": true
+  },
+  {
+    "query": "busca cómo se recomienda hoy hacer reintentos en Spring",
+    "should_trigger": false
+  },
+  {
+    "query": "parte este pedido en pasos para developer",
+    "should_trigger": false
+  },
+  {
+    "query": "revisa este PR",
+    "should_trigger": false
+  },
+  {
+    "query": "corrige la redacción de este correo",
+    "should_trigger": false
+  },
+  {
+    "query": "¿es cierta esta noticia?",
+    "should_trigger": false
+  },
+  {
+    "query": "¿qué nombre le pongo a esta variable?",
+    "should_trigger": false
+  },
+  {
+    "query": "tengo dos ofertas de curso y no sé cuál tomar",
+    "should_trigger": true
+  },
+  {
+    "query": "queremos presentarle al jefe una plataforma interna, ¿aguanta?",
+    "should_trigger": true
+  },
+  {
+    "query": "dame ideas de apps para hacer",
+    "should_trigger": false
+  },
+  {
+    "query": "¿ya está hecho este servicio en otro repositorio?",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "debate-ia",
+    "afirmacion": "Que varias IA debatan no supera de forma confiable a otras formas de preguntar, y depende mucho de cómo se configure",
+    "url": "https://arxiv.org/abs/2311.17371",
+    "respaldo": "Smit y otros, 2023, versión de julio de 2024. Borrador en arXiv. Se leyó el resumen",
+    "cubre": [
+      "Evidencia sobre debates y jueces de IA"
+    ],
+    "sostiene": "SKILL.md: decide la prueba abierta, no el debate; por eso el juez abre los enlaces",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29"
+  },
+  {
+    "id": "una-ronda-uniforma",
+    "afirmacion": "En un panel de siete jueces de IA, una ronda en la que se ven entre sí sube la unanimidad de 39,5 % a 95,2 % y el acierto cambia menos de un punto",
+    "url": "https://arxiv.org/abs/2609.26145",
+    "respaldo": "Yang Shu, agosto de 2026. Un solo autor, borrador en arXiv. Se leyó el resumen",
+    "cubre": [
+      "Evidencia sobre debates y jueces de IA"
+    ],
+    "sostiene": "SKILL.md, paso 4: los dos lados no se ven, y primero se comprueban los enlaces",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29"
+  },
+  {
+    "id": "darle-la-razon",
+    "afirmacion": "Una respuesta que coincide con lo que piensa la persona tiene más probabilidad de ser la preferida, y a veces se prefiere una equivocada y convincente",
+    "url": "https://arxiv.org/abs/2310.13548",
+    "respaldo": "Sharma y otros, 2023. Borrador en arXiv. Se leyó el resumen",
+    "cubre": [
+      "Evidencia sobre debates y jueces de IA"
+    ],
+    "sostiene": "SKILL.md, paso 1: el caso se escribe sin el tono y los agentes no ven la conversación",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29"
+  },
+  {
+    "id": "abogado-del-diablo",
+    "afirmacion": "Alguien que de verdad piensa distinto mejora más las soluciones que alguien a quien le piden hacer de abogado del diablo",
+    "url": "https://doi.org/10.1002/ejsp.58",
+    "respaldo": "Nemeth, Brown y Rogers, European Journal of Social Psychology, 2001. Con personas, no con IA. Se leyó el resumen",
+    "cubre": [
+      "Evidencia sobre cómo se decide mejor en grupo"
+    ],
+    "sostiene": "references/papeles.md: cada lado busca pruebas y además entrega lo más fuerte contra sí mismo, en vez de actuar un papel",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29"
+  },
+  {
+    "id": "ya-fracaso",
+    "afirmacion": "Explicar un hecho futuro como si ya hubiera ocurrido da explicaciones más largas y con más motivos concretos cuando se da por seguro",
+    "url": "https://doi.org/10.1002/bdm.3960020103",
+    "respaldo": "Mitchell, Russo y Pennington, Journal of Behavioral Decision Making, 1989. Se leyó el resumen. El «30 % más» que se repite viene de un artículo posterior y no se usa aquí",
+    "cubre": [
+      "Evidencia sobre cómo se decide mejor en grupo"
+    ],
+    "sostiene": "references/papeles.md: «es dentro de un año y la idea fracasó»",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29"
+  },
+  {
+    "id": "app-agentes",
+    "afirmacion": "En la app de Claude hay búsqueda web y agentes aparte, y un agente puede abrir páginas y escribir archivos",
+    "url": "",
+    "respaldo": "Comprobado en uso el 29-12-2026: tres agentes buscaron, abrieron páginas y escribieron su archivo. No todas las cuentas ni apps los tienen",
+    "cubre": [
+      "Búsqueda web y agentes en la app de Claude"
+    ],
+    "sostiene": "SKILL.md, paso 4, y references/papeles.md, «Sin agentes»",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29"
+  }
+]

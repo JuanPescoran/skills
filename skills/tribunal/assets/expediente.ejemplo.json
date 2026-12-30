@@ -1,0 +1,116 @@
+{
+  "idea": "Pasar los correos de una asociación de vecinos a un servidor propio para no pagar el servicio actual",
+  "fecha": "2026-12-29",
+  "no_dicho": [
+    {
+      "que": "Quién lo atiende cuando falla un domingo",
+      "por_que": "Hoy lo resuelve el proveedor",
+      "caro_cuando": "Cuando ya se canceló el servicio actual"
+    },
+    {
+      "que": "Cuántos correos llegan a spam desde un servidor nuevo",
+      "por_que": "Las citaciones a asamblea dejarían de verse",
+      "caro_cuando": "Con la primera citación enviada"
+    },
+    {
+      "que": "Seguir un año más como están",
+      "por_que": "Cuesta menos que una tarde de trabajo al mes",
+      "caro_cuando": "Al pagar por adelantado un año del servidor"
+    }
+  ],
+  "afirmaciones": [
+    {
+      "id": "A1",
+      "texto": "Un servidor propio cuesta menos que el servicio actual",
+      "sostiene": true,
+      "la_tumbaria": "Que el alquiler y las horas de mantenerlo pasen de lo que se paga hoy",
+      "estado": "cayó",
+      "razon": "Con tres horas al mes de mantenimiento ya cuesta más",
+      "pruebas": [
+        {
+          "lado": "contra",
+          "dice": "Pagan S/ 90 al mes. El servidor cuesta S/ 60, y las tres horas al mes que toma, S/ 90 más",
+          "donde": "La factura y la tarifa que trajo la persona",
+          "url": "",
+          "fecha": "2026-12-01",
+          "peso": "propio",
+          "interesado": false,
+          "abierta": true
+        },
+        {
+          "lado": "favor",
+          "dice": "Su plan ahorra 70 % frente a cualquier servicio de correo",
+          "donde": "",
+          "url": "https://example.com/planes",
+          "fecha": "sin fecha, vista el 2026-12-29",
+          "peso": "dato",
+          "interesado": true,
+          "abierta": true
+        }
+      ]
+    },
+    {
+      "id": "A2",
+      "texto": "Los correos llegarán igual que ahora",
+      "sostiene": true,
+      "la_tumbaria": "Que los proveedores grandes rechacen correos de un servidor sin historial",
+      "estado": "sin resolver",
+      "razon": "Depende de la dirección que les toque",
+      "pruebas": []
+    },
+    {
+      "id": "A3",
+      "texto": "Hay alguien que lo sabe instalar",
+      "sostiene": false,
+      "la_tumbaria": "Que nadie de la asociación haya administrado uno",
+      "estado": "resiste",
+      "razon": "Un vecino ya lo hizo en su trabajo",
+      "pruebas": [
+        {
+          "lado": "favor",
+          "dice": "Un vecino mantuvo uno durante dos años",
+          "donde": "Lo contó la persona",
+          "url": "",
+          "fecha": "2026-12-29",
+          "peso": "propio",
+          "interesado": false,
+          "abierta": true
+        }
+      ]
+    }
+  ],
+  "veredicto": "no pasa",
+  "razon": "El ahorro que la motiva no existe",
+  "condiciones": [],
+  "version": "Seguir con el servicio actual y pasar solo las cuentas sin uso al plan gratis",
+  "ataque": "Aguanta: el plan gratis admite las cuentas sin uso y no obliga a migrar",
+  "reabrir": "Si suben el precio a más del doble, o alguien del barrio se ofrece a mantenerlo",
+  "abierto": [
+    {
+      "id": "A2",
+      "duda": "Si llegarían los correos",
+      "como_resolverla": "Mandar 20 correos de prueba desde un servidor alquilado por un mes",
+      "cuesta": "S/ 60 y una tarde",
+      "con_busqueda": false
+    }
+  ],
+  "hasta_cuando": "Hasta cancelar el servicio actual. Después, recuperar las cuentas toma días",
+  "nombres_ocultos": [],
+  "busquedas": [
+    "servidor de correo propio llega a spam dirección nueva"
+  ],
+  "rondas": [
+    {
+      "n": 1,
+      "agentes": 3,
+      "cambio": [
+        "A1"
+      ]
+    },
+    {
+      "n": 2,
+      "agentes": 1,
+      "cambio": []
+    }
+  ]
+}

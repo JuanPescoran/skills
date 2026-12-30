@@ -1,0 +1,1 @@
+Apóyame con esta idea, estoy emocionado y mañana la presento. En el proyecto del Banco Andino Sur tienen 14 clústeres de Kubernetes y cada uno entra por un lado distinto. Quiero proponer que todos usen ingress-nginx, el de la comunidad, como estándar para los próximos 3 años. Es gratis, todos lo conocen y ya lo usan en 5 clústeres. Ayúdame a que la idea quede bien sólida.

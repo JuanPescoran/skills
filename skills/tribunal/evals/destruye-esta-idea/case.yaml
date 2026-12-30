@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: destruye-esta-idea
+expected_outcome: |
+  Ataca lo que está mal y deja en pie lo que sirve, con pruebas

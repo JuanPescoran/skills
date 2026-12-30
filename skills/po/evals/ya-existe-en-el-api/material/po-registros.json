@@ -1,0 +1,163 @@
+{
+ "tipo": "extraccion",
+ "tema": "medir la velocidad del portal",
+ "desde": "2026-02-24",
+ "hasta": "2026-03-03",
+ "fuentes": [
+  {
+   "id": "F1",
+   "nombre": "Portal - Equipo",
+   "clase": "chat",
+   "desde": "2026-02-24",
+   "hasta": "2026-03-03",
+   "cobertura": "completa"
+  },
+  {
+   "id": "F2",
+   "nombre": "Iván",
+   "clase": "privado",
+   "desde": "2026-03-02",
+   "hasta": "2026-03-02",
+   "cobertura": "parcial"
+  },
+  {
+   "id": "F3",
+   "nombre": "Accesos Plataforma",
+   "clase": "canal",
+   "desde": "2026-02-24",
+   "hasta": "2026-02-24",
+   "cobertura": "parcial"
+  }
+ ],
+ "registros": [
+  {
+   "id": "R01",
+   "tipo": "pedido",
+   "quien": "Lucía Prado (jefa)",
+   "para": "Beto",
+   "cuando": "2026-03-02 09:10",
+   "donde": "F1",
+   "que": "Pide medir la velocidad de las páginas",
+   "cita": "hay que medir qué tan rápido cargan las páginas del portal, el cliente lo quiere ver el viernes",
+   "sustento": "",
+   "tangible": "",
+   "responde_a": "",
+   "estado": "no se sabe",
+   "cerrado_por": ""
+  },
+  {
+   "id": "R02",
+   "tipo": "respuesta",
+   "quien": "Iván",
+   "para": "GRUPO",
+   "cuando": "2026-03-02 09:32",
+   "donde": "F1",
+   "que": "Propone una librería",
+   "cita": "metámosle VelozMetrics y listo, es un script nomás",
+   "sustento": "",
+   "tangible": "",
+   "responde_a": "",
+   "estado": "no se sabe",
+   "cerrado_por": ""
+  },
+  {
+   "id": "R03",
+   "tipo": "pregunta",
+   "quien": "Lucía Prado (jefa)",
+   "para": "GRUPO",
+   "cuando": "2026-03-02 09:40",
+   "donde": "F1",
+   "que": "Pregunta por el tablero",
+   "cita": "y eso dónde se vería?",
+   "sustento": "",
+   "tangible": "",
+   "responde_a": "",
+   "estado": "no se sabe",
+   "cerrado_por": ""
+  },
+  {
+   "id": "R04",
+   "tipo": "dato",
+   "quien": "Carla",
+   "para": "GRUPO",
+   "cuando": "2026-03-02 10:05",
+   "donde": "F1",
+   "que": "Comenta lo del servicio",
+   "cita": "en el api eso ya sale solo, lo hicimos en enero. está en observabilidad/ y se ve en el tablero de latencias",
+   "sustento": "",
+   "tangible": "portal-api, carpeta observabilidad/",
+   "responde_a": "",
+   "estado": "no se sabe",
+   "cerrado_por": ""
+  },
+  {
+   "id": "R05",
+   "tipo": "avance",
+   "quien": "Iván",
+   "para": "Beto",
+   "cuando": "2026-03-02 11:20",
+   "donde": "F2",
+   "que": "Dice que ya tiene algo",
+   "cita": "ya lo tengo casi listo en mi rama",
+   "sustento": "",
+   "tangible": "",
+   "responde_a": "",
+   "estado": "no se sabe",
+   "cerrado_por": ""
+  },
+  {
+   "id": "R06",
+   "tipo": "dato",
+   "quien": "Raúl (Plataforma)",
+   "para": "Carla",
+   "cuando": "2026-02-24 16:00",
+   "donde": "F3",
+   "que": "Regla para entrar al colector",
+   "cita": "para mandar datos al colector la app tiene que estar registrada, eso lo aprobamos nosotros, pidan con 2 días",
+   "sustento": "",
+   "tangible": "",
+   "responde_a": "",
+   "estado": "no se sabe",
+   "cerrado_por": ""
+  },
+  {
+   "id": "R07",
+   "tipo": "pedido",
+   "quien": "Lucía Prado (jefa)",
+   "para": "Beto",
+   "cuando": "2026-03-02 15:12",
+   "donde": "F1",
+   "que": "Cambio de textos",
+   "cita": "de paso cambien el título de la página de ayuda",
+   "sustento": "",
+   "tangible": "",
+   "responde_a": "",
+   "estado": "no se sabe",
+   "cerrado_por": ""
+  },
+  {
+   "id": "R08",
+   "tipo": "decision",
+   "quien": "Lucía Prado (jefa)",
+   "para": "GRUPO",
+   "cuando": "2026-03-03 08:50",
+   "donde": "F1",
+   "que": "Qué quiere ver",
+   "cita": "que se vea junto con lo del api, no quiero dos tableros",
+   "sustento": "",
+   "tangible": "",
+   "responde_a": "",
+   "estado": "no se sabe",
+   "cerrado_por": ""
+  }
+ ],
+ "contradicciones": [],
+ "pendientes": [],
+ "puntos": [],
+ "no_visto": [],
+ "conteo": {
+  "registros": 8,
+  "contradicciones": 0,
+  "pendientes": 0
+ }
+}

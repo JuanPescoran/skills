@@ -1,0 +1,30 @@
+[
+  {
+    "id": "copilot-archivos",
+    "afirmacion": "Copilot Chat puede crear archivos y dar un enlace para descargarlos; duran solo la sesión",
+    "url": "",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Microsoft Learn, «Code interpreter» en la documentación de extensibilidad de Microsoft 365 Copilot, actualizada el 16-11-2026. Comprobado con tres archivos JSON reales el 29-12-2026",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29",
+    "cubre": [
+      "Archivos que crea Microsoft 365 Copilot"
+    ],
+    "sostiene": "assets/entrega.txt"
+  },
+  {
+    "id": "listas-software",
+    "afirmacion": "La lista aprobada trae la decisión en texto libre, a veces con condiciones o vacía; la de prohibidos trae una alternativa",
+    "url": "",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Las listas de software de una empresa, de noviembre de 2026. Se miró su forma, no se copió su contenido",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-03-29",
+    "cubre": [
+      "Listas de software aprobado y prohibido de una empresa"
+    ],
+    "sostiene": "scripts/software.py y references/empresa.md"
+  }
+]

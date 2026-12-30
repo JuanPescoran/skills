@@ -1,0 +1,4 @@
+Title,Alternative,Blocked
+Any Torrent Software,None,Yes
+PageSpy Free,OpenTelemetry SDK,No
+AntiVirus - Otro,,Yes

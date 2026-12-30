@@ -1,0 +1,5 @@
+ENTREGA
+- Un solo archivo descargable, {archivo}, en JSON UTF-8. Tómate el tiempo que necesites: no me mandes avances ni preguntes si continúas.
+- Ármalo con código: ve agregando lo que encuentres al mismo archivo hasta terminar todas las fuentes. Al final ábrelo y comprueba que el JSON es válido y que "conteo" coincide con lo que hay.
+- En el chat escribe solo el enlace de descarga y una línea con el conteo.
+- Si aquí no puedes crear archivos, dilo en la primera línea y entrega el mismo JSON, sin sangrías, en un bloque de código.

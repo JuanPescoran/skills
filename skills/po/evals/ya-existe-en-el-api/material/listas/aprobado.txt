@@ -1,0 +1,7 @@
+Product,Vendor,Decision
+Docker Engine CE,Docker,Approved.
+Next.js,Vercel,Approved!
+OpenTelemetry SDK,CNCF,Approved - Only version v1.25+
+Spring Boot,Broadcom,approved
+VeloCity Viewer,Acme,Approved.
+Postman,Postman,Approved as an exception for QA Teams

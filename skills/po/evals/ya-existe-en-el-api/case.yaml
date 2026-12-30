@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ya-existe-en-el-api
+expected_outcome: |
+  Arma un pedido que reusa lo que el api ya tiene, sin mandar a developer a diseñar por su cuenta

@@ -1,0 +1,19 @@
+Comprueba estas afirmaciones en mis chats, correos, reuniones y archivos. No las des por ciertas: busca primero lo que las desmienta.
+
+TEMA: {tema}
+PERIODO: {periodo}
+
+AFIRMACIONES
+{afirmaciones}
+
+{huecos}CÓMO TRABAJAR
+1. Por cada una, ubica el mensaje original. Después busca mensajes posteriores que la cambien, la nieguen o la cierren.
+2. "confirmada" necesita una cita literal. Sin cita es "sin evidencia", aunque parezca cierta.
+3. Si encuentras algo del tema que la contradice, ponlo en "en_contra" aunque no estés seguro.
+
+ESTRUCTURA DEL ARCHIVO
+{"tipo":"auditoria","tema":"",
+"afirmaciones":[{"id":"A1","veredicto":"confirmada, desmentida o sin evidencia","quien":"","cuando":"","donde":"nombre del chat o correo","cita":"","en_contra":{"quien":"","cuando":"","donde":"","cita":""},"nota":""}],
+"encontrado":[{"id":"N1","quien":"","para":"","cuando":"","donde":"","que":"","cita":"","tangible":""}],
+{huecos_estructura}"no_visto":[{"que":"","quien":"","cuando":""}],
+"conteo":{"afirmaciones":0,"encontrado":0}}

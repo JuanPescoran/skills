@@ -1,0 +1,16 @@
+Junta todo lo que hay sobre un tema en mis chats, correos, reuniones y archivos. No resumas, no recomiendes nada y no redactes mensajes.
+
+TEMA: {tema}
+PERIODO: {periodo}
+
+DÓNDE BUSCAR
+{fuentes}
+
+CÓMO TRABAJAR
+1. Primera vuelta: recorre cada fuente día por día, desde el inicio hasta el final del periodo. Los chats privados cuentan como una fuente cada uno.
+2. Segunda vuelta: con todos los registros juntos, llena "responde_a", "estado" y "cerrado_por". Un pedido o una pregunta está cerrado solo si otro registro lo responde o muestra que se hizo.
+3. Contradicciones: el mismo punto con dos valores, fechas, responsables o decisiones distintas.
+4. Pendientes: pedidos, preguntas y promesas que siguen abiertos al final del periodo.
+5. "ya_hecho": lo que alguien ya construyó o desplegó sobre esto, en este proyecto o en otro, aunque lo comenten de paso. "aprobaciones": qué permiso hace falta, quién lo da y si ya lo dio. "personas": quién lo pidió, quién lo hace y quién lo conoce.
+6. "puntos": por cada cosa que nombra TEMA, qué registros la tratan. Si no hay ninguno, búscala otra vez por su nombre antes de dejarla vacía.
+

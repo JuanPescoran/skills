@@ -1,0 +1,16 @@
+Busca si en mi empresa ya existe algo que resuelva este problema, antes de que alguien lo construya de nuevo.
+
+PROBLEMA: «{pista}»
+
+CÓMO BUSCAR
+1. Busca por lo que resuelve, no por un nombre: puede llamarse de cualquier forma. Anota qué palabras usaste.
+2. Revisa SharePoint, OneDrive, sitios y wikis internos, correos, chats, canales y reuniones, también de otros proyectos a los que tengo acceso.
+3. Cuentan los procesos y frameworks oficiales, las plantillas, las herramientas, y también una costumbre que un equipo ya usa sin haberla escrito.
+4. De cada uno di qué resuelve, quién lo mantiene, qué no cubre según lo que está escrito, y si sigue vigente.
+5. No recomiendes. Si no encuentras nada, entrega la lista vacía y di dónde buscaste.
+
+ESTRUCTURA DEL ARCHIVO
+{"tipo":"precedentes","problema":"","palabras_usadas":[],"donde_busque":[],
+"encontrado":[{"id":"P1","nombre":"","clase":"proceso, framework, plantilla, herramienta o costumbre","que_resuelve":"","que_no_cubre":"","responsable":"","donde":"sitio, chat o archivo","actualizado":"","vigente":"si, no o no se sabe","cita":""}],
+"no_visto":[{"que":"","quien":"","cuando":""}],
+"conteo":{"encontrado":0}}

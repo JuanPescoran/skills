@@ -1,0 +1,12 @@
+No sigas mandándolo por partes. Junta en un solo archivo todo lo que falta del reporte de este chat.
+
+TEMA: {tema}
+PERIODO: {periodo}
+YA TENGO: hasta {ultimo}. Numera desde el que sigue y no repitas los anteriores en "registros".
+
+{huecos}CÓMO TRABAJAR
+1. Continúa desde ahí hasta el final del periodo, en todas las fuentes.
+2. "contradicciones" y "pendientes" son de todo el periodo: ten en cuenta también los registros que ya me diste, y cítalos por su número.
+3. Llena "responde_a", "estado" y "cerrado_por" cuando tengas todo junto. Si un registro nuevo cierra uno anterior, dilo en "responde_a".
+4. "puntos": por cada cosa que nombra TEMA, qué registros la tratan, contando los anteriores. Si no hay ninguno, búscala otra vez por su nombre antes de dejarla vacía.
+

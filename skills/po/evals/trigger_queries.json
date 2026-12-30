@@ -1,0 +1,82 @@
+[
+  {
+    "query": "mi jefe puso «arréglalo» en el grupo y no sé de qué habla",
+    "should_trigger": true
+  },
+  {
+    "query": "hay que medir qué tan rápido cargan las páginas, creo que el backend ya tiene algo",
+    "should_trigger": true
+  },
+  {
+    "query": "mi jefe pregunta si ya aplicamos los cambios de las vulnerabilidades, ¿qué le respondo?",
+    "should_trigger": true
+  },
+  {
+    "query": "pregúntale a Beto qué imagen base está usando el pipeline",
+    "should_trigger": true
+  },
+  {
+    "query": "me dijeron que algo falla con el comprobante, pero no sé en qué chat está ni quién lo vio",
+    "should_trigger": true
+  },
+  {
+    "query": "aquí está lo que respondió Copilot, sácame el pedido",
+    "should_trigger": true
+  },
+  {
+    "query": "anota que Carla dijo que la sesión dura 15 minutos",
+    "should_trigger": true
+  },
+  {
+    "query": "¿podemos usar esta librería o hay que pedir aprobación?",
+    "should_trigger": true
+  },
+  {
+    "query": "¿quién quedó en pasar los accesos la semana pasada?",
+    "should_trigger": true
+  },
+  {
+    "query": "llegó esta captura y no entiendo qué me están pidiendo",
+    "should_trigger": true
+  },
+  {
+    "query": "avísale a la PM que el pase se mueve al lunes",
+    "should_trigger": true
+  },
+  {
+    "query": "agrega esta línea en el pipeline",
+    "should_trigger": false
+  },
+  {
+    "query": "revisa este PR",
+    "should_trigger": false
+  },
+  {
+    "query": "redáctame un correo para pedirle más plazo a mi profesor",
+    "should_trigger": false
+  },
+  {
+    "query": "resume este documento",
+    "should_trigger": false
+  },
+  {
+    "query": "busca cómo se recomienda hoy hacer reintentos en Spring",
+    "should_trigger": false
+  },
+  {
+    "query": "¿por qué falla este test de integración?",
+    "should_trigger": false
+  },
+  {
+    "query": "hazme una skill para las actas",
+    "should_trigger": false
+  },
+  {
+    "query": "traduce este párrafo al inglés",
+    "should_trigger": false
+  },
+  {
+    "query": "escríbele a mi casero que pago el viernes",
+    "should_trigger": false
+  }
+]

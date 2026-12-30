@@ -1,0 +1,15 @@
+Reconstruye la historia de un mensaje. Me llegó suelto y no sé de qué habla.
+
+MENSAJE: «{pista}»
+PERIODO: {periodo}
+
+CÓMO TRABAJAR
+1. Ubica el mensaje. Si hay varios parecidos, registra todos y pon en "origen" el más probable.
+2. Hacia atrás: qué se venía hablando, quién lo pidió primero, y de qué pantalla, archivo, error o captura habla. Si dice "eso", "esto" o "lo de ayer", busca la cita que muestra a qué se refiere.
+3. Hacia adelante: quién respondió, qué se hizo y cómo quedó.
+4. Busca el mismo asunto en otros chats, privados, correos y reuniones de esos días.
+5. Con todo junto, da una segunda vuelta para llenar "responde_a", "estado" y "cerrado_por". Un pedido está cerrado solo si otro registro muestra que se hizo.
+6. "ya_hecho": qué hay hecho de esto, como una rama, un PR, un merge o un despliegue, en qué ambiente está y con qué se comprueba.
+7. "aprobaciones": qué visto bueno hace falta para seguir, en especial para producción, quién lo da y si ya lo dio.
+8. "personas": quién lo pidió, quién lo está haciendo y quién lo conoce.
+

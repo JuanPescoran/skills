@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tres-mensajes
+expected_outcome: |
+  Escribe dos chats cortos y un correo directo, que suenen a una persona

@@ -1,0 +1,23 @@
+Ayúdame a ubicar un asunto en mis chats, correos, reuniones y archivos. Todavía no sé en qué chat está, quién lo lleva ni con qué nombre lo llaman.
+
+PISTA: «{pista}»
+PERIODO: {periodo}
+
+CÓMO BUSCAR
+1. Busca la pista tal cual. Después con sinónimos, siglas, errores de escritura, y nombres de pantallas, archivos o sistemas relacionados.
+2. Donde haya una coincidencia, lee la conversación de alrededor y saca de ahí otros nombres del mismo asunto. Repite la búsqueda con esos nombres.
+3. Revisa chats grupales y privados, canales, correos, reuniones y archivos compartidos. En "no_visto" di cuáles no pudiste revisar.
+4. Si la pista puede ser dos asuntos distintos, ponlos por separado. No elijas tú.
+5. "ya_hecho": lo que alguien ya construyó o desplegó sobre esto, en este proyecto o en otro, aunque lo comenten de paso. "aprobaciones": qué permiso hace falta, quién lo da y si ya lo dio.
+6. De cada persona di solo lo que muestran sus mensajes sobre este asunto: qué pidió, qué hizo o qué decidió.
+
+ESTRUCTURA DEL ARCHIVO
+{"tipo":"exploracion","pista":"","palabras_usadas":[],
+"asuntos":[{"id":"T1","nombre":"","otros_nombres":[],"resumen":"dos frases","desde":"","hasta":"","fuentes":["F1"],"personas":[""],"cita":"","quien":"","cuando":"","por_que_coincide":""}],
+"fuentes":[{"id":"F1","nombre":"exacto, como aparece","clase":"chat, privado, canal, correo, reunion o archivo","participantes":[],"desde":"","hasta":"","cobertura":"completa, parcial o sin acceso"}],
+"personas":[{"nombre":"","papel_en_el_asunto":"","cita":"","donde":"F1","cuando":""}],
+"ya_hecho":[{"que":"código, rama, PR, merge, despliegue, tablero o documento que ya existe sobre esto","donde":"","ambiente":"","quien":"","cuando":"","cita":""}],
+"aprobaciones":[{"que":"permiso o visto bueno que hace falta","quien_la_da":"","estado":"dada, pedida, falta o no se sabe","cuanto_tarda":"","cita":"","cuando":""}],
+"archivos":[{"nombre":"","quien":"","cuando":"","donde":"F1"}],
+"no_visto":[{"que":"","quien":"","cuando":""}],
+"conteo":{"asuntos":0,"fuentes":0,"personas":0}}

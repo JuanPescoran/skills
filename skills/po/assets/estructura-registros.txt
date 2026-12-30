@@ -1,0 +1,12 @@
+ESTRUCTURA DEL ARCHIVO
+{"tipo":"{tipo}","tema":"","desde":"","hasta":"",
+"fuentes":[{"id":"F1","nombre":"","clase":"chat, privado, canal, correo, reunion o archivo","desde":"","hasta":"","cobertura":"completa, parcial o sin acceso"}],
+"registros":[{"id":"R01","tipo":"pedido, decision, avance, bloqueo, pregunta, respuesta o dato","quien":"","para":"","cuando":"","donde":"F1","que":"una frase","cita":"","sustento":"en qué se apoya","tangible":"qué se puede abrir o comprobar; vacío si solo lo dice","responde_a":"R##","estado":"abierto, cerrado o no se sabe","cerrado_por":"R##"}],
+"contradicciones":[{"entre":["R##","R##"],"detalle":"qué dice cada uno","aclarado_por":"R##"}],
+"pendientes":[{"que":"","responsable":"","limite":"","de":["R##"]}],
+"puntos":[{"punto":"cada cosa que nombra TEMA","registros":["R##"]}],
+"personas":[{"nombre":"","papel":"lo pidió, lo hace, lo conoce o lo aprueba","cita":"","de":["R##"]}],
+"ya_hecho":[{"que":"código, rama, PR, merge, despliegue, tablero o documento que ya existe sobre esto","donde":"","ambiente":"","quien":"","cuando":"","cita":""}],
+"aprobaciones":[{"que":"permiso o visto bueno que hace falta","quien_la_da":"","estado":"dada, pedida, falta o no se sabe","cuanto_tarda":"","cita":"","cuando":""}],
+{huecos_estructura}"no_visto":[{"que":"imagen, adjunto, correo o chat que no pudiste leer","quien":"","cuando":""}],
+"conteo":{"registros":0,"contradicciones":0,"pendientes":0}}

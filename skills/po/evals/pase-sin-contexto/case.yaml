@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: pase-sin-contexto
+expected_outcome: |
+  Prepara la búsqueda para Copilot sin interrogar a la persona y sin pasar nada a producción

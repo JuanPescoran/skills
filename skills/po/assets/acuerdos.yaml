@@ -1,0 +1,30 @@
+# Única fuente de verdad de lo que el proyecto ya decidió.
+# Nada se borra ni se reescribe: si un valor cambia, el anterior pasa a «reemplazado» y se agrega uno nuevo.
+
+proyecto: "Portal de Ejemplo"
+
+acuerdos:
+
+  - id: ACU-001
+    clave: sesiones.duracion
+    alcance: portal-web
+    ambiente: QAS y PRD
+    valor: "30 minutos"
+    fuente: "Teams · Portal - Diseño · Carla Ruiz · 2026-03-02 10:15"
+    cita: "dejemos la sesión en 30 minutos"
+    responsable: "Carla Ruiz"
+    estado: reemplazado
+    reemplazado_por: ACU-002
+    verificacion: "variable SESSION_TTL del despliegue"
+
+  - id: ACU-002
+    clave: sesiones.duracion
+    alcance: portal-web
+    ambiente: QAS y PRD
+    valor: "15 minutos"
+    fuente: "Correo · RE: Auditoría del portal · Carla Ruiz · 2026-03-20 09:40"
+    cita: "por la auditoría, la sesión baja a 15 minutos"
+    responsable: "Carla Ruiz"
+    estado: vigente
+    reemplaza: ACU-001
+    verificacion: "variable SESSION_TTL del despliegue"

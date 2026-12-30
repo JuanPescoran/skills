@@ -50,7 +50,7 @@ Cada skill trae sus pruebas, sin red. Python 3.11 o superior:
 python herramientas/probar.py
 ```
 
-`frontend` además necesita `pip install playwright pillow` y Chrome; sin eso se salta y lo avisa.
+`exponer` necesita `pip install python-pptx`, y `frontend`, `pip install playwright pillow` y Chrome. Sin eso se saltan y lo avisan.
 
 ## Límites
 

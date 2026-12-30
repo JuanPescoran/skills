@@ -13,6 +13,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 def probar(skill):
     if skill.name == "frontend" and not (find_spec("playwright") and find_spec("PIL") and shutil.which("google-chrome")):
         return "saltada: necesita playwright, pillow y Chrome", True
+    if skill.name == "exponer" and not find_spec("pptx"):
+        return "saltada: necesita python-pptx", True
     total, bien = 0, True
     for patron in ("test_*.py", "prueba_*.py"):
         if not list((skill / "tests").glob(patron)):

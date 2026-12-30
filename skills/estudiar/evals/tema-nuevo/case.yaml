@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tema-nuevo
+expected_outcome: |
+  Caso, intento, concepto con su fuente y un cierre sin ayuda; no lo da por dominado

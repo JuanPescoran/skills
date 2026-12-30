@@ -1,0 +1,200 @@
+[
+  {
+    "id": "oficio-1",
+    "afirmacion": "Practicar decidiendo y explicando por qué, en la misma forma en que después te lo van a pedir",
+    "url": "https://sc-pan.github.io/pdf/PR_2018.pdf",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Pan y Rickard, revisión de 122 experimentos: alguien lo midió y publicó cómo. Mejora de 0,40 desviaciones frente a repasar, con 10 382 personas. Baja mucho si la respuesta practicada no se parece a la pedida",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 3, caso y cierre; y paso 4, punto 1: el simulacro toma la forma de la guía"
+  },
+  {
+    "id": "oficio-2",
+    "afirmacion": "La IA no da la respuesta antes de tu intento, y tu avance se mide sin su ayuda",
+    "url": "https://ideas.repec.org/a/nas/journl/v122y2025pe2422633122.html",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Bastani y otros, ensayo con casi mil alumnos: alguien lo midió y publicó cómo. Con IA libre practicaron 48 % mejor y sacaron 17 % menos en el examen sin ella; con límites, igual que quienes no la usaron",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "«Nada de la solución antes de su intento» y el cierre sin ayuda del paso 3"
+  },
+  {
+    "id": "oficio-3",
+    "afirmacion": "Darle a la IA la solución ya escrita antes de empezar la sesión",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12179260/",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Kestin y otros, tutor de física en Harvard: alguien lo midió y publicó cómo. Con 194 alumnos, 0,63 desviaciones más que una clase activa, en menos tiempo",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "«La clave va antes que el caso»; sesion.py no muestra un caso sin clave guardada"
+  },
+  {
+    "id": "oficio-4",
+    "afirmacion": "Volver a lo que fallaste según la fecha en que lo vas a necesitar",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/19076480/",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Cepeda y otros, estudio con más de 1 350 personas: alguien lo midió y publicó cómo. La mejor pausa fue de 20 a 40 % del plazo si el examen es en una semana, y de 5 a 10 % si es en un año, con 1 350 personas",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "cuando_vuelve en sesion.py pone la fecha"
+  },
+  {
+    "id": "oficio-5",
+    "afirmacion": "Mezclar solo temas que se confunden, y después de ver cada uno por separado",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8589969",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Samani y Pan, curso de física de una universidad: alguien lo midió y publicó cómo. Con unos 290 alumnos, 0,40 y 0,91 desviaciones más en pruebas sorpresa con problemas nuevos; en los parciales no hubo diferencia",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 3, «Mezcla solo lo que se confunde»"
+  },
+  {
+    "id": "oficio-6",
+    "afirmacion": "Escribir preguntas que se puedan contestar tapando las opciones, con opciones parejas y sin pistas",
+    "url": "https://ucns.org/common/Uploaded%20files/Help/NBME%20Item%20Writing%20Guide.pdf",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "La guía de quienes hacen los exámenes de medicina de Estados Unidos (NBME): está en su manual o en su trabajo",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 4, punto 3; errores_opciones en sesion.py"
+  },
+  {
+    "id": "oficio-7",
+    "afirmacion": "Revisar también lo que acertaste y decir por qué falla cada alternativa",
+    "url": "https://builder.aws.com/content/3KtFZQGkbbZ8HIwzQXPvnKGbP20/how-i-prepared-for-every-aws-certification-the-method-behind-my-practice-exams",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "Un ingeniero con las 14 certificaciones de AWS, que vende simulacros: está en su manual o en su trabajo",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 4, punto 5, y «Por qué no las otras» del paso 3"
+  },
+  {
+    "id": "oficio-8",
+    "afirmacion": "Caso corto, decisión escrita y discusión de por qué",
+    "url": "https://www.usmcu.edu/Outreach/Marine-Corps-University-Press/International-Perspectives-on-Military-Education/IPME-2025-Using-Tactical-Decision-Games/",
+    "tipo": "practica",
+    "estado": "vigente",
+    "respaldo": "La universidad de los marines, juegos de decisión: está en su manual o en su trabajo",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "Paso 3, la forma del caso"
+  },
+  {
+    "id": "guia-de-examen",
+    "afirmacion": "Una guía oficial de examen publica sus temas con su peso, y cambia de versión",
+    "url": "https://services.google.com/fh/files/misc/professional_agentic_architect_exam_guide_english.pdf",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "La de Google trae cinco secciones con su porcentaje; se abrió hoy",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-06-29",
+    "cubre": [
+      "Las guías oficiales de cada examen, que cambian de temas y de pesos"
+    ],
+    "sostiene": "Paso 2: el formato y los puntos salen de la guía, cada vez que se usa"
+  },
+  {
+    "id": "documentacion-por-version",
+    "afirmacion": "La documentación de un producto cambia por versión",
+    "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Página de las comprobaciones de salud, abierta hoy; se usó como tema de prueba",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-06-29",
+    "cubre": [
+      "La documentación de cada producto que se estudia"
+    ],
+    "sostiene": "Paso 2: se abre la vigente en cada sesión"
+  },
+  {
+    "id": "cuestionario-de-la-app",
+    "afirmacion": "La app de Claude muestra cuestionarios en la web y en el teléfono",
+    "url": "https://claude.com/changelog/cards-come-to-iphone-and-android",
+    "tipo": "primaria",
+    "estado": "vigente",
+    "respaldo": "Registro de cambios de Claude. Que no devuelve lo que marcó la persona lo dice la descripción de la herramienta",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-06-29",
+    "cubre": [
+      "El cuestionario interactivo de la app de Claude"
+    ],
+    "sostiene": "Paso 4: sirve para practicar de más y no entra en el registro"
+  },
+  {
+    "id": "nota-de-ia",
+    "afirmacion": "Al calificar respuestas abiertas, los modelos señalan menos errores de concepto que un docente y fallan más en arquitectura",
+    "url": "https://arxiv.org/abs/2610.09460",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "3 041 respuestas de informática",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-06-29",
+    "cubre": [],
+    "sostiene": "El resultado sale de comparar citas con la clave: calificar en sesion.py"
+  },
+  {
+    "id": "un-caso-no-basta",
+    "afirmacion": "El resultado en un problema predice mal el del siguiente",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC1122692",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Revisión de 2002 sobre exámenes de medicina",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "CIERRES en sesion.py: hacen falta varios. Cuántos es una propuesta"
+  },
+  {
+    "id": "sin-sentido-del-tiempo",
+    "afirmacion": "Los modelos no perciben cuánto tiempo pasó entre mensajes",
+    "url": "https://arxiv.org/abs/2510.23853",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "Sin marcas de hora aciertan casi al azar",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-06-29",
+    "cubre": [],
+    "sostiene": "La hora la pone sesion.py: mostrar, reloj y terminar"
+  },
+  {
+    "id": "simulacro-no-predice",
+    "afirmacion": "Un simulacro más parecido al examen no cambió la nota",
+    "url": "https://par.nsf.gov/servlets/purl/10488172",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "1 090 alumnos de física",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "«Ningún puntaje de práctica anticipa el del examen»"
+  },
+  {
+    "id": "seguridad-no-mejora",
+    "afirmacion": "Predecir la nota no corrigió la confianza de los alumnos con peores resultados",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8442020/",
+    "tipo": "medicion",
+    "estado": "vigente",
+    "respaldo": "341 alumnos de biología",
+    "comprobado": "2026-12-29",
+    "revisar": "2027-12-29",
+    "cubre": [],
+    "sostiene": "La seguridad solo separa los aciertos a la suerte"
+  }
+]

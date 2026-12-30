@@ -1,0 +1,10 @@
+{
+ "fuente": "material: exam-guide.pdf, page 3",
+ "preguntas": 60,
+ "minutos": 100,
+ "palabras_min": 120,
+ "palabras_max": 180,
+ "idioma": "en",
+ "estilo": "Escenario de un equipo con sus límites y un bloque de configuración; pregunta qué harías",
+ "opciones": 4
+}

@@ -1,0 +1,66 @@
+[
+  {
+    "query": "quiero estudiar terraform, tengo una hora",
+    "should_trigger": true
+  },
+  {
+    "query": "me toca dar el examen otra vez, ¿por dónde empiezo?",
+    "should_trigger": true
+  },
+  {
+    "query": "explícame redes en kubernetes pero que se me quede",
+    "should_trigger": true
+  },
+  {
+    "query": "hazme un simulacro como el de verdad",
+    "should_trigger": true
+  },
+  {
+    "query": "¿qué me toca repasar hoy?",
+    "should_trigger": true
+  },
+  {
+    "query": "¿qué es un pod?",
+    "should_trigger": false
+  },
+  {
+    "query": "¿vale la pena sacar la certificación de arquitecto?",
+    "should_trigger": false
+  },
+  {
+    "query": "arregla este workflow que falla",
+    "should_trigger": false
+  },
+  {
+    "query": "ármame las diapositivas para exponer el tema",
+    "should_trigger": false
+  },
+  {
+    "query": "resúmeme este pdf en cinco puntos",
+    "should_trigger": false
+  },
+  {
+    "query": "el viernes tengo entrevista técnica y me van a preguntar de sql",
+    "should_trigger": true
+  },
+  {
+    "query": "ponme casos de seguridad en la nube, quiero practicar",
+    "should_trigger": true
+  },
+  {
+    "query": "siempre me enredo con los permisos de git, ayúdame a entenderlo de verdad",
+    "should_trigger": true
+  },
+  {
+    "query": "investiga si conviene estudiar rust este año",
+    "should_trigger": false
+  },
+  {
+    "query": "¿cuál es el comando para ver los logs del contenedor anterior?",
+    "should_trigger": false
+  },
+  {
+    "query": "¿cuándo vence mi certificación?",
+    "should_trigger": false
+  }
+]

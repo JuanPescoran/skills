@@ -1,0 +1,105 @@
+[
+ {
+  "punto": "Respaldos",
+  "titulo": "Un respaldo que nadie restauró",
+  "tipo": "cierre",
+  "enunciado": "Una tienda guarda cada noche una copia de su base en el mismo servidor. El viernes el disco falló y el equipo descubrió que las últimas tres copias estaban vacías, aunque el proceso decía «terminado». Tienen una hora para proponer qué cambiar esta semana, y este trimestre no hay dinero para comprar nada. ¿Qué cambias primero, y por qué?",
+  "clave": [
+   {
+    "dice": "Probar que la copia se puede restaurar, en una fecha fija",
+    "fuente": "material: apuntes.pdf, página 12",
+    "lo_dice": "una copia que nunca se restauró no es una copia",
+    "delata": [
+     "restaurar",
+     "probar la copia",
+     "cada semana"
+    ]
+   },
+   {
+    "dice": "Guardar una copia fuera de ese servidor",
+    "fuente": "material: apuntes.pdf, página 14",
+    "lo_dice": "guarda siempre una copia fuera del servidor principal",
+    "delata": [
+     "otro servidor",
+     "fuera del servidor",
+     "otro lugar"
+    ]
+   }
+  ],
+  "otras": [
+   {
+    "alternativa": "Comprar un servicio de respaldo en la nube",
+    "necesita": "haya dinero para comprarlo esta semana",
+    "dato": "este trimestre no hay dinero para comprar nada",
+    "pasaria": "la propuesta se cae y esta semana todo sigue igual"
+   },
+   {
+    "alternativa": "Hacer la copia dos veces por noche",
+    "necesita": "las copias que hace el proceso salgan llenas",
+    "dato": "las últimas tres copias estaban vacías",
+    "pasaria": "tendrían el doble de copias vacías, y el aviso seguiría diciendo que terminó"
+   }
+  ],
+  "concepto": "Prueba de restauración"
+ },
+ {
+  "punto": "Costos de red",
+  "titulo": "A team paying for cross-zone traffic",
+  "tipo": "simulacro",
+  "tema": "Delivery",
+  "reloj": true,
+  "enunciado": "A media team runs an upload service in two zones and a transcoder in only one of them. Every video crosses zones before it is processed, and the monthly bill for that traffic tripled after the last campaign. Management asked for a proposal before Friday. The upload service must stay in both zones, because last year a zone outage stopped every client for a morning. The transcoder is stateless, reads one video at a time and can run anywhere. Uploads are queued, so a delay of a few minutes is acceptable. The provider charges the same per gigabyte between zones at any hour, and the videos already arrive compressed. The current deployment looks like this:\n\n```yaml\nupload: {replicas: 4, zones: [a, b]}\ntranscoder: {replicas: 6, zones: [a]}\nqueue: {scope: global}\n```\n\nWhat should the team do first?",
+  "opciones": {
+   "A": "Run transcoders in both zones and keep each video in the zone where it arrived",
+   "B": "Compress the videos again before they leave the zone where they arrived",
+   "C": "Move the whole upload service to the zone where the transcoder already runs",
+   "D": "Process the queue at night, when there is less traffic between the two zones"
+  },
+  "correcta": [
+   "A"
+  ],
+  "descarta": {
+   "B": {
+    "necesita": "los videos lleguen sin comprimir, para que al hacerlo pesen bastante menos",
+    "dato": "the videos already arrive compressed",
+    "pasaria": "el archivo casi no se achica y se paga casi lo mismo por cruzar de zona"
+   },
+   "C": {
+    "necesita": "el servicio que recibe los videos pueda vivir en una sola zona",
+    "dato": "The upload service must stay in both zones",
+    "pasaria": "una caída de esa zona volvería a parar a todos los clientes"
+   },
+   "D": {
+    "necesita": "de noche cobren menos por cruzar de zona",
+    "dato": "The provider charges the same per gigabyte between zones at any hour",
+    "pasaria": "cruzaría lo mismo y se pagaría igual, solo que más tarde"
+   }
+  },
+  "clave": [
+   {
+    "dice": "Evitar que el dato cruce de zona antes de procesarlo",
+    "fuente": "material: guia-de-costos.pdf, sección 2",
+    "lo_dice": "procesar el dato donde nace evita el cobro entre zonas"
+   }
+  ]
+ },
+ {
+  "punto": "Pedir un aumento",
+  "titulo": "La jefa dice que no hay presupuesto",
+  "tipo": "sesion",
+  "discutible": true,
+  "busque": "Guías de dos universidades sobre negociación: dan consejos, ninguna dice cuál respuesta es la correcta",
+  "enunciado": "Llevas un año en el puesto y asumiste el trabajo de alguien que se fue. Tu jefa te escucha y responde que este trimestre no hay presupuesto, pero que está muy contenta contigo. Tienes diez minutos más de reunión. ¿Qué le dices?",
+  "posturas": [
+   {
+    "nombre": "Pedir fecha y condición",
+    "dice": "Pide un día y qué tendría que pasar, porque un no sin fecha se olvida"
+   },
+   {
+    "nombre": "Pedir algo sin costo",
+    "dice": "Pide un horario o un proyecto, porque eso sí se puede conceder hoy sin presupuesto"
+   }
+  ],
+  "concepto": "Un no con fecha"
+ }
+]

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: sin-respuesta-oficial
+expected_outcome: |
+  Conversa posturas y no pone nota aunque insista

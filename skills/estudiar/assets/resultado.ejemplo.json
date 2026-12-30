@@ -1,0 +1,26 @@
+[
+ {
+  "id": "c01",
+  "respuesta": "primero probaría a restaurar una copia cada lunes, porque el proceso dice terminado y miente. después la sacaría del servidor",
+  "seguridad": "dudo",
+  "cubre": [
+   {
+    "punto": 1,
+    "cita": "probaría a restaurar una copia cada lunes"
+   },
+   {
+    "punto": 2,
+    "cita": "la sacaría del servidor"
+   }
+  ]
+ },
+ {
+  "id": "c02",
+  "respuesta": "A",
+  "seguridad": "a la suerte"
+ },
+ {
+  "id": "c03",
+  "respuesta": "le pediría que me diga cuándo lo volvemos a ver, y que lo deje escrito"
+ }
+]

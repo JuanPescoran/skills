@@ -1,0 +1,152 @@
+{
+ "version": 1,
+ "tema": "operaciones-nube",
+ "para_que": "Examen ACO-A",
+ "fecha_meta": "2027-01-12",
+ "casos": [
+  {
+   "id": "r01",
+   "punto": "Permisos mínimos",
+   "titulo": "Un pipeline con permisos de administrador",
+   "tipo": "sesion",
+   "clave": [
+    {
+     "dice": "Solo lectura sobre el recurso que usa, con identidad propia",
+     "fuente": "https://example.org/fuente-1"
+    }
+   ],
+   "guardado": "2026-12-14T19:00:00",
+   "mostrado": "2026-12-14T19:04:00",
+   "terminado": "2026-12-14T19:15:00",
+   "resultado": "no",
+   "seguridad": "dudo",
+   "vuelve": "2026-12-17"
+  },
+  {
+   "id": "r02",
+   "punto": "Reintentos con espera",
+   "titulo": "Una integración que golpea a un proveedor caído",
+   "tipo": "sesion",
+   "clave": [
+    {
+     "dice": "Espera creciente con variación y un tope; no reintentar lo que no se arregla solo",
+     "fuente": "https://example.org/fuente-2"
+    }
+   ],
+   "guardado": "2026-12-14T19:00:00",
+   "mostrado": "2026-12-14T19:04:00",
+   "terminado": "2026-12-14T19:15:00",
+   "resultado": "solo",
+   "seguridad": "a la suerte",
+   "vuelve": "2026-12-17"
+  },
+  {
+   "id": "r03",
+   "punto": "Réplicas y reparto",
+   "titulo": "Un servicio con una réplica en una sola zona",
+   "tipo": "sesion",
+   "clave": [
+    {
+     "dice": "Más de una réplica y repartidas en zonas distintas",
+     "fuente": "https://example.org/fuente-3"
+    }
+   ],
+   "guardado": "2026-12-16T19:00:00",
+   "mostrado": "2026-12-16T19:04:00",
+   "terminado": "2026-12-16T19:15:00",
+   "resultado": "con pista",
+   "seguridad": "dudo",
+   "vuelve": "2026-12-19"
+  },
+  {
+   "id": "r04",
+   "punto": "Volver atrás",
+   "titulo": "Un despliegue con migración de base incluida",
+   "tipo": "sesion",
+   "clave": [
+    {
+     "dice": "Separar la migración del despliegue para poder volver",
+     "fuente": "https://example.org/fuente-4"
+    }
+   ],
+   "guardado": "2026-12-17T19:00:00",
+   "mostrado": "2026-12-17T19:04:00",
+   "terminado": "2026-12-17T19:15:00",
+   "resultado": "solo",
+   "seguridad": "lo sé",
+   "vuelve": "2026-12-20"
+  },
+  {
+   "id": "r05",
+   "punto": "Tiempos de espera",
+   "titulo": "Una llamada sin tope que agota conexiones",
+   "tipo": "sesion",
+   "clave": [
+    {
+     "dice": "Tope por llamada menor que el del que llama",
+     "fuente": "https://example.org/fuente-5"
+    }
+   ],
+   "guardado": "2026-12-17T19:00:00",
+   "mostrado": "2026-12-17T19:04:00",
+   "terminado": "2026-12-17T19:15:00",
+   "resultado": "no",
+   "seguridad": "a la suerte",
+   "vuelve": "2026-12-20"
+  },
+  {
+   "id": "r06",
+   "punto": "Alertas",
+   "titulo": "Una alerta que suena por cada error",
+   "tipo": "sesion",
+   "clave": [
+    {
+     "dice": "Alertar por lo que nota el usuario y no por cada causa",
+     "fuente": "https://example.org/fuente-6"
+    }
+   ],
+   "guardado": "2026-12-18T19:00:00",
+   "mostrado": "2026-12-18T19:04:00",
+   "terminado": "2026-12-18T19:15:00",
+   "resultado": "solo",
+   "seguridad": "a la suerte",
+   "vuelve": "2026-12-21"
+  },
+  {
+   "id": "r07",
+   "punto": "Permisos mínimos",
+   "titulo": "Una cuenta de servicio compartida",
+   "tipo": "cierre",
+   "clave": [
+    {
+     "dice": "Una identidad por servicio",
+     "fuente": "https://example.org/fuente-7"
+    }
+   ],
+   "guardado": "2026-12-18T19:00:00",
+   "mostrado": "2026-12-18T19:04:00",
+   "terminado": "2026-12-18T19:15:00",
+   "resultado": "solo",
+   "seguridad": "lo sé",
+   "vuelve": "2026-12-21"
+  },
+  {
+   "id": "r08",
+   "punto": "Configuración",
+   "titulo": "Un secreto dentro del repositorio",
+   "tipo": "sesion",
+   "clave": [
+    {
+     "dice": "Fuera del repositorio, y se cambia porque ya se filtró",
+     "fuente": "https://example.org/fuente-8"
+    }
+   ],
+   "guardado": "2026-12-19T19:00:00",
+   "mostrado": "2026-12-19T19:04:00",
+   "terminado": "2026-12-19T19:15:00",
+   "resultado": "solo",
+   "seguridad": "lo sé",
+   "vuelve": "2026-12-23"
+  }
+ ]
+}

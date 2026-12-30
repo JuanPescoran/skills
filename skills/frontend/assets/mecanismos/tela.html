@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Patrón vivo</title>
+<!-- PATRÓN VIVO. Miles de piezas iguales, cosidas por un punto, que giran una por una: el dibujo cambia al bajar y la mano las peina.
+     Para qué: ropa, tejidos, una comunidad, algo hecho de muchas partes. Es de lo que más se quiere tocar.
+     CAMBIA ESTO: 1) MOTIVOS, cada uno dice si la pieza de ese punto va de un lado o del otro; 2) los dos colores, uno profundo y uno claro que no se parezcan; 3) qué motivo sale en cada sección, con data-m.
+     Cuida: la tela no lleva texto encima. En celular ocupa la mitad de arriba y se queda fija mientras baja el texto; por eso va scroll-padding-top. -->
+<style>
+*{box-sizing:border-box;margin:0;min-width:0}html{scroll-behavior:smooth}body{background:#ece9e2;color:#1b1714;font:400 1.125rem/1.5 system-ui,sans-serif;overflow-x:clip}main{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr)}.t{padding:0 5vw}.tela{position:sticky;top:0;height:100svh;touch-action:none;cursor:grab}canvas{display:block;width:100%;height:100%;background:#4a1220}
+section{min-height:100svh;display:flex;flex-direction:column;justify-content:center}h1,h2{font-weight:600;letter-spacing:-.03em;line-height:1.03;font-size:clamp(2.2rem,4vw,3.6rem);max-width:10ch}p{margin-top:16px;max-width:30ch}
+@media(max-width:820px){html{scroll-padding-top:52svh}main{display:flex;flex-direction:column}.tela{order:-1;height:52svh;z-index:2}section{min-height:48svh;justify-content:start;padding:30px 0}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<main><div class="t"><section data-m="0"><h1>Pásale la mano</h1><p>Hacia arriba sale el claro. Hacia abajo vuelve el oscuro.</p></section><section data-m="1"><h2>Franjas</h2></section><section data-m="2"><h2>Círculos</h2></section></div><div class="tela"><canvas id="tela" role="img" aria-label="Tela de piezas brillantes que giran al pasar la mano"></canvas></div></main>
+<script>
+/* BASE, igual en todos. Cuida el celular: tope de resolución, baja sola si va lento, se detiene si no se ve
+   y deja un solo cuadro si la persona pidió menos movimiento. dibuja(p) recibe:
+   p.t segundos · p.dt · p.x, p.y dedo suavizado de 0 a 1 · p.abajo · p.avance scroll de la zona de 0 a 1 · p.ancho, p.alto, p.dpr
+   Devuelve quita(), para desmontarlo: en React va en el return de useEffect. */
+function lienzo(cv, { dibuja, medida, toca, zona = null, tope = 2, piso = 0.5, cuadroQuieto = 2.4 }) {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const p = { t: 0, dt: 0, x: .62, y: .4, meta: { x: .62, y: .4 }, usado: false, abajo: false, avance: 0, ancho: 1, alto: 1, dpr: 1 };
+  const fin = new AbortController(), oye = { passive: true, signal: fin.signal };
+  let dpr = Math.min(devicePixelRatio || 1, tope), id = 0, previo = 0, lentos = 0, visto = true, desde = 0, largo = 1;
+  const alBajar = () => { p.avance = Math.min(1, Math.max(0, (scrollY - desde) / largo)); if (quieto.matches) uno(); };
+  const lugar = () => { // dónde empieza y cuánto mide la zona; se rehace si la página crece
+    const z = zona ? zona.getBoundingClientRect() : { top: -scrollY, height: document.documentElement.scrollHeight };
+    desde = z.top + scrollY; largo = Math.max(1, z.height - innerHeight); medida?.(p); alBajar();
+  };
+  const talla = () => {
+    const r = cv.getBoundingClientRect();
+    Object.assign(p, { ancho: r.width, alto: r.height, dpr, grano: dpr < (devicePixelRatio || 1) - .01 ? .35 : 1 }); // al estirar la imagen, el grano se vuelve un tejido
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    lugar(); if (quieto.matches) uno(); else { dibuja(p); sigue(); } // cambiar el tamaño borra el lienzo: se pinta en el acto
+  };
+  const uno = () => { if (quieto.matches) { p.t = cuadroQuieto; p.dt = 0; dibuja(p); } else sigue(); };
+  const ciclo = ahora => {
+    id = 0;
+    const ms = previo ? ahora - previo : 16; previo = ahora;
+    p.dt = Math.min(ms, 50) / 1000; p.t += p.dt;
+    const k = 1 - Math.exp(-p.dt * 7); p.x += (p.meta.x - p.x) * k; p.y += (p.meta.y - p.y) * k;
+    dibuja(p);
+    lentos = ms > 24 ? lentos + 1 : Math.max(0, lentos - 1);
+    if (lentos > 8 && dpr > piso) { dpr = Math.max(piso, dpr * .72); lentos = 0; talla(); }
+    sigue();
+  };
+  const sigue = () => { if (!id && visto && !document.hidden && !quieto.matches) id = requestAnimationFrame(ciclo); };
+  const dedo = e => { const r = cv.getBoundingClientRect(); p.usado = true; p.meta.x = (e.clientX - r.left) / r.width; p.meta.y = (e.clientY - r.top) / r.height; };
+  addEventListener('pointermove', dedo, oye);
+  addEventListener('pointerdown', e => { dedo(e); p.abajo = true; toca?.(p.meta.x, p.meta.y, p); uno(); }, oye);
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => p.abajo = false, oye);
+  addEventListener('scroll', alBajar, oye);
+  document.addEventListener('visibilitychange', () => { previo = 0; sigue(); }, oye);
+  quieto.addEventListener('change', () => { previo = 0; uno(); }, oye);
+  const ojos = [new IntersectionObserver(([e]) => { visto = e.isIntersecting; previo = 0; sigue(); }), new ResizeObserver(talla), new ResizeObserver(lugar)];
+  ojos[0].observe(cv); ojos[1].observe(cv); ojos[2].observe(document.body);
+  document.fonts?.ready.then(() => fin.signal.aborted || talla());
+  return { p, talla, uno, quita() { fin.abort(); ojos.forEach(o => o.disconnect()); cancelAnimationFrame(id); id = -1; } };
+}
+/* WebGL sin librerías: un triángulo que cubre el lienzo y tu sombra encima. Devuelve null si el equipo no puede; ahí queda el fondo de CSS. */
+function sombra(cv, codigo) {
+  const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  if (!gl) return null;
+  const arma = (tipo, texto) => { const s = gl.createShader(tipo); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + texto); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; };
+  const g = gl.createProgram();
+  gl.attachShader(g, arma(gl.VERTEX_SHADER, 'void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(p,0,1);}'));
+  gl.attachShader(g, arma(gl.FRAGMENT_SHADER, codigo)); gl.linkProgram(g); gl.useProgram(g);
+  const lugar = {}, u = n => lugar[n] ??= gl.getUniformLocation(g, n);
+  return {
+    gl, u,
+    pon(n, ...v) { v.length === 1 && v[0].length ? gl[`uniform${v[0].n || 3}fv`](u(n), v[0]) : gl[`uniform${v.length}f`](u(n), ...v); },
+    textura(n, unidad, fuente, { repite = false } = {}) {
+      gl.activeTexture(gl.TEXTURE0 + unidad); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fuente); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      for (const e of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, e, repite ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      gl.uniform1i(u(n), unidad);
+    },
+    pinta() { gl.viewport(0, 0, cv.width, cv.height); gl.drawArrays(gl.TRIANGLES, 0, 3); },
+  };
+}
+const rgb = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2);
+/* La tela: lentejuelas cosidas por arriba, una por una. Cada una gira sobre su hilo, tapa a la de al lado y refleja un estudio con luces. */
+const TELA = `
+uniform vec2 uTam, uRej; uniform float uT, uPaso, uDpr; uniform sampler2D uGiro; uniform vec3 uA, uB, uFondo; uniform vec2 uLuz; out vec4 sale;
+float az(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+/* la caída de la tela: pliegues largos, más hondos abajo */
+float pliegue(vec2 p){ float x=p.x+.10*sin(p.y*1.7+uT*.16)+.05*sin(p.y*4.1-uT*.11); float h=sin(x*5.2+.6*sin(p.y*.9))*.60+sin(x*9.7+1.7+p.y*.5)*.25+sin(x*2.1-1.+p.y*1.3+uT*.10)*.55; return h*(.55+.60*p.y); }
+/* el estudio que se refleja: dos ventanales altos, una luz redonda y un piso claro */
+vec3 estudio(vec3 r){ float v=smoothstep(-.7,.9,r.y); vec3 c=mix(vec3(.10,.10,.12),vec3(.42,.43,.47),v);
+  float a=atan(r.x,r.z); c+=vec3(1.,.97,.92)*4.2*smoothstep(.30,.20,abs(a-uLuz.x))*smoothstep(-.15,.10,r.y)*smoothstep(.98,.70,r.y); c+=vec3(.86,.92,1.)*2.4*smoothstep(.16,.09,abs(a-uLuz.x+1.25))*smoothstep(-.4,-.1,r.y); c+=vec3(1.,.9,.86)*1.5*smoothstep(.86,.97,dot(r,normalize(vec3(uLuz.y,-.55,.8)))); return c; }
+void main(){
+  float P=uPaso; vec2 px=vec2(gl_FragCoord.x,uTam.y-gl_FragCoord.y); vec2 u=px/uTam.y; const float e=.004;
+  float h0=pliegue(u); vec2 g=vec2(pliegue(u+vec2(e,0.))-h0,pliegue(u+vec2(0.,e))-h0)/e*.115; vec3 M=normalize(vec3(-g.x,g.y,1.));
+  /* la tela se corre un poco con el pliegue: las filas ondulan */
+  vec2 q=px+vec2(g.x*P*1.2,h0*P*.55+P*1.2); vec2 paso=vec2(P,P*.56); float fila=floor(q.y/paso.y); float R=P*.62;
+  float zt=-9.; vec3 col=uFondo*.10; float borde=0.;
+  for(int j=-3;j<=2;j++) for(int i=-1;i<=1;i++){
+    float f=fila+float(j); float des=mod(f,2.)*.5; float c=floor(q.x/paso.x-des)+float(i); vec2 id=vec2(c,f); vec2 hilo=(id+vec2(des+.5,.5))*paso; vec2 s=(id+.5)/uRej; if(s.x<0.||s.y<0.||s.x>1.||s.y>1.) continue;
+    float az1=az(id), az2=az(id+7.7), az3=az(id+3.1); hilo+=(vec2(az1,az2)-.5)*P*.05;
+    vec2 gi=texelFetch(uGiro,ivec2(id),0).rg; float a=gi.r+(az3-.5)*.20; float ca=cos(a), sa=sin(a);   /* 0: cuelga; pi: hacia arriba */
+    vec2 d=q-hilo; float brazo=R*.80; float alto=max(abs(ca),.06); float yl=d.y/(ca>=0.?alto:-alto); vec2 L=vec2(d.x,yl-brazo)/R; float r=length(L); if(r>1.) continue;
+    float z=sa*(yl/R)*.9+(ca>=0.?-1.:1.)*f*.0009+ (ca>=0.?0.:.02); z+=yl/R*.10*(ca>=0.?1.:-1.); if(z<zt) continue; zt=z;
+    bool frente=ca>=0.; vec3 base=frente?uA:uB;
+    /* copa de seis facetas suaves, con el canto levantado */
+    float an=atan(L.y,L.x), fa=floor(an/1.0472+.5)*1.0472; vec2 nf=mix(L*.42,vec2(cos(fa),sin(fa))*.30*smoothstep(.10,.60,r),.38); vec3 n=vec3(nf.x,-nf.y,1.); n.xy+=(vec2(az1,az2)-.5)*.34; n.xy+=smoothstep(.80,.98,r)*L*vec2(.9,-.9);
+    n=normalize(n); float gx=clamp(a>1.5708?a-3.14159:a,-1.35,1.35); n=vec3(n.x,n.y*cos(gx)-n.z*sin(gx)*-1.,n.y*-sin(gx)+n.z*cos(gx)); n=normalize(vec3(n.xy+M.xy*1.15,max(n.z,.12)));
+    vec3 re=reflect(vec3((u-vec2(.5*uTam.x/uTam.y,.5))*vec2(.35,-.35),-1.),n); re=normalize(re); vec3 E=estudio(re); float fr=pow(1.-clamp(n.z,0.,1.),4.);
+    vec3 c3=E*mix(base,vec3(1.),fr*.6+.02); c3+=base*(.10+.22*max(dot(n,normalize(vec3(-.4,.7,.6))),0.)); float luzE=dot(E,vec3(.33)); c3+=vec3(1.)*pow(max(luzE-2.6,0.),1.5)*.12;
+    /* sombra que deja la de encima y agujero del hilo */
+    float som=mix(.30,1.,smoothstep(-.95,.15,L.y))*mix(.75,1.,smoothstep(1.,.86,r)); c3*=som; float ag=length(vec2(d.x,yl-R*.16))/R; c3=mix(uFondo*.05,c3,smoothstep(.07,.11,ag)); c3=mix(c3,base*.5+.05,smoothstep(.05,.03,abs(d.x)/R)*step(yl,R*.18)*step(0.,yl));
+    col=c3*mix(.16,1.12,smoothstep(-1.05,.75,h0*1.35+g.x*-.30)); borde=smoothstep(1.,.93,r); col*=mix(.45,1.,borde);
+  }
+  col=col*(2.51*col+.03)/(col*(2.43*col+.59)+.14); col=pow(clamp(col,0.,1.),vec3(1./2.2)); sale=vec4(col+(az(gl_FragCoord.xy)-.5)/90.,1.);
+}`;
+function tela(cv, { motivo, A, B, fondo }) {
+  const s = sombra(cv, TELA); if (!s) return null; const gl = s.gl;
+  let P = 20, C = 1, F = 1, ang = new Float32Array(4), vel = new Float32Array(2), meta = new Float32Array(2), cuando = new Float32Array(2), dato = new Float32Array(2), tx = gl.createTexture(), m = 0, reloj = 0, previo = null, brillo = .35;
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tx); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+  const sitio = i => { const f = i / C | 0, c = i % C; return [(c + .5 + (f % 2) * .5) * P, (f + .5) * P * .56]; };
+  /* el dibujo nuevo no aparece: se peina desde un punto, una lentejuela tras otra */
+  const viste = (n, desde) => { m = n; const [x0, y0] = desde ?? [0, 0], W = cv.clientWidth, H = cv.clientHeight, D = Math.hypot(W, H); for (let i = 0; i < C * F; i++) { const [x, y] = sitio(i), t = motivo(n, x / W, y / H, W / H, i / C | 0, i % C) ? Math.PI : 0; if (t !== meta[i]) cuando[i] = reloj + Math.hypot(x - x0, y - y0) / D * 1.5 + Math.random() * .10; meta[i] = t; } };
+  const mano = (x, y, dx, dy) => { const r = Math.max(34, P * 2.6), v = Math.hypot(dx, dy); if (v < .4) return; const c0 = Math.max(0, (x - r) / P | 0), c1 = Math.min(C - 1, (x + r) / P | 0), f0 = Math.max(0, (y - r) / (P * .56) | 0), f1 = Math.min(F - 1, (y + r) / (P * .56) | 0);
+    for (let f = f0; f <= f1; f++) for (let c = c0; c <= c1; c++) { const i = f * C + c, [a, b] = sitio(i), d = Math.hypot(a - x, b - y); if (d > r) continue; const k = 1 - d / r; if (Math.abs(dy) > Math.abs(dx) * .35 && Math.random() < .35 + k) { meta[i] = dy < 0 ? Math.PI : 0; cuando[i] = reloj; } vel[i] += (Math.random() - .3) * k * Math.min(14, v * .5) * (meta[i] > 1 ? -1 : 1); } };
+  const api = { viste, mano, get motivo() { return m; }, cuantas: () => C * F };
+  api.escena = lienzo(cv, { tope: 1.75, piso: .6, cuadroQuieto: 3,
+    medida(p) { const w = p.ancho; const n = Math.round(Math.max(17, Math.min(27, Math.sqrt(p.ancho * p.alto) / 31))), c = Math.ceil(w / n) + 1, f = Math.ceil(p.alto / (n * .56)) + 3; if (n === P && c === C && f === F) return; P = n; C = c; F = f; ang = new Float32Array(C * F); vel = new Float32Array(C * F); meta = new Float32Array(C * F); cuando = new Float32Array(C * F); dato = new Float32Array(C * F * 2); viste(m); ang.set(meta); },
+    dibuja(p) { reloj = p.t; const h = p.dt / 2; for (let k = 0; k < 2 && h; k++) for (let i = 0; i < C * F; i++) { const t = cuando[i] <= reloj ? meta[i] : (meta[i] ? 0 : Math.PI); vel[i] += ((t - ang[i]) * 210 - vel[i] * 15) * h; ang[i] += vel[i] * h; if (ang[i] < -.35) { ang[i] = -.35; vel[i] *= -.3; } if (ang[i] > 3.49) { ang[i] = 3.49; vel[i] *= -.3; } }
+      if (!p.dt) ang.set(meta); for (let i = 0; i < C * F; i++) dato[i * 2] = ang[i]; gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, tx); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RG32F, C, F, 0, gl.RG, gl.FLOAT, dato); gl.uniform1i(s.u('uGiro'), 1);
+      const lx = (p.x - .5) * 1.5 + .25 * Math.sin(p.t * .23) + p.avance * 1.1 - .3; brillo += (lx - brillo) * (p.dt ? 1 - Math.exp(-p.dt * 2.2) : 1); s.pon('uTam', cv.width, cv.height); s.pon('uRej', C, F); s.pon('uT', p.t); s.pon('uPaso', P * p.dpr); s.pon('uDpr', p.dpr); s.pon('uA', ...A); s.pon('uB', ...B); s.pon('uFondo', ...fondo); s.pon('uLuz', brillo, Math.sin(p.t * .3) * .5); s.pinta(); } });
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  cv.addEventListener('pointermove', e => { for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { const a = pos(q); if (previo) mano(...a, a[0] - previo[0], a[1] - previo[1]); previo = a; } }); cv.addEventListener('pointerleave', () => previo = null); cv.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') previo = null; });
+  return api;
+}
+/* CAMBIA ESTO: x, y van de 0 a 1; a es ancho entre alto. true es el lado claro. Con menos de un tercio del lado claro se lee mejor. */
+const MOTIVOS = [(x, y) => Math.abs(x - (.5 + .24 * Math.sin(y * 5))) < .13, (x, y, a) => Math.sin(y * 25 + x * a * 6) > .35, (x, y, a) => Math.floor(Math.hypot((x - .5) * a, y - .5) * 16) % 3 === 1];
+const t = tela(document.getElementById('tela'), { motivo: (n, x, y, a) => MOTIVOS[n](x, y, a), A: rgb('#6d1127'), B: rgb('#f0c8bd'), fondo: rgb('#1d050b') });
+if (t) { const cv = document.getElementById('tela'), ojo = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting && +e.target.dataset.m !== t.motivo) { const m = +e.target.dataset.m; t.viste(m, [m % 2 ? 0 : cv.clientWidth, cv.clientHeight]); t.escena.uno(); } }, { rootMargin: innerWidth > 820 ? '-49% 0px -49% 0px' : '-66% 0px -33% 0px' }); document.querySelectorAll('[data-m]').forEach(e => ojo.observe(e)); }
+</script></body></html>

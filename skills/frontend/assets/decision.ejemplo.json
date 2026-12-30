@@ -1,0 +1,15 @@
+{
+  "que": "Poner un botón para prender toda la luz",
+  "por": "Renata pidió «una opción normal, por si alguien no entiende»",
+  "toca": "idea",
+  "opciones": [
+    {"nombre": "Botón de luz arriba", "favor": "nadie se queda sin leer", "contra": "si es lo primero que se ve, nadie usa la linterna"},
+    {"nombre": "Prenderla sola a los 8 segundos sin tocar", "favor": "ayuda solo a quien se quedó quieto", "contra": "a quien lee despacio lo interrumpe"},
+    {"nombre": "Dejarlo como está", "favor": "la idea queda entera", "contra": "quien usa lector de pantalla o teclado no tiene dedo"}
+  ],
+  "elegida": "Botón de luz arriba",
+  "porque": "que se pueda leer va antes que la idea, y pequeño en la esquina no la tapa",
+  "cambiaria_si": "más de la mitad de la gente lo toca antes que la linterna",
+  "reemplaza": [],
+  "pruebas": [{"tipo": "primera_pantalla", "sel": "#luz"}, {"tipo": "texto", "dice": "Prender la luz"}]
+}

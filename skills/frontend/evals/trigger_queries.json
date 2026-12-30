@@ -1,0 +1,66 @@
+[
+  {
+    "query": "hazme la web de mi proyecto, algo que nadie haya visto",
+    "should_trigger": true
+  },
+  {
+    "query": "un cliente quiere una página para su clínica y me pasó su logo",
+    "should_trigger": true
+  },
+  {
+    "query": "esta pantalla se ve plana, mejórala",
+    "should_trigger": true
+  },
+  {
+    "query": "diseña las pantallas de mi app de vocabulario",
+    "should_trigger": true
+  },
+  {
+    "query": "quiero un portafolio con 3D",
+    "should_trigger": true
+  },
+  {
+    "query": "arregla el error 500 del login",
+    "should_trigger": false
+  },
+  {
+    "query": "hazme las diapositivas de esta web",
+    "should_trigger": false
+  },
+  {
+    "query": "agrega un botón de exportar igual a los que ya hay",
+    "should_trigger": false
+  },
+  {
+    "query": "¿conviene usar three.js o babylon?",
+    "should_trigger": false
+  },
+  {
+    "query": "conecta este formulario con la base de datos",
+    "should_trigger": false
+  },
+  {
+    "query": "la página de mi evento parece hecha con plantilla, dale vida",
+    "should_trigger": true
+  },
+  {
+    "query": "en el celular se me corta todo y se ve horrible, arréglalo",
+    "should_trigger": true
+  },
+  {
+    "query": "quiero cambiar el diseño de mi landing, ¿qué dejarías y qué no?",
+    "should_trigger": true
+  },
+  {
+    "query": "hazme un gráfico de barras con estas ventas",
+    "should_trigger": false
+  },
+  {
+    "query": "escribe los textos del correo de lanzamiento",
+    "should_trigger": false
+  },
+  {
+    "query": "investiga si conviene Tailwind o CSS normal",
+    "should_trigger": false
+  }
+]

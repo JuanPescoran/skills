@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Objeto con peso</title>
+<!-- OBJETO CON PESO. Algo real que rueda por la página, baja contigo de repisa en repisa y se puede lanzar; y otros que esperan en su sitio y se mueven si los tocan.
+     Para qué: un negocio con un objeto propio, algo divertido dentro de una página seria, o el hilo que une las secciones.
+     CAMBIA ESTO: 1) los objetos, hechos con  scripts/taller.py calcula … --objeto ; 2) las repisas, que son HTML con data-piso; 3) las cosas quietas, con data-cosa="nombre". Si la cosa cambia de estado, calcúlala con --cuadros y mueve data-cuadro de 0 al último: hace la transición sola.
+     PARA VERLO con el ejemplo: copia este archivo como index.html en tu carpeta y corre  python scripts/taller.py mete index.html assets/escenas/sueltos.fotos.json
+     Cuida: el texto de cada fila va del lado contrario a donde descansa el objeto. Comprueba con pelicula.py que quieto no tape ninguno. -->
+<style>
+:root{--pared:#e8ecea;--tinta:#16302b}
+*{box-sizing:border-box;margin:0}body{background:var(--pared);color:var(--tinta);font:400 1.125rem/1.5 system-ui,sans-serif;position:relative;overflow-x:clip}
+body::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(120vw 900px at -10% -160px,#fff 0,#fff0 62%),linear-gradient(104deg,#eef1ef 45%,#dfe5e2)}
+#objetos{position:fixed;z-index:-1;inset:0;width:100%;height:100lvh;pointer-events:none}
+#rueda{position:absolute;left:0;top:0;z-index:3;border:0;border-radius:50%;background:none;cursor:grab;touch-action:none}#rueda:active{cursor:grabbing}#rueda:focus-visible{outline:3px solid var(--tinta);outline-offset:4px}
+.w{width:min(1080px,100% - 44px);margin:auto}.fila{min-height:46svh;display:flex;flex-direction:column;justify-content:end;padding-bottom:30px;position:relative}.fila.i{align-items:end;text-align:right}h1,h2{font-weight:650;letter-spacing:-.025em;line-height:1.05;max-width:11ch}h1{font-size:clamp(2.3rem,5vw,4rem)}h2{font-size:clamp(1.6rem,3vw,2.3rem)}p{max-width:24ch;margin-top:10px}
+/* repisa: un bloque del mismo material que la pared. La luz viene de arriba a la izquierda, como en todo lo demás */
+[data-piso]{height:26px;border-radius:9px;background:linear-gradient(#fbfdfc,#e3e9e6 42%,#cbd4d0);box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #0f2a251f,3px 5px 6px #0f2a2526,14px 26px 40px #0f2a2533}.der{margin-right:var(--hueco)}.izq{margin-left:var(--hueco)}:root{--hueco:max(27vw,140px)}
+[data-cosa]{position:absolute;bottom:0;width:var(--t,170px);height:var(--t,170px);right:4%}footer{margin-top:46svh;background:#16302b;color:#eef3f0;padding:34px 0}footer[data-piso]{height:auto;border-radius:0;box-shadow:none;background:#16302b}
+@media(max-width:759px){.fila{min-height:38svh;padding-bottom:122px}[data-cosa]{--t:84px!important}}
+</style></head><body>
+<canvas id="objetos" aria-hidden="true"></canvas><button id="rueda" data-mueve type="button" aria-label="Lanzar la pelota"></button>
+<main class="w"><div class="fila" style="min-height:72svh"><h1>Todo cae en su sitio</h1><p>Lánzala, o baja.</p></div><div class="der" data-piso data-sitio=".92"></div>
+<div class="fila"><h2>Aquí espera el pato</h2><div data-cosa="pato"></div></div><div class="izq" data-piso data-sitio=".2"></div><div class="fila"><h2>Y aquí nadie</h2></div><div class="der" data-piso></div></main><footer data-piso="fin"><div class="w">Fin</div></footer>
+<script src="fotos.js"></script>
+<script>
+const FOTOS = /*FOTOS*/window.FOTOS || {}/*FIN FOTOS*/;
+/* BASE, igual en todos. Cuida el celular: tope de resolución, baja sola si va lento, se detiene si no se ve
+   y deja un solo cuadro si la persona pidió menos movimiento. dibuja(p) recibe:
+   p.t segundos · p.dt · p.x, p.y dedo suavizado de 0 a 1 · p.abajo · p.avance scroll de la zona de 0 a 1 · p.ancho, p.alto, p.dpr
+   Devuelve quita(), para desmontarlo: en React va en el return de useEffect. */
+function lienzo(cv, { dibuja, medida, toca, zona = null, tope = 2, piso = 0.5, cuadroQuieto = 2.4 }) {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const p = { t: 0, dt: 0, x: .62, y: .4, meta: { x: .62, y: .4 }, usado: false, abajo: false, avance: 0, ancho: 1, alto: 1, dpr: 1 };
+  const fin = new AbortController(), oye = { passive: true, signal: fin.signal };
+  let dpr = Math.min(devicePixelRatio || 1, tope), id = 0, previo = 0, lentos = 0, visto = true, desde = 0, largo = 1;
+  const alBajar = () => { p.avance = Math.min(1, Math.max(0, (scrollY - desde) / largo)); if (quieto.matches) uno(); };
+  const lugar = () => { // dónde empieza y cuánto mide la zona; se rehace si la página crece
+    const z = zona ? zona.getBoundingClientRect() : { top: -scrollY, height: document.documentElement.scrollHeight };
+    desde = z.top + scrollY; largo = Math.max(1, z.height - innerHeight); medida?.(p); alBajar();
+  };
+  const talla = () => {
+    const r = cv.getBoundingClientRect();
+    Object.assign(p, { ancho: r.width, alto: r.height, dpr, grano: dpr < (devicePixelRatio || 1) - .01 ? .35 : 1 }); // al estirar la imagen, el grano se vuelve un tejido
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    lugar(); if (quieto.matches) uno(); else { dibuja(p); sigue(); } // cambiar el tamaño borra el lienzo: se pinta en el acto
+  };
+  const uno = () => { if (quieto.matches) { p.t = cuadroQuieto; p.dt = 0; dibuja(p); } else sigue(); };
+  const ciclo = ahora => {
+    id = 0;
+    const ms = previo ? ahora - previo : 16; previo = ahora;
+    p.dt = Math.min(ms, 50) / 1000; p.t += p.dt;
+    const k = 1 - Math.exp(-p.dt * 7); p.x += (p.meta.x - p.x) * k; p.y += (p.meta.y - p.y) * k;
+    dibuja(p);
+    lentos = ms > 24 ? lentos + 1 : Math.max(0, lentos - 1);
+    if (lentos > 8 && dpr > piso) { dpr = Math.max(piso, dpr * .72); lentos = 0; talla(); }
+    sigue();
+  };
+  const sigue = () => { if (!id && visto && !document.hidden && !quieto.matches) id = requestAnimationFrame(ciclo); };
+  const dedo = e => { const r = cv.getBoundingClientRect(); p.usado = true; p.meta.x = (e.clientX - r.left) / r.width; p.meta.y = (e.clientY - r.top) / r.height; };
+  addEventListener('pointermove', dedo, oye);
+  addEventListener('pointerdown', e => { dedo(e); p.abajo = true; toca?.(p.meta.x, p.meta.y, p); uno(); }, oye);
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => p.abajo = false, oye);
+  addEventListener('scroll', alBajar, oye);
+  document.addEventListener('visibilitychange', () => { previo = 0; sigue(); }, oye);
+  quieto.addEventListener('change', () => { previo = 0; uno(); }, oye);
+  const ojos = [new IntersectionObserver(([e]) => { visto = e.isIntersecting; previo = 0; sigue(); }), new ResizeObserver(talla), new ResizeObserver(lugar)];
+  ojos[0].observe(cv); ojos[1].observe(cv); ojos[2].observe(document.body);
+  document.fonts?.ready.then(() => fin.signal.aborted || talla());
+  return { p, talla, uno, quita() { fin.abort(); ojos.forEach(o => o.disconnect()); cancelAnimationFrame(id); id = -1; } };
+}
+/* Cada objeto llega parejo de luz y con su relieve. Aquí se le pone la luz, la sombra en la pared y la de contacto. */
+const PINTA = { v: `uniform vec4 uCaja; uniform vec2 uTam; out vec2 q; void main(){ vec2 a=vec2(gl_VertexID&1,gl_VertexID>>1); q=(a-.5)*3.2; vec2 p=uCaja.xy+q*uCaja.zw; gl_Position=vec4(p.x/uTam.x*2.-1.,1.-p.y/uTam.y*2.,0,1); }`,
+  f: `in vec2 q; uniform sampler2D uC, uN; uniform vec2 uGiro, uAtlas, uCuadro; uniform vec3 uLuz, uSombra; uniform float uAlto, uAplasta, uPiso; out vec4 o;
+  vec4 foto(sampler2D s, vec2 p, float l){ vec2 d=step(abs(p),vec2(.5)); return textureLod(s,(clamp(p+.5,.004,.996)+uCuadro)/uAtlas,l)*d.x*d.y; }
+  void main(){ float ca=uGiro.x, sa=uGiro.y; vec2 e=vec2(q.x/(1.+uAplasta*.55),(q.y-.5)/(1.-uAplasta)+.5), p=vec2(ca*e.x+sa*e.y,-sa*e.x+ca*e.y);
+    float lod=3.2+min(uAlto,2.)*.8; vec2 b=e-vec2(.13,.15)*(1.+uAlto*.5); vec2 ps=vec2(ca*b.x+sa*b.y,-sa*b.x+ca*b.y); vec4 k=foto(uC,p,0.); float pared=0.; if(k.a<.99&&max(abs(ps.x),abs(ps.y))<.72+.1*uAlto){ float pw=0.; for(int i=0;i<26;i++){ float z=sqrt((float(i)+.5)/26.), g=float(i)*2.39996, w=exp(-z*z*2.2); pw+=w; pared+=w*foto(uC,ps+vec2(cos(g),sin(g))*z*(.125+.07*uAlto),lod+.7).a; } pared=pared/pw*.32; }
+    float pega=0., cw=0.; if(k.a<.99&&abs(q.y-uPiso-uAlto+.03)<.07) for(int i=-4;i<=4;i++){ float w=exp(-float(i*i)*.14); vec2 z=vec2((q.x-.02+float(i)*.030)/(1.+uAplasta*.55),uPiso-.050); cw+=w; pega+=w*foto(uC,vec2(ca*z.x+sa*z.y,-sa*z.x+ca*z.y),3.4).a; } /* solo donde toca */
+    float piso=pega/max(cw,.001)*smoothstep(-.085,.0,q.y-uPiso-uAlto)*.62*exp(-uAlto*3.)*step(q.y,uPiso+uAlto+.02); float so=1.-(1.-pared)*(1.-piso); vec4 f=vec4(uSombra*so,so);
+    if(k.a>.004){ vec3 n=foto(uN,p,0.).xyz*2.-1.; vec2 m=vec2(n.x,-n.z); m=vec2(ca*m.x-sa*m.y,sa*m.x+ca*m.y); vec3 N=normalize(vec3(m.x,-m.y,max(-n.y,.02))); vec3 al=pow(k.rgb,vec3(2.2)); float d=max(dot(N,uLuz),0.), cielo=.5+.5*N.y; vec3 H=normalize(uLuz+vec3(0,0,1));
+      vec3 x=al*(vec3(1.,.95,.87)*d*1.75+vec3(.60,.72,.84)*(.05+.26*cielo)+vec3(.9,.85,.75)*.20*max(-N.y,0.)); x+=vec3(1.)*pow(max(dot(N,H),0.),34.)*.16; x+=vec3(.7,.8,.85)*pow(1.-max(N.z,0.),4.)*.10; x=x*(2.51*x+.03)/(x*(2.43*x+.59)+.14); x=pow(clamp(x,0.,1.),vec3(1./2.2)); f=mix(f,vec4(x,1.),k.a); } o=f; }` };
+/* La física: el objeto vive en la página, no en la pantalla. Choca de verdad con cada repisa, por arriba, por los lados y por abajo. */
+/* Sin nada que ruede, pasa null como botón y deja fuera rueda y tam: quedan las cosas quietas y sus estados. */
+function objetos(cv, boton, { rueda, tam = () => 0, sombra = [.05, .15, .13], luz = [-.50, .62, .60], alLlegar }) {
+  const gl = cv.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false }); if (!gl || (rueda && !FOTOS[rueda])) { if (boton) boton.hidden = true; return null; }
+  const sh = (t, c) => { const s = gl.createShader(t); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + c); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; }, g = gl.createProgram(), U = {}, u = n => U[n] ??= gl.getUniformLocation(g, n); gl.attachShader(g, sh(gl.VERTEX_SHADER, PINTA.v)); gl.attachShader(g, sh(gl.FRAGMENT_SHADER, PINTA.f)); gl.linkProgram(g); gl.useProgram(g); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.uniform1i(u('uC'), 0); gl.uniform1i(u('uN'), 1); { const l = Math.hypot(...luz); gl.uniform3f(u('uLuz'), ...luz.map(v => v / l)); } gl.uniform3f(u('uSombra'), ...sombra);
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)'), dpr = Math.min(devicePixelRatio || 1, 1.75), tx = {}, carga = n => { if (tx[n]) return; const F = FOTOS[n]; tx[n] = { F, t: ['color', 'relieve'].map(k => { const t = gl.createTexture(), i = new Image(); i.onload = () => { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const e of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, e, gl.CLAMP_TO_EDGE); sigue(); }; i.src = F.fotos[k]; return t; }) }; };
+  const b = { x: 0, y: 0, vx: 0, vy: 0, g: 0, w: 0, r: 50, ap: 0, va: 0, en: -1 }; let P = [], C = [], W = 0, H = 0, id = 0, antes = 0, calma = 0, mano = null, listo = false, llego = -1;
+  const mide = () => { W = document.documentElement.clientWidth; H = innerHeight; b.r = tam(W) / 2; cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); if (boton) boton.style.width = boton.style.height = b.r * 2 + 'px';
+    P = [...document.querySelectorAll('[data-piso]')].map(e => { const q = e.getBoundingClientRect(), fin = e.dataset.piso === 'fin', a = q.left, z = W - q.right, sale = z >= a ? 1 : -1, /* por el lado angosto no cabe: ahí no se cae */ x0 = a < b.r * 2.4 ? -1e4 : q.left, x1 = z < b.r * 2.4 ? 1e4 : q.right, s = +(e.dataset.sitio ?? (sale > 0 ? .80 : .5)); return { x0, x1, y: q.top + scrollY, h: fin ? 1e4 : q.height, sale, fin, sitio: Math.max(b.r, q.left) + (Math.min(W - b.r, q.right) - Math.max(b.r, q.left)) * s }; }).sort((a, c) => a.y - c.y);
+    C = [...document.querySelectorAll('[data-cosa]')].map((e, i) => { const q = e.getBoundingClientRect(), n = e.dataset.cosa; if (FOTOS[n]) carga(n); const k = +(e.dataset.cuadro || 0); return { e, n, k: C[i]?.e === e ? C[i].k : k, q: k, x: q.left + q.width / 2, y: q.bottom + scrollY - q.width * (FOTOS[n]?.apoyo ?? .5), t: q.width, a: C[i]?.a ?? 0, va: C[i]?.va ?? 0, piso: FOTOS[n]?.apoyo ?? .5 }; }); };
+  const meta = () => { let m = 0; P.forEach((p, i) => { if (p.y < scrollY + H * .88) m = i; }); return m; };
+  const paso = dt => { const m = meta();
+    if (!rueda); else if (mano) { const k = Math.min(1, dt * 26), nx = b.x + (mano.x - b.x) * k, ny = b.y + (mano.y - b.y) * k; b.vx = (nx - b.x) / dt; b.vy = (ny - b.y) / dt; b.x = nx; b.y = ny; b.w += (b.vx / b.r - b.w) * dt * 3; b.en = -1; }
+    else { b.vy += 2700 * dt; b.vx *= 1 - .12 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.en = -1;
+      P.forEach((p, i) => { const cx = Math.max(p.x0, Math.min(p.x1, b.x)), cy = Math.max(p.y, Math.min(p.y + p.h, b.y)); let nx = b.x - cx, ny = b.y - cy, d = Math.hypot(nx, ny); if (d >= b.r) return; if (d < .01) { nx = 0; ny = -1; d = 0; b.y = p.y; } else { nx /= d; ny /= d; } b.x += nx * (b.r - d); b.y += ny * (b.r - d); const vn = b.vx * nx + b.vy * ny; if (ny < -.7) b.en = i; if (vn >= 0) return; const fuerte = vn < -130, tx1 = -ny, ty1 = nx, vt = b.vx * tx1 + b.vy * ty1, roza = vt - b.w * b.r; b.vx -= (1 + (fuerte ? .68 : 0)) * vn * nx; b.vy -= (1 + (fuerte ? .68 : 0)) * vn * ny; const f = fuerte ? .30 : Math.min(1, dt * 14) * .3; b.vx -= roza * f * tx1; b.vy -= roza * f * ty1; b.w += roza * f * 2 / b.r; if (fuerte && ny < -.7) b.va += Math.min(-vn, 1900) * .0078; if (b.en === i) b.vx *= 1 - .55 * dt; });
+      const s = b.en >= 0 ? b.en : P.findIndex(p => p.y > b.y + b.r - 6); if (b.en >= 0 && b.en < m && !P[b.en].fin) b.vx += P[b.en].sale * 1500 * dt; else if (s >= 0 && s <= m) b.vx += (Math.max(-1100, Math.min(1100, (P[s].sitio - b.x) * (b.en >= 0 ? 5 : 11))) - b.vx * 2.2) * dt;
+      if (b.x < b.r) { b.x = b.r; if (b.vx < 0) { b.vx *= -.62; b.w *= -.4; } } if (b.x > W - b.r) { b.x = W - b.r; if (b.vx > 0) { b.vx *= -.62; b.w *= -.4; } }
+      if (b.y < scrollY - b.r * 1.7 && b.en !== m || b.y - b.r > scrollY + H && (b.en > m || b.y > scrollY + H + b.r * 3)) { b.x = P[m].sitio; b.y = Math.min(scrollY - b.r * 1.1, P[m].y - b.r * 2.4); b.vx = -P[m].sale * 30; b.vy = Math.max(300, b.vy * .5); } }
+    for (const c of C) { const dx = b.x - c.x, dy = b.y - c.y, d = Math.hypot(dx, dy), l = b.r + c.t * .36; if (d < l && !mano) { const e = (l - d) / l; c.va += Math.sign(-dx || 1) * e * 90 * dt * 8; b.vx += dx / d * e * 5200 * dt; } c.va += (-150 * c.a - 7 * c.va) * dt; c.a += c.va * dt; if (Math.abs(c.a) > .55) { c.a = .55 * Math.sign(c.a); c.va *= -.35; } if (c.k !== c.q) { const f = (FOTOS[c.n]?.cuadros ?? 1) * dt / 1.1; c.k += Math.max(-f, Math.min(f, c.q - c.k)); } }
+    b.g += b.w * dt; b.va += (-5200 * b.ap - 88 * b.va) * dt; b.ap = Math.max(-.04, Math.min(.16, b.ap + b.va * dt)); };
+  const una = (n, x, y, t, giro, alto, ap, piso, k = 0) => { const T = tx[n]; if (!T) return; T.t.forEach((q, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, q); }); gl.uniform4f(u('uCaja'), x * dpr, (y - scrollY) * dpr, t * dpr, t * dpr); gl.uniform2f(u('uGiro'), Math.cos(giro), Math.sin(giro)); gl.uniform2f(u('uAtlas'), T.F.columnas, T.F.filas); gl.uniform2f(u('uCuadro'), k % T.F.columnas, Math.floor(k / T.F.columnas)); gl.uniform1f(u('uAlto'), alto); gl.uniform1f(u('uAplasta'), ap); gl.uniform1f(u('uPiso'), piso); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+  const pega = FOTOS[rueda]?.apoyo ?? .5; /* hasta dónde llega el objeto dentro de su imagen: así toca la repisa y no flota */
+  const dibuja = () => { gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(u('uTam'), cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); for (const c of C) if (c.y > scrollY - c.t && c.y < scrollY + H + c.t) una(c.n, c.x + Math.sin(c.a) * c.t * .10, c.y, c.t, c.a, 0, 0, c.piso, Math.round(c.k)); if (!rueda) return; const ab = P.reduce((q, p) => b.x > p.x0 && b.x < p.x1 && p.y > b.y + b.r - 6 && p.y < q ? p.y : q, 1e9), alto = Math.max(0, Math.min(4, (ab - b.y - b.r) / (b.r * 2))); una(rueda, b.x, b.y, b.r / pega, b.g, alto, Math.max(-.04, b.ap), pega); boton.style.transform = `translate(${b.x - b.r}px,${b.y - b.r}px)`; };
+  const ciclo = t => { id = 0; const dt = Math.min(.1, (t - (antes || t - 16)) / 1000); antes = t; /* pasos cortos: así no atraviesa nada aunque el equipo vaya lento */ const n = Math.max(2, Math.ceil(dt / .0055)); for (let i = 0; i < n; i++) paso(dt / n); dibuja(); if (b.en >= 0 && b.en !== llego && Math.abs(b.vy) < 60) { llego = b.en; alLlegar?.(b.en); } const v = rueda && (mano || Math.hypot(b.vx, b.vy) > 7 || Math.abs(b.ap) > .004 || b.en < meta() && !(b.en >= 0 && P[b.en].fin)) || C.some(c => c.k !== c.q || Math.abs(c.va) > .02 || Math.abs(c.a) > .004); calma = v ? 0 : calma + dt; if (calma < .5) sigue(); else antes = 0; };
+  const sigue = () => { if (listo && quieto.matches) dibuja(); else if (!id && listo && !document.hidden) id = requestAnimationFrame(ciclo); };
+  const empieza = () => { mide(); if (!rueda) { b.x = -1e6; listo = true; return sigue(); } carga(rueda); if (!P.length) return; const m = quieto.matches ? 0 : meta(); b.x = P[m].sitio; b.y = quieto.matches ? P[0].y - b.r : scrollY - b.r * 1.5; b.vx = 14; b.vy = quieto.matches ? 0 : 200; b.w = .4; listo = true; sigue(); };
+  const punto = e => ({ x: e.clientX, y: e.clientY + scrollY }); let dx = 0, dy = 0, x0 = 0, y0 = 0; const brinca = h => { b.vy = -1050; b.vx += h * 420; b.w += h * 7; b.en = -1; sigue(); };
+  if (rueda) { boton.addEventListener('pointerdown', e => { if (quieto.matches) return; const p = punto(e); dx = b.x - p.x; dy = b.y - p.y; x0 = e.clientX; y0 = e.clientY; mano = { x: b.x, y: b.y }; boton.setPointerCapture(e.pointerId); sigue(); }); boton.addEventListener('pointermove', e => { if (mano) { const p = punto(e); mano = { x: p.x + dx, y: p.y + dy }; sigue(); } });
+  boton.addEventListener('pointerup', e => { if (!mano) return; mano = null; if (Math.hypot(e.clientX - x0, e.clientY - y0) < 8) brinca(dx / b.r); else { b.vx = Math.max(-2300, Math.min(2300, b.vx)); b.vy = Math.max(-2300, Math.min(2300, b.vy)); } sigue(); }); boton.addEventListener('pointercancel', () => { mano = null; sigue(); }); boton.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); brinca(-.3); } }); }
+  addEventListener('scroll', () => { if (!listo) return; if (quieto.matches && rueda) { const m = meta(); b.y = P[m].y - b.r; b.x = P[m].sitio; } dibuja(); sigue(); }, { passive: true }); document.addEventListener('visibilitychange', () => { antes = 0; sigue(); });
+  new MutationObserver(() => { for (const c of C) { c.q = +(c.e.dataset.cuadro || 0); if (quieto.matches) c.k = c.q; } sigue(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-cuadro'] }); /* cambia data-cuadro y el objeto pasa solo de un estado al otro */
+  let w = 0; new ResizeObserver(() => { const n = document.documentElement.clientWidth !== w; w = document.documentElement.clientWidth; if (!listo || n) empieza(); else { mide(); sigue(); } }).observe(document.body); document.fonts?.ready.then(() => { mide(); sigue(); });
+  return { brinca, mide, cosa: (n, fuerza = 3) => { const c = C.find(q => q.n === n || q.e === n); if (c) { c.va += fuerza; sigue(); } } };
+}
+/* CAMBIA ESTO: qué rueda, su tamaño, el color de la sombra (el del fondo, muy oscuro) y qué pasa cuando llega a cada repisa */
+objetos(document.getElementById('objetos'), document.getElementById('rueda'), { rueda: 'pelota', tam: w => w < 760 ? 104 : 170 });
+</script></body></html>

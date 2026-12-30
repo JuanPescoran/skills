@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mecanismo: foto de cine</title>
+<!--
+FOTO DE CINE. Una sola imagen a pantalla completa con cámara: se mueve en capas con el dedo, el foco pasa de lo cercano a lo lejano al bajar, y lleva color y grano de película.
+Calza con: un lugar, una persona, comida, un objeto con historia. Hace falta una foto buena y con permiso de uso.
+No calza con: fotos chicas o de catálogo. Si no hay foto, pídela o elige otro mecanismo; no la inventes como si fuera real.
+Hazlo tuyo: pon tu foto en FOTO, incrustada en base64 para que abra con doble clic. En PROFUNDIDAD va un dibujo en grises: blanco lo cercano, negro lo lejano. Sin él, usa «suelo»: abajo cerca, arriba lejos.
+Cuida: el texto va donde la foto es tranquila, y uSombra oscurece solo esa zona. Mide ahí el contraste.
+-->
+<style>
+  :root { --noche: #0c0b10; --tinta: #fbf3e6 }
+  * { box-sizing: border-box; margin: 0 }
+  body { background: var(--noche); color: var(--tinta); font: 400 1.0625rem/1.55 Georgia, serif }
+  #cine { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100lvh; background: linear-gradient(#1c2340, #b4583c 60%, #15121a) }
+  /* El lienzo va detrás de todo y escucha los toques desde la ventana: los enlaces y botones se tocan normal. */
+  section { min-height: 100svh; display: grid; align-items: end; padding: 24px 24px 40px }
+  .dice { max-width: 32ch }
+  h1, h2 { font-size: clamp(1.75rem, 5vw, 2.75rem); line-height: 1.12; margin-bottom: .5em; text-wrap: balance }
+</style>
+</head>
+<body>
+<canvas id="cine" role="img" aria-label="Describe aquí la foto"></canvas>
+<main>
+  <section><div class="dice"><h1>Aquí va lo que es</h1><p>Mueve el dedo: lo cercano y lo lejano se separan.</p></div></section>
+  <section><div class="dice"><h2>Y aquí lo que sigue</h2><p>Al bajar, el foco cambia de sitio, como en una toma.</p></div></section>
+</main>
+<script>
+/* BASE, igual en todos. Cuida el celular: tope de resolución, baja sola si va lento, se detiene si no se ve
+   y deja un solo cuadro si la persona pidió menos movimiento. dibuja(p) recibe:
+   p.t segundos · p.dt · p.x, p.y dedo suavizado de 0 a 1 · p.abajo · p.avance scroll de la zona de 0 a 1 · p.ancho, p.alto, p.dpr
+   Devuelve quita(), para desmontarlo: en React va en el return de useEffect. */
+function lienzo(cv, { dibuja, medida, toca, zona = null, tope = 2, piso = 0.5, cuadroQuieto = 2.4 }) {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const p = { t: 0, dt: 0, x: .62, y: .4, meta: { x: .62, y: .4 }, usado: false, abajo: false, avance: 0, ancho: 1, alto: 1, dpr: 1 };
+  const fin = new AbortController(), oye = { passive: true, signal: fin.signal };
+  let dpr = Math.min(devicePixelRatio || 1, tope), id = 0, previo = 0, lentos = 0, visto = true, desde = 0, largo = 1;
+  const alBajar = () => { p.avance = Math.min(1, Math.max(0, (scrollY - desde) / largo)); if (quieto.matches) uno(); };
+  const lugar = () => { // dónde empieza y cuánto mide la zona; se rehace si la página crece
+    const z = zona ? zona.getBoundingClientRect() : { top: -scrollY, height: document.documentElement.scrollHeight };
+    desde = z.top + scrollY; largo = Math.max(1, z.height - innerHeight); medida?.(p); alBajar();
+  };
+  const talla = () => {
+    const r = cv.getBoundingClientRect();
+    Object.assign(p, { ancho: r.width, alto: r.height, dpr, grano: dpr < (devicePixelRatio || 1) - .01 ? .35 : 1 }); // al estirar la imagen, el grano se vuelve un tejido
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    lugar(); if (quieto.matches) uno(); else { dibuja(p); sigue(); } // cambiar el tamaño borra el lienzo: se pinta en el acto
+  };
+  const uno = () => { if (quieto.matches) { p.t = cuadroQuieto; p.dt = 0; dibuja(p); } else sigue(); };
+  const ciclo = ahora => {
+    id = 0;
+    const ms = previo ? ahora - previo : 16; previo = ahora;
+    p.dt = Math.min(ms, 50) / 1000; p.t += p.dt;
+    const k = 1 - Math.exp(-p.dt * 7); p.x += (p.meta.x - p.x) * k; p.y += (p.meta.y - p.y) * k;
+    dibuja(p);
+    lentos = ms > 24 ? lentos + 1 : Math.max(0, lentos - 1);
+    if (lentos > 8 && dpr > piso) { dpr = Math.max(piso, dpr * .72); lentos = 0; talla(); }
+    sigue();
+  };
+  const sigue = () => { if (!id && visto && !document.hidden && !quieto.matches) id = requestAnimationFrame(ciclo); };
+  const dedo = e => { const r = cv.getBoundingClientRect(); p.usado = true; p.meta.x = (e.clientX - r.left) / r.width; p.meta.y = (e.clientY - r.top) / r.height; };
+  addEventListener('pointermove', dedo, oye);
+  addEventListener('pointerdown', e => { dedo(e); p.abajo = true; toca?.(p.meta.x, p.meta.y, p); uno(); }, oye);
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => p.abajo = false, oye);
+  addEventListener('scroll', alBajar, oye);
+  document.addEventListener('visibilitychange', () => { previo = 0; sigue(); }, oye);
+  quieto.addEventListener('change', () => { previo = 0; uno(); }, oye);
+  const ojos = [new IntersectionObserver(([e]) => { visto = e.isIntersecting; previo = 0; sigue(); }), new ResizeObserver(talla), new ResizeObserver(lugar)];
+  ojos[0].observe(cv); ojos[1].observe(cv); ojos[2].observe(document.body);
+  document.fonts?.ready.then(() => fin.signal.aborted || talla());
+  return { p, talla, uno, quita() { fin.abort(); ojos.forEach(o => o.disconnect()); cancelAnimationFrame(id); id = -1; } };
+}
+/* WebGL sin librerías: un triángulo que cubre el lienzo y tu sombra encima. Devuelve null si el equipo no puede; ahí queda el fondo de CSS. */
+function sombra(cv, codigo) {
+  const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  if (!gl) return null;
+  const arma = (tipo, texto) => { const s = gl.createShader(tipo); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + texto); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; };
+  const g = gl.createProgram();
+  gl.attachShader(g, arma(gl.VERTEX_SHADER, 'void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(p,0,1);}'));
+  gl.attachShader(g, arma(gl.FRAGMENT_SHADER, codigo)); gl.linkProgram(g); gl.useProgram(g);
+  const lugar = {}, u = n => lugar[n] ??= gl.getUniformLocation(g, n);
+  return {
+    gl, u,
+    pon(n, ...v) { v.length === 1 && v[0].length ? gl[`uniform${v[0].n || 3}fv`](u(n), v[0]) : gl[`uniform${v.length}f`](u(n), ...v); },
+    textura(n, unidad, fuente, { repite = false } = {}) {
+      gl.activeTexture(gl.TEXTURE0 + unidad); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fuente); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      for (const e of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, e, repite ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      gl.uniform1i(u(n), unidad);
+    },
+    pinta() { gl.viewport(0, 0, cv.width, cv.height); gl.drawArrays(gl.TRIANGLES, 0, 3); },
+  };
+}
+const rgb = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2);
+/* CAMBIA ESTO. FOTO: 'data:image/jpeg;base64,…'. PROFUNDIDAD: otra igual en grises, o 'suelo'. Con null se dibuja el paisaje de ejemplo. */
+const FOTO = null, PROFUNDIDAD = 'suelo';
+const TOMA = { sombras: '#16305a', luces: '#ffb46b', grano: .055, halo: .55, mueve: .035, mira: [.64, .5], cercaAlInicio: .9, cercaAlFinal: .12, desenfoque: 5 };
+
+function ejemplo(W = 1600, H = 1200) {
+  const l = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c; }, foto = l(), prof = l(), c = foto.getContext('2d'), d = prof.getContext('2d');
+  const cielo = c.createLinearGradient(0, 0, 0, H * .7); cielo.addColorStop(0, '#1b2550'); cielo.addColorStop(.45, '#7d4a7e'); cielo.addColorStop(.8, '#f08a55'); cielo.addColorStop(1, '#ffd08a');
+  c.fillStyle = cielo; c.fillRect(0, 0, W, H); d.fillStyle = '#000'; d.fillRect(0, 0, W, H);
+  c.fillStyle = '#fff3d0'; c.beginPath(); c.arc(W * .64, H * .47, 62, 0, 7); c.fill();
+  let az = 7; const r = () => (az = (az * 16807) % 2147483647) / 2147483647;
+  for (let k = 0; k < 6; k++) {
+    const y0 = H * (.5 + k * .085), alto = 150 - k * 12, fs = [1.1 + k * .35, 2.7 + k * .5, 6 + k], f = fs.map(() => r() * 7), g = 30 + k * 40, n = k / 5;
+    const y = x => y0 - alto * (.5 * Math.sin(x / W * 6.3 * fs[0] + f[0]) + .3 * Math.sin(x / W * 6.3 * fs[1] + f[1]) + .12 * Math.sin(x / W * 6.3 * fs[2] + f[2]));
+    for (const [q, color] of [[c, `rgb(${190 - 175 * n},${105 - 90 * n},${112 - 88 * n})`], [d, `rgb(${g},${g},${g})`]]) { q.fillStyle = color; q.beginPath(); q.moveTo(0, H); for (let x = 0; x <= W; x += 6) q.lineTo(x, y(x)); q.lineTo(W, H); q.fill(); }
+  }
+  for (let i = 0; i < 260; i++) { const x = r() * W, a = 90 + r() * 260, t = (r() - .5) * 90; for (const [q, color] of [[c, '#0a0a12'], [d, '#fff']]) { q.strokeStyle = color; q.lineWidth = 3 + r() * 4; q.beginPath(); q.moveTo(x, H); q.quadraticCurveTo(x + t * .3, H - a * .6, x + t, H - a); q.stroke(); } }
+  return [foto, prof];
+}
+const cargar = u => new Promise((si, no) => { const i = new Image(); i.onload = () => si(i); i.onerror = no; i.src = u; });
+(async () => {
+  const cv = document.getElementById('cine'), s = sombra(cv, `
+uniform vec2 uTam, uFoto, uDedo, uMira; uniform float uT, uFoco, uAvance, uMueve, uGrano, uHalo, uBorroso, uSuelo; uniform vec3 uSombras, uLuces; uniform vec4 uSombra; uniform sampler2D uImg, uProf; out vec4 sale;
+float azar(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+float prof(vec2 u){ return uSuelo>.5 ? smoothstep(.75,.05,u.y) : texture(uProf,u).r; }
+void main(){
+  vec2 v=gl_FragCoord.xy/uTam; float rt=uTam.x/uTam.y, rf=uFoto.x/uFoto.y;
+  vec2 cabe=(rt>rf ? vec2(1.,rf/rt) : vec2(rt/rf,1.))/(1.10+uAvance*.12), m=(uDedo-.5)*uMueve; vec2 b=(v-.5)*cabe+clamp(uMira,cabe*.5+uMueve*.5,1.-cabe*.5-uMueve*.5);  // en celular, el recorte sigue lo importante
+  vec2 q=b; for(int i=0;i<2;i++) q=b+m*(prof(q)-.35);                                  // capas: lo cercano se corre más
+  float z=prof(q), fuera=abs(z-uFoco)*uBorroso; vec3 col=vec3(0); float peso=0.;
+  for(int i=0;i<6;i++){ float a=float(i)*2.4+azar(v)*2., r=sqrt(float(i)/6.)*fuera*.0032; vec2 o=vec2(cos(a),sin(a)*rf)*r; vec3 t=textureLod(uImg,q+o,fuera*.62).rgb; t=pow(t,vec3(2.2)); float w=1.+dot(t,vec3(.6))*2.; col+=t*w; peso+=w; }
+  col/=peso;
+  vec3 brillo=pow(textureLod(uImg,q,6.).rgb,vec3(2.2)); brillo+=pow(textureLod(uImg,q,4.5).rgb,vec3(2.2)); col+=max(brillo*.5-.35,0.)*vec3(1.,.42,.22)*uHalo;  // halo rojizo de película
+  float l=dot(col,vec3(.21,.72,.07)); col*=mix(uSombras*2.2+.35,uLuces*.75+.45,smoothstep(.02,.55,l));
+  vec2 k=abs(v-uSombra.xy)/uSombra.zw; col*=1.-.80*smoothstep(1.3,.35,length(k));
+  col*=1.-smoothstep(.35,1.05,length((v-.5)*vec2(1.1,1.25)))*.55;
+  col=col*(2.51*col+.03)/(col*(2.43*col+.59)+.14); col=pow(clamp(col,0.,1.),vec3(1./2.2));
+  float g=azar(gl_FragCoord.xy+fract(floor(uT*18.)*.137)*91.)-.5; col+=g*uGrano*(1.-.6*l)*2.;
+  sale=vec4(col,1);
+}`);
+  if (!s) return;
+  let foto, prof; if (FOTO) { foto = await cargar(FOTO); prof = PROFUNDIDAD === 'suelo' ? null : await cargar(PROFUNDIDAD); } else [foto, prof] = ejemplo();
+  s.textura('uImg', 0, foto); if (prof) s.textura('uProf', 1, prof);
+  const T = TOMA; s.pon('uFoto', foto.width, foto.height); s.pon('uSuelo', prof ? 0 : 1); s.pon('uSombras', ...rgb(T.sombras)); s.pon('uLuces', ...rgb(T.luces));
+  s.pon('uMira', ...T.mira); s.pon('uMueve', T.mueve);  s.pon('uHalo', T.halo); s.pon('uBorroso', T.desenfoque);
+  lienzo(cv, { dibuja(p) {
+    const ancho = p.ancho < 700, e = p.avance * p.avance * (3 - 2 * p.avance), solo = !p.usado;
+    s.pon('uTam', cv.width, cv.height); s.pon('uT', p.t); s.pon('uGrano', T.grano * Math.min(1, p.dpr * p.dpr)); s.pon('uAvance', p.avance); s.pon('uFoco', T.cercaAlFinal + (T.cercaAlInicio - T.cercaAlFinal) * (1 - e));
+    s.pon('uDedo', solo ? .5 + .4 * Math.sin(p.t * .35) : p.x, solo ? .5 + .2 * Math.cos(p.t * .27) : 1 - p.y);
+    s.pon('uSombra', ancho ? .4 : .14, .08, ancho ? .95 : .42, ancho ? .42 : .5); s.pinta();
+  } });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: cliente-con-marca
+expected_outcome: |
+  Una propuesta fiel a la marca, con cada color de fuera nombrado como propuesta; el teléfono siempre a la vista; debate el negro con dorado

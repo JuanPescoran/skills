@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pared con luz</title>
+<!-- PARED CON LUZ. Un muro de yeso del largo de la página: entra el sol por una ventana, tiembla el reflejo del agua, y al bajar cae la tarde y llega la noche.
+     Para qué: el fondo de algo hecho a mano, una casa, un hotel, un objeto. Encima va un objeto de taller.py --objeto con su sombra hacia abajo a la derecha.
+     CAMBIA ESTO: 1) cal, el color del muro, y solC, el de cada hora; 2) dónde cae cada ventana, con data-ventana="1" a la derecha o "-1" a la izquierda; 3) agua: 0 la apaga.
+     Cuida: la luz vive en la página y no en la pantalla, y se mueve con ella. El texto lleva data-hueco y cae en la sombra, sin caja. -->
+<style>
+*{box-sizing:border-box;margin:0}body{background:#2a1a1c;color:#fff1df;font:400 1.125rem/1.5 Georgia,serif;overflow-x:clip}#pared{position:fixed;inset:0;z-index:-1;width:100%;height:100lvh;background:linear-gradient(130deg,#4b2f2b,#1d1220)}section{min-height:100svh;display:flex;align-items:center;padding:0 7vw}.x{max-width:24rem}h1,h2{font-weight:400;font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.06;letter-spacing:-.02em}p{margin-top:16px}@media(max-width:820px){section{align-items:start;padding-top:13svh}}
+</style></head><body>
+<canvas id="pared" aria-hidden="true"></canvas><main><section data-ventana="1"><div class="x" data-hueco><h1>Media tarde</h1><p>La luz ya entra de costado.</p></div></section><section data-ventana="1"><div class="x" data-hueco><h2>Cae el sol</h2></div></section><section data-ventana="-1"><div class="x" data-hueco><h2>Y es de noche</h2></div></section></main>
+<script>
+/* BASE, igual en todos. Cuida el celular: tope de resolución, baja sola si va lento, se detiene si no se ve
+   y deja un solo cuadro si la persona pidió menos movimiento. dibuja(p) recibe:
+   p.t segundos · p.dt · p.x, p.y dedo suavizado de 0 a 1 · p.abajo · p.avance scroll de la zona de 0 a 1 · p.ancho, p.alto, p.dpr
+   Devuelve quita(), para desmontarlo: en React va en el return de useEffect. */
+function lienzo(cv, { dibuja, medida, toca, zona = null, tope = 2, piso = 0.5, cuadroQuieto = 2.4 }) {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const p = { t: 0, dt: 0, x: .62, y: .4, meta: { x: .62, y: .4 }, usado: false, abajo: false, avance: 0, ancho: 1, alto: 1, dpr: 1 };
+  const fin = new AbortController(), oye = { passive: true, signal: fin.signal };
+  let dpr = Math.min(devicePixelRatio || 1, tope), id = 0, previo = 0, lentos = 0, visto = true, desde = 0, largo = 1;
+  const alBajar = () => { p.avance = Math.min(1, Math.max(0, (scrollY - desde) / largo)); if (quieto.matches) uno(); };
+  const lugar = () => { // dónde empieza y cuánto mide la zona; se rehace si la página crece
+    const z = zona ? zona.getBoundingClientRect() : { top: -scrollY, height: document.documentElement.scrollHeight };
+    desde = z.top + scrollY; largo = Math.max(1, z.height - innerHeight); medida?.(p); alBajar();
+  };
+  const talla = () => {
+    const r = cv.getBoundingClientRect();
+    Object.assign(p, { ancho: r.width, alto: r.height, dpr, grano: dpr < (devicePixelRatio || 1) - .01 ? .35 : 1 }); // al estirar la imagen, el grano se vuelve un tejido
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    lugar(); if (quieto.matches) uno(); else { dibuja(p); sigue(); } // cambiar el tamaño borra el lienzo: se pinta en el acto
+  };
+  const uno = () => { if (quieto.matches) { p.t = cuadroQuieto; p.dt = 0; dibuja(p); } else sigue(); };
+  const ciclo = ahora => {
+    id = 0;
+    const ms = previo ? ahora - previo : 16; previo = ahora;
+    p.dt = Math.min(ms, 50) / 1000; p.t += p.dt;
+    const k = 1 - Math.exp(-p.dt * 7); p.x += (p.meta.x - p.x) * k; p.y += (p.meta.y - p.y) * k;
+    dibuja(p);
+    lentos = ms > 24 ? lentos + 1 : Math.max(0, lentos - 1);
+    if (lentos > 8 && dpr > piso) { dpr = Math.max(piso, dpr * .72); lentos = 0; talla(); }
+    sigue();
+  };
+  const sigue = () => { if (!id && visto && !document.hidden && !quieto.matches) id = requestAnimationFrame(ciclo); };
+  const dedo = e => { const r = cv.getBoundingClientRect(); p.usado = true; p.meta.x = (e.clientX - r.left) / r.width; p.meta.y = (e.clientY - r.top) / r.height; };
+  addEventListener('pointermove', dedo, oye);
+  addEventListener('pointerdown', e => { dedo(e); p.abajo = true; toca?.(p.meta.x, p.meta.y, p); uno(); }, oye);
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => p.abajo = false, oye);
+  addEventListener('scroll', alBajar, oye);
+  document.addEventListener('visibilitychange', () => { previo = 0; sigue(); }, oye);
+  quieto.addEventListener('change', () => { previo = 0; uno(); }, oye);
+  const ojos = [new IntersectionObserver(([e]) => { visto = e.isIntersecting; previo = 0; sigue(); }), new ResizeObserver(talla), new ResizeObserver(lugar)];
+  ojos[0].observe(cv); ojos[1].observe(cv); ojos[2].observe(document.body);
+  document.fonts?.ready.then(() => fin.signal.aborted || talla());
+  return { p, talla, uno, quita() { fin.abort(); ojos.forEach(o => o.disconnect()); cancelAnimationFrame(id); id = -1; } };
+}
+/* WebGL sin librerías: un triángulo que cubre el lienzo y tu sombra encima. Devuelve null si el equipo no puede; ahí queda el fondo de CSS. */
+function sombra(cv, codigo) {
+  const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  if (!gl) return null;
+  const arma = (tipo, texto) => { const s = gl.createShader(tipo); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + texto); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; };
+  const g = gl.createProgram();
+  gl.attachShader(g, arma(gl.VERTEX_SHADER, 'void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.;gl_Position=vec4(p,0,1);}'));
+  gl.attachShader(g, arma(gl.FRAGMENT_SHADER, codigo)); gl.linkProgram(g); gl.useProgram(g);
+  const lugar = {}, u = n => lugar[n] ??= gl.getUniformLocation(g, n);
+  return {
+    gl, u,
+    pon(n, ...v) { v.length === 1 && v[0].length ? gl[`uniform${v[0].n || 3}fv`](u(n), v[0]) : gl[`uniform${v.length}f`](u(n), ...v); },
+    textura(n, unidad, fuente, { repite = false } = {}) {
+      gl.activeTexture(gl.TEXTURE0 + unidad); gl.bindTexture(gl.TEXTURE_2D, gl.createTexture()); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, fuente); gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      for (const e of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, e, repite ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+      gl.uniform1i(u(n), unidad);
+    },
+    pinta() { gl.viewport(0, 0, cv.width, cv.height); gl.drawArrays(gl.TRIANGLES, 0, 3); },
+  };
+}
+const rgb = h => [1, 3, 5].map(i => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2);
+/* La pared es del largo de la página: la luz y las sombras viven en ella y se mueven con ella. */
+const PARED = `
+uniform vec2 uTam, uDedo; uniform float uT, uDpr, uBaja, uLargo, uMarea, uLlena, uToca, uAgua, uGrano; uniform vec4 uHueco[8], uVentana[5]; out vec4 sale;
+float az(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+float ru(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(az(i),az(i+vec2(1,0)),f.x),mix(az(i+vec2(0,1)),az(i+vec2(1,1)),f.x),f.y); }
+/* Luz de agua, calculada y no pintada: diez olas doblan la luz, y donde se junta aparece la raya brillante. Cada color se dobla un poco distinto. */
+vec3 agua(vec2 p, float t){
+  vec2 x=p, g; float a=0.,b=0.,c=0.; p+=.35*vec2(sin(p.y*.7+t*.21),cos(p.x*.6-t*.17));
+  for(int v=0;v<3;v++){ g=vec2(0.); a=b=c=0.;
+    for(int i=0;i<10;i++){ float n=float(i), k=.95+n*.52, A=.300/pow(k,1.42), q=n*2.399+.9*sin(n*1.7); vec2 d=vec2(cos(q),sin(q)); float f=dot(d,x)*k+t*sqrt(k)*.55+n*4.1, s=sin(f)*A*k*k; g+=d*A*k*cos(f); a-=d.x*d.x*s; b-=d.x*d.y*s; c-=d.y*d.y*s; }
+    if(v<2) x=p-.50*g; }
+  vec3 o; for(int i=0;i<3;i++){ float k=.50*(1.+(float(i)-1.)*.07), D=(1.+k*a)*(1.+k*c)-k*k*b*b; o[i]=1./(sqrt(D*D+.012)); }
+  o=max(o-.72,0.); return o*o/(1.4+o)*.62;
+}
+vec3 tonemap(vec3 c){ return c*(2.51*c+.03)/(c*(2.43*c+.59)+.14); }
+void main(){
+  float esc=min(uTam.x,uTam.y*.72); vec2 px=vec2(gl_FragCoord.x,uTam.y-gl_FragCoord.y), P=px+vec2(0.,uBaja); vec2 w=P/esc; float hora=clamp(P.y/uLargo,0.,1.);
+  /* la hora: arriba es media tarde, abajo ya es de noche */
+  vec3 solC=mix(mix(vec3(1.,.62,.36),vec3(1.,.40,.21),smoothstep(.12,.52,hora)),vec3(.46,.63,.90),smoothstep(.62,.90,hora));
+  float fuerza=mix(mix(.40,.36,smoothstep(.1,.5,hora)),.150,smoothstep(.62,.90,hora));
+  vec3 cal=vec3(.66,.50,.43), sombraC=mix(mix(vec3(.062,.047,.055),vec3(.046,.030,.044),smoothstep(.1,.55,hora)),vec3(.016,.026,.050),smoothstep(.55,.92,hora));
+  /* yeso alisado a llana: ondas largas y un grano fino, con la luz rasante */
+  float e=.010; vec2 u=w*vec2(1.,1.2);
+  #define YESO(z) (ru((z)*3.1)*.60+ru((z)*8.7+3.)*.26+ru((z)*27.)*.09)
+  float r0=YESO(u), relieve=((r0-YESO(u+vec2(e,0.)))+(r0-YESO(u+vec2(0.,e))))/e*.030, grano=(az(floor(P/uDpr*1.2))-.5)*.05; cal*=.93+.14*ru(u*2.1+9.);
+  /* las ventanas de luz, una por tramo de pared */
+  float sol=0., franja=0.; float sube=.5+.5*cos(uMarea);
+  for(int i=0;i<5;i++){ vec4 v=uVentana[i]; if(v.z<=0.) continue; vec2 q=(P-v.xy)/v.z; q.x+=q.y*.42; q.y+=q.x*.10; float pen=clamp(.030+.055*(q.y+.5),.022,.090); vec2 d=abs(q)-vec2(.44,.62); float m=smoothstep(pen,-pen,max(d.x,d.y)); m*=mix(1.,smoothstep(.010,.034,abs(q.x)),.92)*mix(1.,smoothstep(.010,.034,abs(q.y+.10)),.92); sol=max(sol,m*v.w); 
+    float alto=mix(.95,-.75,sube); franja=max(franja,exp(-pow((q.y-alto*.55)/.62,2.))*exp(-pow(q.x/1.15,2.))*v.w); }
+  float calma=0.; for(int i=0;i<8;i++){ vec4 h=uHueco[i]; if(h.z<=0.) continue; vec2 k=max(abs(P-h.xy)-h.zw,0.); calma=max(calma,smoothstep(120.*uDpr,0.,length(k))); }
+  vec2 dedo=(P-uDedo)/esc; float ld=length(dedo); vec2 empuja=dedo*(.55*sin(ld*30.-uT*7.)*exp(-ld*6.)*uToca);
+  vec3 lum=uAgua>0.?agua(w*6.4+empuja*4.+vec2(0.,uT*.03),uT)*uAgua:vec3(0.); float llena=max(franja,uLlena);
+  vec3 yeso=cal*sombraC*1.6; vec3 col=cal*sombraC*(1.+relieve*.5+grano); col+=cal*solC*sol*fuerza*(1.+relieve+grano)*mix(1.,.40,calma);
+  vec3 brillo=cal*solC*lum*fuerza*(.10+.95*sol+.75*llena+1.4*uLlena)*(.25+llena)*mix(1.,.045,calma); col+=brillo*(1.+relieve*.6);
+  col=tonemap(col*1.05); col=pow(clamp(col,0.,1.),vec3(1./2.2)); col+=(az(gl_FragCoord.xy+fract(uT)*61.)-.5)/70.*uGrano; sale=vec4(col,1.);
+}`;
+
+function pared(cv, { agua = 1 } = {}) {
+  const s = sombra(cv, PARED); if (!s) return null; const huecos = new Float32Array(32), ventanas = new Float32Array(20); let largo = 1, toca = 0; huecos.n = ventanas.n = 4;
+  const enPagina = e => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + scrollY + r.height / 2, r.width / 2, r.height / 2]; };
+  return lienzo(cv, { tope: 1.5, piso: .55,
+    medida(p) { const k = p.dpr, m = Math.min(p.ancho, p.alto * .8), ancho = p.ancho > 900; largo = document.documentElement.scrollHeight * k; huecos.fill(0); ventanas.fill(0); [...document.querySelectorAll('[data-hueco]')].slice(0, 8).forEach((e, i) => huecos.set(enPagina(e).map(v => v * k), i * 4)); [...document.querySelectorAll('[data-ventana]')].slice(0, 5).forEach((e, i) => { const y = enPagina(e)[1], lado = +e.dataset.ventana; ventanas.set([p.ancho * (.5 + lado * (ancho ? .23 : .12)) * k, y * k, m * (ancho ? 1 : 1.12) * k, 1 - i * .06], i * 4); }); },
+    dibuja(p) { const k = p.dpr; toca += ((p.usado ? 1 : 0) - toca) * (1 - Math.exp(-p.dt * 5)); s.pon('uTam', cv.width, cv.height); s.pon('uT', p.t + 6); s.pon('uDpr', k); s.pon('uGrano', p.grano); s.pon('uBaja', scrollY * k); s.pon('uLargo', largo); s.pon('uMarea', p.t * .05 + p.avance * 5); s.pon('uLlena', 0); s.pon('uAgua', agua); s.pon('uToca', toca); s.pon('uDedo', p.x * cv.width, p.y * cv.height + scrollY * k); s.pon('uHueco', huecos); s.pon('uVentana', ventanas); s.pinta(); } });
+}
+pared(document.getElementById('pared'));
+</script></body></html>

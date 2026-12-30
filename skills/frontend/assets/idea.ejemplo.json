@@ -1,0 +1,18 @@
+{
+  "proyecto": "Faro",
+  "modo": "propio",
+  "pidio": "quiero una página para mi podcast de insomnio, algo que nadie haya visto",
+  "de": "Renata",
+  "logra": "que quien entra escuche el primer episodio",
+  "para_quien": "gente que no puede dormir, de noche, con el celular en la cama",
+  "direcciones": [
+    {"nombre": "La linterna", "idea": "La página está a oscuras y tu dedo es la única luz", "gana": "cuida los ojos de noche y se entiende al primer toque", "cuesta": "sin tocar no se ve nada: hay que dar una pista"},
+    {"nombre": "Contar ovejas", "idea": "Las ovejas saltan, se cansan y se amontonan al fondo", "gana": "da risa y se juega", "cuesta": "despierta más de lo que duerme"},
+    {"nombre": "La ventana de enfrente", "idea": "Un edificio de noche donde cada ventana prendida es un episodio", "gana": "acompaña: hay más gente despierta", "cuesta": "con dos episodios se ve vacío"}
+  ],
+  "elegida": "La linterna",
+  "eligio": {"quien": "Renata", "palabras": "la primera, pero que no asuste"},
+  "idea": "La página está a oscuras y tu dedo es la única luz",
+  "se_nota_en": ["la portada, donde el dedo descubre el título", "la lista, donde cada episodio se prende al acercarse", "el reproductor, que baja la luz mientras suena"],
+  "no_se_toca": ["fondo oscuro siempre", "nada parpadea"]
+}

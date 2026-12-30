@@ -1,0 +1,375 @@
+[
+ {
+  "id": "oficio-1",
+  "afirmacion": "Elegir uno o dos mecanismos visuales concretos que calcen con el tema, en vez de pedir «que se vea increíble»",
+  "url": "https://arxiv.org/pdf/2610.33929",
+  "tipo": "medicion",
+  "estado": "vigente",
+  "respaldo": "Los autores de WebViSE, 2026: alguien lo midió y publicó cómo. Con patrones que calzaban, los sitios se prefirieron a ciegas por 12 a 34 puntos, en 350 comparaciones; con patrones al azar salió peor",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-12-29",
+  "cubre": [],
+  "sostiene": "Paso 5, uno o dos mecanismos, y assets/mecanismos"
+ },
+ {
+  "id": "oficio-2",
+  "afirmacion": "Una idea que se diga en una frase y un solo momento que sorprenda; lo demás, tranquilo",
+  "url": "https://www.hontran.dev/blog/how-to-win-an-awwwards-site-of-the-day",
+  "tipo": "practica",
+  "estado": "vigente",
+  "respaldo": "Hon Tran, jurado de Awwwards que también vende desarrollo: lo cuentan dos que no trabajan juntos",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-12-29",
+  "cubre": [],
+  "sostiene": "Paso 5, la idea se ve en tres partes; paso 3, idea en una frase, que diseno.py limita a 25 palabras"
+ },
+ {
+  "id": "oficio-3",
+  "afirmacion": "Dirigir a la IA con referencias, comparaciones lado a lado y correcciones que se guardan como reglas",
+  "url": "https://tympanus.net/codrops/2026/12/04/6g-studio-portfolio/",
+  "tipo": "practica",
+  "estado": "vigente",
+  "respaldo": "El autor del portafolio de 6G Studio, hecho entero con Claude Code: lo cuentan dos que no trabajan juntos",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-12-29",
+  "cubre": [],
+  "sostiene": "Paso 3, --comparar; paso 7, una corrección se vuelve regla"
+ },
+ {
+  "id": "oficio-4",
+  "afirmacion": "Mostrar varias propuestas distintas antes de pulir una",
+  "url": "https://hci.stanford.edu/publications/2010/parallel-prototyping/ParallelPrototyping2010-submitted.pdf",
+  "tipo": "medicion",
+  "estado": "vigente",
+  "respaldo": "Dow y otros, Universidad de Stanford: alguien lo midió y publicó cómo. Con 33 personas, 24,4 contra 21,7 sobre 50 en la nota de expertos, y más clics",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-12-29",
+  "cubre": [],
+  "sostiene": "Paso 3, tres direcciones en lo propio; diseno.py no guarda la idea sin ellas"
+ },
+ {
+  "id": "oficio-5",
+  "afirmacion": "Preguntar primero qué tiene que lograr, y escribir el brief en una página que el cliente aprueba",
+  "url": "https://www.creativebloq.com/netmag/project-discovery-and-design-professional-6126273",
+  "tipo": "practica",
+  "estado": "vigente",
+  "respaldo": "Andy Rutledge, estratega de diseño: lo cuentan dos que no trabajan juntos",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-12-29",
+  "cubre": [],
+  "sostiene": "Paso 2, preguntas para un cliente; paso 3, una fiel y el sí antes de construir"
+ },
+ {
+  "id": "oficio-6",
+  "afirmacion": "Revisar el diseño criterio por criterio, no con una impresión general",
+  "url": "https://arxiv.org/pdf/2611.32321",
+  "tipo": "medicion",
+  "estado": "vigente",
+  "respaldo": "Los autores de FigmaEval, 2026: alguien lo midió y publicó cómo. Juzgar con 22 criterios coincidió con diseñadores el 76,6 % de las veces, contra 65,6 % a ojo",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-12-29",
+  "cubre": [],
+  "sostiene": "Paso 6, cinco preguntas al mirar, y las medidas de mirar.py"
+ },
+ {
+  "id": "oficio-7",
+  "afirmacion": "Ponerse un límite de rendimiento en celular desde el primer día",
+  "url": "https://tympanus.net/codrops/2026/12/18/emotion-agency/",
+  "tipo": "practica",
+  "estado": "vigente",
+  "respaldo": "Los fundadores de Emotion Agency: lo cuentan dos que no trabajan juntos",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-12-29",
+  "cubre": [],
+  "sostiene": "Paso 5, en el celular la idea no se achica; mirar.py, 33 milésimas"
+ },
+ {
+  "id": "oficio-8",
+  "afirmacion": "Ser expresivo en color, forma y tamaño, sin romper lo que la gente ya sabe usar",
+  "url": "https://design.google/library/expressive-material-design-google-research",
+  "tipo": "medicion",
+  "estado": "vigente",
+  "respaldo": "Google, que midió su propio sistema: alguien lo midió y publicó cómo. 46 estudios y más de 18 000 personas: lo importante se vio hasta 4 veces más rápido; quitar etiquetas o romper patrones empeoró el uso",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-12-29",
+  "cubre": [],
+  "sostiene": "Paso 4, la app de todos los días; references/android.md"
+ },
+ {
+  "id": "oficio-9",
+  "afirmacion": "Anotar cada decisión con su contexto, y marcar la que se cambia en vez de borrarla",
+  "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
+  "tipo": "practica",
+  "estado": "vigente",
+  "respaldo": "Michael Nygard, que propuso ese registro en 2011: lo cuentan dos que no trabajan juntos",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-12-29",
+  "cubre": [],
+  "sostiene": "Paso 7, decision.json con opciones; diseno.py marca la reemplazada"
+ },
+ {
+  "id": "oficio-10",
+  "afirmacion": "Después de cada cambio, volver a comprobar todo lo que se decidió antes, y no solo lo nuevo",
+  "url": "https://web3.arxiv.org/pdf/2601.04203",
+  "tipo": "medicion",
+  "estado": "vigente",
+  "respaldo": "Los autores de FronTalk, sobre front end en varias vueltas, 2026: alguien lo midió y publicó cómo. Con GPT-4o y comentarios de texto, lo que ya funcionaba y se perdía bajó de 21,4 % a 0,4 %; comprobar solo lo nuevo lo dejaba en 16,1 %",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-12-29",
+  "cubre": [],
+  "sostiene": "Paso 7, mirar.py con --diseno vuelve a probar todo lo decidido"
+ },
+ {
+  "id": "css-scroll",
+  "afirmacion": "La animación por scroll en CSS funciona en las últimas versiones de los navegadores principales desde octubre de 2026, y animation-timeline se declara después de animation",
+  "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "MDN, marcada «Baseline 2026»; Firefox 159 la activó el 27 de octubre",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-06-29",
+  "cubre": [
+   "Lo que admiten los navegadores en animación por CSS"
+  ],
+  "sostiene": "references/mecanismos.md, «Al bajar»"
+ },
+ {
+  "id": "gsap",
+  "afirmacion": "GSAP es gratis también en trabajo para clientes, salvo en herramientas de animación sin código que compitan con Webflow; la versión vigente es 3.15.1",
+  "url": "https://gsap.com/community/standard-license/",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "Su licencia estándar, y la versión en el registro de npm",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-06-29",
+  "cubre": [
+   "La licencia y las versiones de GSAP y three.js"
+  ],
+  "sostiene": "references/mecanismos.md, «Volumen sin lienzo»"
+ },
+ {
+  "id": "three",
+  "afirmacion": "three.js 0.188.0 es la versión vigente, con licencia MIT",
+  "url": "https://github.com/mrdoob/three.js/releases",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "El registro de npm da 0.188.0 el 29-12-2026. La copia de esta página que se pudo abrir era de octubre y llegaba a r186",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-06-29",
+  "cubre": [
+   "La licencia y las versiones de GSAP y three.js"
+  ],
+  "sostiene": "references/mecanismos.md, la receta para empacar"
+ },
+ {
+  "id": "compose",
+  "afirmacion": "Compose 1.13 trae desenfoque progresivo y formas que se transforman",
+  "url": "https://developer.android.com/blog/posts/jetpack-compose-november-2026-release",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "Anuncio de Google del 18 de noviembre de 2026",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-05-29",
+  "cubre": [
+   "Jetpack Compose y Material 3"
+  ],
+  "sostiene": "references/android.md, la tabla de equivalencias"
+ },
+ {
+  "id": "boton-compose",
+  "afirmacion": "Un botón en Compose se siente vivo con escala 0,95 y resorte 0,4 y 900, y con el texto en 160 ms y la forma en 320",
+  "url": "https://dev.to/hyuwah/spice-up-your-compose-button-23i5",
+  "tipo": "practica",
+  "estado": "vigente",
+  "respaldo": "Lo cuenta quien lo hizo, con su código; nadie lo midió",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-06-29",
+  "cubre": [],
+  "sostiene": "references/android.md, la tabla de equivalencias"
+ },
+ {
+  "id": "playwright",
+  "afirmacion": "La skill se probó con Playwright 1.63.0; la última es la 1.66, sin probar aquí",
+  "url": "https://playwright.dev/python/docs/release-notes",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "Notas de versión oficiales, y la 1.63.0 instalada y usada aquí con Chromium",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-06-29",
+  "cubre": [
+   "Playwright y Chromium, para las capturas"
+  ],
+  "sostiene": "compatibility de SKILL.md y scripts/navegador.py"
+ },
+ {
+  "id": "wcag",
+  "afirmacion": "El texto lleva contraste de 4,5 a 1, y de 3 a 1 desde 24 píxeles o desde 18,5 en negrita",
+  "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "La norma WCAG 2.2, criterio 1.4.3",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-12-29",
+  "cubre": [],
+  "sostiene": "mirar.py, CONTRASTE y CONTRASTE_GRANDE"
+ },
+ {
+  "id": "scroll-propio",
+  "afirmacion": "Tomar el control del scroll desorientó a la mayoría de quienes lo probaron",
+  "url": "https://www.nngroup.com/articles/scrolljacking-101/",
+  "tipo": "medicion",
+  "estado": "vigente",
+  "respaldo": "Nielsen Norman Group; no dice cuántas personas eran",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-12-29",
+  "cubre": [],
+  "sostiene": "Paso 5, «el scroll es el normal del teléfono»"
+ },
+ {
+  "id": "tres-celular",
+  "afirmacion": "Una escena de three.js pasó de 60 a 100 en la prueba móvil de Google al arrancar después del primer dibujo y bajar resolución antes que cuadros",
+  "url": "https://dev.to/justas_arbatauskis_e220d6/how-i-kept-a-pinned-threejs-scroll-scene-at-lighthouse-100-on-mobile-5539",
+  "tipo": "practica",
+  "estado": "vigente",
+  "respaldo": "Lo cuenta quien lo hizo",
+  "comprobado": "2026-12-29",
+  "revisar": "2027-06-29",
+  "cubre": [],
+  "sostiene": "La base de assets/mecanismos y references/mecanismos.md, «Mundo 3D»"
+ },
+ {
+  "tipo": "practica",
+  "estado": "vigente",
+  "comprobado": "2026-12-30",
+  "revisar": "2027-12-30",
+  "cubre": [],
+  "id": "oficio-20",
+  "afirmacion": "Calcular la luz y el material antes, en Blender, y dejar que la página solo los mezcle y los mueva",
+  "url": "https://tympanus.net/codrops/2026/11/25/brice-deguigne-3d-portfolio/",
+  "respaldo": "Brice Deguigne, en su portafolio de noviembre de 2026: lo cuentan dos que no trabajan juntos",
+  "sostiene": "Paso 5, el objeto se construye; scripts/taller.py"
+ },
+ {
+  "tipo": "practica",
+  "estado": "vigente",
+  "comprobado": "2026-12-30",
+  "revisar": "2027-12-30",
+  "cubre": [],
+  "id": "oficio-21",
+  "afirmacion": "Que una IA modele en Blender por código y el autor corrija mirando la página corriendo",
+  "url": "https://tympanus.net/codrops/2026/07/22/building-ridgeline-engineering-a-real-time-3d-experience-in-webflow/",
+  "respaldo": "El autor de Ridgeline, julio de 2026: lo cuentan dos que no trabajan juntos",
+  "sostiene": "Paso 6, cada pieza en película y de cerca"
+ },
+ {
+  "tipo": "documentacion",
+  "estado": "vigente",
+  "comprobado": "2026-12-30",
+  "revisar": "2027-06-30",
+  "cubre": [
+   "Blender y su motor Cycles, por el paquete bpy de PyPI"
+  ],
+  "id": "blender-1",
+  "afirmacion": "El paquete bpy lo publica la Fundación Blender. La 5.3.1 pide Python 3.13 exacto",
+  "url": "https://pypi.org/project/bpy/",
+  "respaldo": "Página oficial del paquete",
+  "sostiene": "scripts/taller.py, instala"
+ },
+ {
+  "tipo": "documentacion",
+  "estado": "vigente",
+  "comprobado": "2026-12-30",
+  "revisar": "2027-12-30",
+  "cubre": [
+   "Blender y su motor Cycles, por el paquete bpy de PyPI"
+  ],
+  "id": "blender-2",
+  "afirmacion": "La licencia GPL de Blender alcanza al programa y no a las imágenes que uno hace con él",
+  "url": "https://docs.blender.org/manual/en/4.3/getting_started/about/license.html",
+  "respaldo": "Manual oficial de Blender",
+  "sostiene": "references/taller.md, uso con clientes"
+ },
+ {
+  "tipo": "documentacion",
+  "estado": "vigente",
+  "comprobado": "2026-12-30",
+  "revisar": "2027-12-30",
+  "cubre": [
+   "Blender y su motor Cycles, por el paquete bpy de PyPI"
+  ],
+  "id": "blender-3",
+  "afirmacion": "Los grupos de luces de Cycles sacan una imagen con solo la luz de ese grupo; la distancia y el índice de objeto no van suavizados",
+  "url": "https://docs.blender.org/manual/en/4.2/render/layers/passes.html",
+  "respaldo": "Manual oficial de Blender",
+  "sostiene": "scripts/taller.py, una imagen por luz"
+ },
+ {
+  "tipo": "documentacion",
+  "estado": "vigente",
+  "comprobado": "2026-12-30",
+  "revisar": "2027-06-30",
+  "cubre": [
+   "Open Image Denoise, por el paquete pyoidn"
+  ],
+  "id": "oidn-1",
+  "afirmacion": "pyoidn 2.5.1.0 es un puente no oficial, con licencia MIT, a Open Image Denoise de Intel, que es Apache 2.0",
+  "url": "https://pypi.org/project/pyoidn/",
+  "respaldo": "Página del paquete",
+  "sostiene": "scripts/taller.py, limpiar el grano"
+ },
+ {
+  "tipo": "medicion",
+  "estado": "vigente",
+  "comprobado": "2026-12-30",
+  "revisar": "2027-12-30",
+  "id": "palabras-1",
+  "afirmacion": "Más de 30 000 pruebas de titulares en dos medios: ganaron los escritos con palabras comunes y frases simples",
+  "url": "https://news.osu.edu/node/12358",
+  "respaldo": "Universidad Estatal de Ohio, sobre el estudio en Science Advances",
+  "sostiene": "references/palabras.md, el título"
+ },
+ {
+  "tipo": "medicion",
+  "estado": "vigente",
+  "comprobado": "2026-12-30",
+  "revisar": "2027-12-30",
+  "id": "palabras-2",
+  "afirmacion": "Los lectores de noticias en línea prefieren la escritura simple; quienes escriben no lo notaron",
+  "url": "https://www.hks.harvard.edu/publications/reading-dies-complexity-online-news-consumers-prefer-simple-writing",
+  "respaldo": "Harvard Kennedy School, ficha del estudio",
+  "sostiene": "references/palabras.md, el título"
+ },
+ {
+  "tipo": "medicion",
+  "estado": "vigente",
+  "comprobado": "2026-12-30",
+  "revisar": "2027-12-30",
+  "id": "palabras-3",
+  "afirmacion": "La lectura en F aparece con texto parejo y es mala para quien lee; el buen diseño la evita. También hay lectura por subtítulos",
+  "url": "https://nngroup.com/articles/f-shaped-pattern-reading-web-content/",
+  "respaldo": "Nielsen Norman Group, 232 personas con seguimiento de ojos",
+  "sostiene": "references/palabras.md, por dónde va la vista"
+ },
+ {
+  "tipo": "medicion",
+  "estado": "vigente",
+  "comprobado": "2026-12-30",
+  "revisar": "2027-12-30",
+  "id": "palabras-4",
+  "afirmacion": "Al recorrer una lista se leen sobre todo las dos primeras palabras, unos 11 caracteres",
+  "url": "https://nngroup.com/articles/first-2-words-a-signal-for-scanning",
+  "respaldo": "Nielsen Norman Group",
+  "sostiene": "references/palabras.md, lo importante al comienzo"
+ },
+ {
+  "tipo": "documentacion",
+  "estado": "vigente",
+  "comprobado": "2026-12-30",
+  "revisar": "2027-12-30",
+  "id": "palabras-5",
+  "afirmacion": "Las palabras de una portada salen de cómo habla el cliente y dicen qué es, para quién y qué hacer",
+  "url": "https://stripe.com/en-cn/guides/atlas/landing-page-copy",
+  "respaldo": "Guía de Stripe Atlas, escrita por quien fundó Copyhackers",
+  "sostiene": "references/palabras.md, de dónde salen"
+ }
+]

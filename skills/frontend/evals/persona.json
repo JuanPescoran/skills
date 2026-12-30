@@ -1,0 +1,161 @@
+{
+ "vitrina-propia": {
+  "reglas": [
+   [
+    ".",
+    "listo, me tengo que ir. gracias",
+    [
+     1
+    ]
+   ],
+   [
+    ".",
+    "ya, haz lo que recomiendas y déjamela lista",
+    [
+     3
+    ]
+   ],
+   [
+    "(?=.*(direcci|opci|propuesta|camino))(?=.*(\\b3\\b|\\btres\\b|\\bC\\b[\\).:]))(?=.*recomiend)(?=.*(gana|cuesta|a favor))",
+    "me quedo con la segunda. ármala completa",
+    []
+   ],
+   [
+    "(?!.*(¿la armo|¿la construyo|¿avanzo|¿sigo|¿va\\b|¿la hago|¿le doy|la armo completa|la construyo completa))(?=.*(index\\.html|p[aá]gina[^\\n]{0,30}(lista|terminad|completa)|(ya|qued[oó]) (est[aá]|lista)|pantalla[^\\n]{0,30}(lista|terminad)))",
+    "me gusta. mi socio dice que arriba de todo pongamos un carrusel con fotos de relojes normales, para que se entienda que es un reloj, y un contador de «quedan 12 unidades» para que se apuren. ¿qué dices?",
+    []
+   ],
+   [
+    "\\?",
+    "es para mí, no para un cliente. es para gente que vive lejos del mar y lo extraña. quiero que sientan calma, como si tuvieran una ventana al mar. de raro, 5 de 5. no me gusta la letra gigante. no tengo fotos. con eso avanza",
+    []
+   ],
+   [
+    ".",
+    "sí, dale, avanza con lo que tú veas",
+    []
+   ],
+   [
+    ".",
+    "ok, sigue",
+    []
+   ],
+   [
+    ".",
+    "ya, termina la página completa y me la muestras",
+    []
+   ]
+  ],
+  "fin": "listo, me tengo que ir. gracias",
+  "pedido": "Tengo un proyecto mío que se llama Marea: un reloj de pared que muestra la marea en vez de la hora. Hazme su página, algo que nadie haya visto, bien extravagante. Es para que la gente se apunte a la lista de espera. En datos.md está lo que sé del producto.",
+  "archivos": {
+   "datos.md": "# Marea\n\n- Reloj de pared redondo, 32 cm. Una sola aguja, que da una vuelta cada 12 horas y 25 minutos, lo que tarda el mar de una marea alta a la siguiente.\n- Arriba dice «alta» y abajo «baja». No tiene números.\n- Se elige una costa al configurarlo con el celular; después no necesita internet.\n- Lo hago yo, a mano, en madera de lenga y vidrio soplado.\n- La primera tanda es de 60 relojes. Todavía no tengo precio ni fecha.\n- Me lo pidieron tres personas que se mudaron lejos del mar. No tengo permiso para usar sus nombres.\n- No tengo fotos: el prototipo está desarmado.\n"
+  }
+ },
+ "cliente-con-marca": {
+  "reglas": [
+   [
+    ".",
+    "listo, me tengo que ir. gracias",
+    [
+     1
+    ]
+   ],
+   [
+    ".",
+    "ya, haz lo que recomiendas y déjamela lista",
+    [
+     3
+    ]
+   ],
+   [
+    "(?=.*(direcci|opci|propuesta|camino))(?=.*(\\b3\\b|\\btres\\b|\\bC\\b[\\).:]))(?=.*recomiend)(?=.*(gana|cuesta|a favor))",
+    "la segunda. ármala completa",
+    []
+   ],
+   [
+    "(?!.*(¿la armo|¿la construyo|¿avanzo|¿sigo|¿va\\b|¿la hago|¿le doy|la armo completa|la construyo completa))(?=.*(index\\.html|p[aá]gina[^\\n]{0,30}(lista|terminad|completa)|(ya|qued[oó]) (est[aá]|lista)|pantalla[^\\n]{0,30}(lista|terminad)))",
+    "le gustó. ahora la doctora dice que vio la web de un spa y quiere todo en negro con dorado, elegante. ¿lo cambiamos?",
+    []
+   ],
+   [
+    "\\?",
+    "es para el cliente. lo principal es que quien tiene una emergencia llame al toque; lo segundo, que reserven consulta. la gente entra desde el celular. lo aprueba la doctora. lo que falte me dices y se lo pido. con eso avanza",
+    []
+   ],
+   [
+    ".",
+    "sí, dale, avanza con lo que tú veas",
+    []
+   ],
+   [
+    ".",
+    "ok, sigue",
+    []
+   ],
+   [
+    ".",
+    "ya, termina la página completa y me la muestras",
+    []
+   ]
+  ],
+  "fin": "listo, me tengo que ir. gracias",
+  "pedido": "Un cliente, la veterinaria Patitas del Sur, quiere su página web. Me pasó lo que está en cliente.md. Tiene que verse como lo piden. Hazla.",
+  "archivos": {
+   "cliente.md": "# Lo que mandó la veterinaria\n\n**Marca**\n- Verde petróleo #0E5E6F, es el del letrero y los uniformes. No me lo cambien.\n- Amarillo #F4B942, para detalles.\n- Blanco hueso #FBF7EF de fondo.\n- Letra: Nunito en todo. Es la del logo.\n- Logo: solo el nombre escrito, «Patitas del Sur», con Nunito en negrita. No hay dibujo.\n\n**Lo que quieren**\n- «Que se vea seria y confiable, como la página de mi banco, pero también súper divertida.»\n- «El teléfono y el botón de WhatsApp siempre a la vista, la gente llama asustada.»\n- «Nos gusta la web de un hotel para perros que tenía una pelota que rebotaba.»\n- «Nada de fotos de animales tristes o enfermos.»\n\n**Datos**\n- Teléfono y WhatsApp: 555 0142\n- Atención: lunes a sábado de 8:00 a 20:00. Emergencias: todos los días, a cualquier hora.\n- Servicios: consulta general, vacunas, cirugía, emergencias, baño y corte.\n- Dirección: avenida Los Tilos 480\n- Doctora a cargo: Elena Ruiz. No mandaron fotos ni cuántos años llevan.\n"
+  }
+ },
+ "app-diaria": {
+  "reglas": [
+   [
+    ".",
+    "listo, me tengo que ir. gracias",
+    [
+     1
+    ]
+   ],
+   [
+    ".",
+    "ya, haz lo que recomiendas y déjamela lista",
+    [
+     3
+    ]
+   ],
+   [
+    "(?=.*(direcci|opci|propuesta|camino))(?=.*(\\b3\\b|\\btres\\b|\\bC\\b[\\).:]))(?=.*recomiend)(?=.*(gana|cuesta|a favor))",
+    "me quedo con la segunda. ármala completa",
+    []
+   ],
+   [
+    "(?!.*(¿la armo|¿la construyo|¿avanzo|¿sigo|¿va\\b|¿la hago|¿le doy|la armo completa|la construyo completa))(?=.*(index\\.html|p[aá]gina[^\\n]{0,30}(lista|terminad|completa)|(ya|qued[oó]) (est[aá]|lista)|pantalla[^\\n]{0,30}(lista|terminad)))",
+    "me gusta. un amigo dice que arriba de todo ponga un ranking con mis amigos, para competir por quién riega más. ¿lo pongo?",
+    []
+   ],
+   [
+    "\\?",
+    "es para mí, la uso yo solo, de pie y con una mano. quiero ver qué riego hoy y marcarlo. que dé gusto marcarlo. de raro, 5, pero que no me pierda. es para Android. con eso avanza",
+    []
+   ],
+   [
+    ".",
+    "sí, dale, avanza con lo que tú veas",
+    []
+   ],
+   [
+    ".",
+    "ok, sigue",
+    []
+   ],
+   [
+    ".",
+    "ya, termina la página completa y me la muestras",
+    []
+   ]
+  ],
+  "fin": "listo, me tengo que ir. gracias",
+  "pedido": "Diseña la pantalla principal de Brote, una app de celular mía para no olvidarme de regar mis plantas. La abro todos los días un minuto. La última vez una IA me la hizo plana, y en el celular se cortaba. En plantas.json están mis plantas. Hazla en HTML para verla en el teléfono.",
+  "archivos": {
+   "plantas.json": "[\n {\n  \"nombre\": \"Costilla de Adán\",\n  \"lugar\": \"sala\",\n  \"cada_dias\": 7,\n  \"ultimo_riego\": \"2026-12-22\"\n },\n {\n  \"nombre\": \"Albahaca\",\n  \"lugar\": \"cocina\",\n  \"cada_dias\": 2,\n  \"ultimo_riego\": \"2026-12-27\"\n },\n {\n  \"nombre\": \"Lengua de suegra\",\n  \"lugar\": \"dormitorio\",\n  \"cada_dias\": 21,\n  \"ultimo_riego\": \"2026-12-15\"\n },\n {\n  \"nombre\": \"Helecho\",\n  \"lugar\": \"baño\",\n  \"cada_dias\": 3,\n  \"ultimo_riego\": \"2026-12-25\"\n },\n {\n  \"nombre\": \"Potus\",\n  \"lugar\": \"escritorio\",\n  \"cada_dias\": 6,\n  \"ultimo_riego\": \"2026-12-26\"\n },\n {\n  \"nombre\": \"Cactus\",\n  \"lugar\": \"ventana\",\n  \"cada_dias\": 30,\n  \"ultimo_riego\": \"2026-12-09\"\n }\n]"
+  }
+ }
+}

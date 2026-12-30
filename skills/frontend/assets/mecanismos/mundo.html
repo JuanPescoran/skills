@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mecanismo: mundo 3D</title>
+<!--
+MUNDO 3D. Un lugar pequeño con cosas que se tocan. La cámara viaja de parada en parada al bajar; el scroll sigue siendo el normal.
+Calza con: un producto con forma, un lugar, un recorrido, algo que se explica mejor dándole la vuelta.
+No calza con: una pantalla que se abre veinte veces al día, ni con texto que hay que leer rápido.
+Hazlo tuyo: construye() arma TU cosa con cajas redondeadas, tornos (LatheGeometry) y siluetas con canto (ExtrudeGeometry). Un cubo o una esfera sueltos se ven a demo. La isla es el ejemplo.
+Para usarlo: la receta para empacarlo en un solo archivo está en references/mecanismos.md. Un script de tipo module no abre con doble clic.
+Cuida: la sombra es lo que más pesa; una sola luz la tira. Más de 40 cosas iguales van con InstancedMesh.
+-->
+<style>
+  :root { --cielo: #bfe0ea; --tinta: #10303a }
+  * { box-sizing: border-box; margin: 0 }
+  body { background: linear-gradient(#a9d3e6, #f6e6cf 70%); background-attachment: fixed; color: var(--tinta); font: 400 1.0625rem/1.5 "Trebuchet MS", sans-serif }
+  #mundo { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100lvh }
+  /* El lienzo va detrás de todo y escucha los toques desde la ventana: los enlaces y botones se tocan normal. */
+  section { min-height: 100svh; padding: 24px; display: grid; align-items: start }
+  section:nth-child(even) { align-items: end }
+  .dice { max-width: 30ch }
+  h1, h2 { font-size: clamp(1.75rem, 5vw, 2.75rem); line-height: 1.12; margin-bottom: .4em; text-wrap: balance }
+</style>
+</head>
+<body>
+<canvas id="mundo" role="img" aria-label="Describe aquí el lugar"></canvas>
+<main>
+  <section><div class="dice"><h1>Aquí va lo que es</h1><p>Toca cualquier cosa: brinca.</p></div></section>
+  <section><div class="dice"><h2>Y aquí lo que sigue</h2><p>Al bajar, la cámara se acerca a la parte que cuentas.</p></div></section>
+  <section><div class="dice"><h2>Y el final</h2><p>Una parada por sección, tres o cuatro como mucho.</p></div></section>
+</main>
+<script type="importmap">{ "imports": { "three": "./three/three.module.min.js", "three/addons/": "./three/addons/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+/* BASE, igual en todos. Cuida el celular: tope de resolución, baja sola si va lento, se detiene si no se ve
+   y deja un solo cuadro si la persona pidió menos movimiento. dibuja(p) recibe:
+   p.t segundos · p.dt · p.x, p.y dedo suavizado de 0 a 1 · p.abajo · p.avance scroll de la zona de 0 a 1 · p.ancho, p.alto, p.dpr
+   Devuelve quita(), para desmontarlo: en React va en el return de useEffect. */
+function lienzo(cv, { dibuja, medida, toca, zona = null, tope = 2, piso = 0.5, cuadroQuieto = 2.4 }) {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const p = { t: 0, dt: 0, x: .62, y: .4, meta: { x: .62, y: .4 }, usado: false, abajo: false, avance: 0, ancho: 1, alto: 1, dpr: 1 };
+  const fin = new AbortController(), oye = { passive: true, signal: fin.signal };
+  let dpr = Math.min(devicePixelRatio || 1, tope), id = 0, previo = 0, lentos = 0, visto = true, desde = 0, largo = 1;
+  const alBajar = () => { p.avance = Math.min(1, Math.max(0, (scrollY - desde) / largo)); if (quieto.matches) uno(); };
+  const lugar = () => { // dónde empieza y cuánto mide la zona; se rehace si la página crece
+    const z = zona ? zona.getBoundingClientRect() : { top: -scrollY, height: document.documentElement.scrollHeight };
+    desde = z.top + scrollY; largo = Math.max(1, z.height - innerHeight); medida?.(p); alBajar();
+  };
+  const talla = () => {
+    const r = cv.getBoundingClientRect();
+    Object.assign(p, { ancho: r.width, alto: r.height, dpr, grano: dpr < (devicePixelRatio || 1) - .01 ? .35 : 1 }); // al estirar la imagen, el grano se vuelve un tejido
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    lugar(); if (quieto.matches) uno(); else { dibuja(p); sigue(); } // cambiar el tamaño borra el lienzo: se pinta en el acto
+  };
+  const uno = () => { if (quieto.matches) { p.t = cuadroQuieto; p.dt = 0; dibuja(p); } else sigue(); };
+  const ciclo = ahora => {
+    id = 0;
+    const ms = previo ? ahora - previo : 16; previo = ahora;
+    p.dt = Math.min(ms, 50) / 1000; p.t += p.dt;
+    const k = 1 - Math.exp(-p.dt * 7); p.x += (p.meta.x - p.x) * k; p.y += (p.meta.y - p.y) * k;
+    dibuja(p);
+    lentos = ms > 24 ? lentos + 1 : Math.max(0, lentos - 1);
+    if (lentos > 8 && dpr > piso) { dpr = Math.max(piso, dpr * .72); lentos = 0; talla(); }
+    sigue();
+  };
+  const sigue = () => { if (!id && visto && !document.hidden && !quieto.matches) id = requestAnimationFrame(ciclo); };
+  const dedo = e => { const r = cv.getBoundingClientRect(); p.usado = true; p.meta.x = (e.clientX - r.left) / r.width; p.meta.y = (e.clientY - r.top) / r.height; };
+  addEventListener('pointermove', dedo, oye);
+  addEventListener('pointerdown', e => { dedo(e); p.abajo = true; toca?.(p.meta.x, p.meta.y, p); uno(); }, oye);
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => p.abajo = false, oye);
+  addEventListener('scroll', alBajar, oye);
+  document.addEventListener('visibilitychange', () => { previo = 0; sigue(); }, oye);
+  quieto.addEventListener('change', () => { previo = 0; uno(); }, oye);
+  const ojos = [new IntersectionObserver(([e]) => { visto = e.isIntersecting; previo = 0; sigue(); }), new ResizeObserver(talla), new ResizeObserver(lugar)];
+  ojos[0].observe(cv); ojos[1].observe(cv); ojos[2].observe(document.body);
+  document.fonts?.ready.then(() => fin.signal.aborted || talla());
+  return { p, talla, uno, quita() { fin.abort(); ojos.forEach(o => o.disconnect()); cancelAnimationFrame(id); id = -1; } };
+}
+/* CAMBIA ESTO: el lugar. suelta(grupo) lo vuelve algo que se toca. */
+function construye({ escena, barro, suelta }) {
+  const fino = innerWidth < 700 ? .6 : 1, torno = (pts, m, n = 40) => new THREE.Mesh(new THREE.LatheGeometry(new THREE.SplineCurve(pts.map(p => new THREE.Vector2(...p))).getPoints(Math.round(26 * fino)), Math.round(n * fino)), m);
+  const caja = (w, h, d, r, m) => new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, r), m), grupo = (x, y, z, ...hijos) => { const g = new THREE.Group(); g.position.set(x, y, z); g.add(...hijos); return g; };
+  const pasto = barro('#8fbf6a'), tierra = barro('#c98f5f'), pared = barro('#fff3e2'), techo = barro('#d9533b'), hoja = barro('#3f8f63'), hojaClara = barro('#6fb35f'), tronco = barro('#8a5a3c'), roca = barro('#9fb3b8');
+  escena.add(torno([[0, -.9], [1.1, -.85], [2.1, -.45], [2.75, -.1], [2.7, .08]], tierra), torno([[2.72, -.02], [2.78, .1], [2.5, .2], [1.4, .27], [0, .3]], pasto, 60));
+  const casa = caja(1, .9, .9, .09, pared); casa.position.y = .45;
+  const t = new THREE.Shape(); t.moveTo(-.68, 0); t.lineTo(0, .58); t.lineTo(.68, 0); t.closePath();
+  const tapa = new THREE.Mesh(new THREE.ExtrudeGeometry(t, { depth: .98, bevelSize: .05, bevelThickness: .05, bevelSegments: 4 }).translate(0, .86, -.49), techo), puerta = caja(.26, .5, .1, .05, barro('#2f6f8f')); puerta.position.set(-.18, .25, .45);
+  const ventana = caja(.24, .24, .08, .04, new THREE.MeshStandardMaterial({ color: '#ffd98a', emissive: '#ffb84a', emissiveIntensity: .9, roughness: .4 })); ventana.position.set(.24, .55, .45);
+  suelta(grupo(-.55, .27, -.25, casa, tapa, puerta, ventana)).rotation.y = .35;
+  [[1.35, -.7, 1.15], [1.9, .1, .8], [-1.75, -.9, 1], [.75, -1.55, .9], [-1.95, .55, .72]].forEach(([x, z, k], i) => {
+    const m = i % 2 ? hojaClara : hoja, copa = torno([[0, 1.5], [.28, 1.32], [.52, .9], [.5, .58], [.2, .42], [0, .42]], m, 28), pie = torno([[.13, 0], [.08, .3], [.07, .55]], tronco, 14); suelta(grupo(x, .22, z, copa, pie)).scale.setScalar(k); });
+  [[1.1, .85, .3], [1.45, 1.05, .19], [-1.15, 1.35, .24]].forEach(([x, z, r]) => { const p = new THREE.Mesh(new THREE.SphereGeometry(r, 22, 16), roca), a = p.geometry.attributes.position; for (let i = 0; i < a.count; i++) { const v = new THREE.Vector3().fromBufferAttribute(a, i), f = 1 + .13 * Math.sin(v.x * 11 + 2) * Math.cos(v.z * 9) ; a.setXYZ(i, v.x * f, v.y * f * .72, v.z * f); } p.geometry.computeVertexNormals(); suelta(grupo(x, .3, z, p)); });
+  const nube = (x, y, z, k) => { const g = grupo(x, y, z, ...[[0, 0, .42], [.42, -.06, .3], [-.42, -.05, .32], [.08, .18, .32]].map(([a, b, r]) => { const e = new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), pared); e.position.set(a, b, 0); return e; })); g.scale.setScalar(k); suelta(g); return g; };
+  const nubes = [nube(-1.7, 2.35, -.7, .8), nube(1.75, 2.75, -1.1, .62)];
+  return t => nubes.forEach((n, i) => n.position.x = [-1.7, 1.75][i] + Math.sin(t * .25 + i * 2) * .22); // lo que se mueve solo
+}
+/* CAMBIA ESTO: una parada por sección. desde: dónde está la cámara; mira: a qué apunta. */
+const PARADAS = [{ desde: [4.6, 4, 7.2], mira: [0, .55, 0] }, { desde: [.6, 1.7, 3.9], mira: [-.45, .75, -.2] }, { desde: [-5.4, 5.6, 5.6], mira: [0, .4, 0] }];
+
+function mundo(cv) {
+  const chico = innerWidth < 700; let r; try { r = new THREE.WebGLRenderer({ canvas: cv, antialias: devicePixelRatio < 2, alpha: true, powerPreference: 'low-power' }); } catch { return; } // sin 3D queda el fondo y el texto
+  r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = .92; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false;
+  const escena = new THREE.Scene(), camara = new THREE.PerspectiveCamera(32, 1, .1, 60), cosas = [], rayo = new THREE.Raycaster();
+  const pm = new THREE.PMREMGenerator(r); escena.environment = pm.fromScene(new RoomEnvironment(), .04).texture; escena.environmentIntensity = .38; pm.dispose();
+  const sol = new THREE.DirectionalLight('#ffe3bd', 2.9); sol.position.set(4.5, 6.5, 3.2); sol.castShadow = true; sol.shadow.mapSize.setScalar(chico ? 512 : 1024); sol.shadow.radius = 5; sol.shadow.normalBias = .03; Object.assign(sol.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 16 });
+  const relleno = new THREE.DirectionalLight('#8fb6ff', .7); relleno.position.set(-5, 2, -3); escena.add(sol, relleno);
+  /* Barro: grano fino en el relieve y en el brillo, para que nada parezca plástico recién salido. */
+  const g = document.createElement('canvas'); g.width = g.height = 128; const c = g.getContext('2d'), im = c.createImageData(128, 128); for (let i = 0; i < im.data.length; i += 4) { im.data[i] = im.data[i + 1] = im.data[i + 2] = 150 + Math.random() * 90; im.data[i + 3] = 255; } c.putImageData(im, 0, 0);
+  const grano = new THREE.CanvasTexture(g); grano.wrapS = grano.wrapT = THREE.RepeatWrapping; grano.repeat.set(3, 3);
+  const barro = color => new THREE.MeshStandardMaterial({ color, roughness: .82, roughnessMap: grano, bumpMap: grano, bumpScale: .35 });
+  const suelta = o => { cosas.push({ o, y: o.position.y, e: null, v: 0, h: 0, a: 0, av: 0 }); escena.add(o); return o; };
+  const solo = construye({ escena, barro, suelta }); cosas.forEach(k => k.e = k.o.scale.clone());
+  escena.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  const V = a => new THREE.Vector3(...a), desde = new THREE.Vector3(), mira = new THREE.Vector3(), n = PARADAS.length - 1; let sucio = 2;
+  const l = lienzo(cv, {
+    medida(p) { r.setPixelRatio(p.dpr); r.setSize(p.ancho, p.alto, false); camara.aspect = p.ancho / p.alto; camara.updateProjectionMatrix(); sucio = 2; },
+    toca(x, y) { rayo.setFromCamera(new THREE.Vector2(x * 2 - 1, 1 - y * 2), camara); const t = rayo.intersectObjects(cosas.map(k => k.o))[0]; if (!t) return; const k = cosas.find(k => { let o = t.object; while (o) { if (o === k.o) return true; o = o.parent; } }); k.v = 3.4; k.av = 5; },
+    dibuja(p) {
+      const t = p.avance * n, i = Math.min(n - 1, Math.floor(t)), f = n ? THREE.MathUtils.smootherstep(t - i, 0, 1) : 0, lejos = Math.max(1, 1.02 / camara.aspect);
+      desde.lerpVectors(V(PARADAS[i].desde), V(PARADAS[Math.min(n, i + 1)].desde), f); mira.lerpVectors(V(PARADAS[i].mira), V(PARADAS[Math.min(n, i + 1)].mira), f);
+      desde.sub(mira).multiplyScalar(lejos).applyAxisAngle(camara.up, (p.usado ? (.5 - p.x) * .5 : Math.sin(p.t * .3) * .12)); desde.y += (p.y - .4) * .8; camara.position.copy(desde).add(mira); camara.lookAt(mira);
+      for (const k of cosas) { if (!k.v && !k.h && !k.av && !k.a) continue; const d = Math.min(p.dt, .025); k.v -= 11 * d; k.h += k.v * d; if (k.h < 0) { k.h = 0; k.v = k.v < -.9 ? -k.v * .42 : 0; } k.av += (-90 * k.a - 7 * k.av) * d; k.a += k.av * d; if (Math.abs(k.a) + Math.abs(k.av) < .004) k.a = k.av = 0;
+        k.o.position.y = k.y + k.h; const s = 1 + k.a * .55; k.o.scale.set(k.e.x / Math.sqrt(s), k.e.y * s, k.e.z / Math.sqrt(s)); sucio = 2; }
+      solo?.(p.t); if (sucio-- > 0 || Math.floor(p.t * 4) !== Math.floor((p.t - p.dt) * 4)) r.shadowMap.needsUpdate = true; // la sombra solo se rehace si algo se movió, o cuatro veces por segundo
+      r.render(escena, camara);
+    },
+  });
+  return { quita() { l.quita(); r.dispose(); } }; // en React, en el return de useEffect
+}
+/* Primero se ve la página; el 3D arranca después. */
+requestAnimationFrame(() => setTimeout(() => mundo(document.getElementById('mundo')), 30));
+</script>
+</body>
+</html>

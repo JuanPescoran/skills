@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fluido con luz</title>
+<!-- FLUIDO CON LUZ. Un líquido oscuro que se mueve de verdad y solo se enciende donde algo lo agita: la mano, algo que lo cruza, la página al bajar.
+     Para qué: el mar, el humo, la música, la noche, una energía. Es la mejor luz sobre negro.
+     CAMBIA ESTO: 1) azul(), que es la rampa de color de la luz; 2) lo que cruza: un objeto de taller.py --objeto visto desde arriba, o nada; 3) por dónde va, en meta(); 4) lo quieto que se calma, con data-hueco.
+     Cuida: el texto va con data-hueco, directo sobre lo oscuro y sin caja. Con mucho que leer, una página negra cansa. -->
+<style>
+*{box-sizing:border-box;margin:0}html{background:#07040c;color-scheme:dark}body{color:#f5eefb;font:400 1.125rem/1.55 system-ui,sans-serif;overflow-x:clip}#mar{position:fixed;inset:0;width:100%;height:100lvh;z-index:-1;background:radial-gradient(70vw 60vh at 70% 60%,#2b0f3e,#07040c 70%)}section{min-height:120svh;display:flex;align-items:center;padding:0 7vw}.x{max-width:28rem}h1,h2{font-weight:350;letter-spacing:-.025em;line-height:1.06;font-size:clamp(2.4rem,4.6vw,4.2rem)}p{margin-top:18px;max-width:34ch;color:#cdbfdb}@media(max-width:820px){section{align-items:start;padding-top:15svh}}
+</style></head><body>
+<canvas id="mar" role="img" aria-label="Un líquido oscuro que se enciende donde lo tocas"></canvas><main><section><div class="x" data-hueco><h1>Tócalo</h1><p>Solo brilla lo que se mueve.</p></div></section><section><div class="x" data-hueco><h2>Y se apaga solo</h2></div></section></main>
+<script>
+/* BASE, igual en todos. Cuida el celular: tope de resolución, baja sola si va lento, se detiene si no se ve
+   y deja un solo cuadro si la persona pidió menos movimiento. dibuja(p) recibe:
+   p.t segundos · p.dt · p.x, p.y dedo suavizado de 0 a 1 · p.abajo · p.avance scroll de la zona de 0 a 1 · p.ancho, p.alto, p.dpr
+   Devuelve quita(), para desmontarlo: en React va en el return de useEffect. */
+function lienzo(cv, { dibuja, medida, toca, zona = null, tope = 2, piso = 0.5, cuadroQuieto = 2.4 }) {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const p = { t: 0, dt: 0, x: .62, y: .4, meta: { x: .62, y: .4 }, usado: false, abajo: false, avance: 0, ancho: 1, alto: 1, dpr: 1 };
+  const fin = new AbortController(), oye = { passive: true, signal: fin.signal };
+  let dpr = Math.min(devicePixelRatio || 1, tope), id = 0, previo = 0, lentos = 0, visto = true, desde = 0, largo = 1;
+  const alBajar = () => { p.avance = Math.min(1, Math.max(0, (scrollY - desde) / largo)); if (quieto.matches) uno(); };
+  const lugar = () => { // dónde empieza y cuánto mide la zona; se rehace si la página crece
+    const z = zona ? zona.getBoundingClientRect() : { top: -scrollY, height: document.documentElement.scrollHeight };
+    desde = z.top + scrollY; largo = Math.max(1, z.height - innerHeight); medida?.(p); alBajar();
+  };
+  const talla = () => {
+    const r = cv.getBoundingClientRect();
+    Object.assign(p, { ancho: r.width, alto: r.height, dpr, grano: dpr < (devicePixelRatio || 1) - .01 ? .35 : 1 }); // al estirar la imagen, el grano se vuelve un tejido
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    lugar(); if (quieto.matches) uno(); else { dibuja(p); sigue(); } // cambiar el tamaño borra el lienzo: se pinta en el acto
+  };
+  const uno = () => { if (quieto.matches) { p.t = cuadroQuieto; p.dt = 0; dibuja(p); } else sigue(); };
+  const ciclo = ahora => {
+    id = 0;
+    const ms = previo ? ahora - previo : 16; previo = ahora;
+    p.dt = Math.min(ms, 50) / 1000; p.t += p.dt;
+    const k = 1 - Math.exp(-p.dt * 7); p.x += (p.meta.x - p.x) * k; p.y += (p.meta.y - p.y) * k;
+    dibuja(p);
+    lentos = ms > 24 ? lentos + 1 : Math.max(0, lentos - 1);
+    if (lentos > 8 && dpr > piso) { dpr = Math.max(piso, dpr * .72); lentos = 0; talla(); }
+    sigue();
+  };
+  const sigue = () => { if (!id && visto && !document.hidden && !quieto.matches) id = requestAnimationFrame(ciclo); };
+  const dedo = e => { const r = cv.getBoundingClientRect(); p.usado = true; p.meta.x = (e.clientX - r.left) / r.width; p.meta.y = (e.clientY - r.top) / r.height; };
+  addEventListener('pointermove', dedo, oye);
+  addEventListener('pointerdown', e => { dedo(e); p.abajo = true; toca?.(p.meta.x, p.meta.y, p); uno(); }, oye);
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => p.abajo = false, oye);
+  addEventListener('scroll', alBajar, oye);
+  document.addEventListener('visibilitychange', () => { previo = 0; sigue(); }, oye);
+  quieto.addEventListener('change', () => { previo = 0; uno(); }, oye);
+  const ojos = [new IntersectionObserver(([e]) => { visto = e.isIntersecting; previo = 0; sigue(); }), new ResizeObserver(talla), new ResizeObserver(lugar)];
+  ojos[0].observe(cv); ojos[1].observe(cv); ojos[2].observe(document.body);
+  document.fonts?.ready.then(() => fin.signal.aborted || talla());
+  return { p, talla, uno, quita() { fin.abort(); ojos.forEach(o => o.disconnect()); cancelAnimationFrame(id); id = -1; } };
+}
+
+/* El mar: un fluido que se mueve de verdad. No está pintado: guarda cuánto se agitó cada gota, y eso es lo que brilla. */
+const MAR = {
+  cab: `in vec2 u; uniform vec2 uTam, uPx; out vec4 o; vec4 lee(sampler2D s, vec2 p){ vec2 d=step(vec2(0.),p)*step(p,vec2(1.)); return texture(s,p)*d.x*d.y; }\n`,
+  /* corre el agua con su propia velocidad y con la página, y suma lo que la empuja */
+  corre: `uniform sampler2D uV, uR; uniform float uDt, uSube, uBajaS, uT; uniform sampler2D uE; uniform vec4 uG[8], uGv[8], uGa[8];
+    float az(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); } float ru(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(az(i),az(i+vec2(1,0)),f.x),mix(az(i+vec2(0,1)),az(i+vec2(1,1)),f.x),f.y); }
+    float psi(vec2 p){ return ru(p*.026+uT*.22)*70.+ru(p*.061-uT*.35)*34.+ru(p*.13+uT*.5)*13.; }
+    void main(){ vec2 v0=lee(uV,u).xy; vec2 v=lee(uV,u-(v0*uDt+vec2(0.,uSube))/uTam).xy*exp(-uDt*1.5);
+    float c=texture(uR,u).x; vec2 g=vec2(abs(texture(uR,u+vec2(uPx.x,0.)).x)-abs(texture(uR,u-vec2(uPx.x,0.)).x),abs(texture(uR,u+vec2(0.,uPx.y)).x)-abs(texture(uR,u-vec2(0.,uPx.y)).x)); g/=length(g)+1e-3; v+=vec2(g.y,-g.x)*c*uDt*5.;
+    /* la turbulencia chica nace solo donde el agua ya está agitada: ahí se deshilacha la estela */
+    vec2 e=texture(uE,u).xy; float ag=min(1.,e.r*.8+e.g*.10); if(ag>.01){ vec2 P=u*uTam; P.y-=uBajaS; const float h=3.; float p0=psi(P); v+=vec2(psi(P+vec2(0.,h))-p0,-(psi(P+vec2(h,0.))-p0))/h*ag*uDt*120.; }
+    for(int i=0;i<8;i++){ if(uG[i].z<=0.) continue; vec2 a=uGa[i].xy, ab=uG[i].xy-a; vec2 d=u*uTam-a; d-=ab*clamp(dot(d,ab)/(dot(ab,ab)+.01),0.,1.); float k=exp(-dot(d,d)/(uG[i].z*uG[i].z))*uDt*30.; v+=(uGv[i].xy+d/(length(d)+1.)*uGv[i].z)*k; } o=vec4(clamp(v,-900.,900.),0.,1.); }`,
+  giro: `uniform sampler2D uV; void main(){ float a=texture(uV,u+vec2(uPx.x,0.)).y-texture(uV,u-vec2(uPx.x,0.)).y-texture(uV,u+vec2(0.,uPx.y)).x+texture(uV,u-vec2(0.,uPx.y)).x; o=vec4(a*.5,0.,0.,1.); }`,
+  abre: `uniform sampler2D uV; void main(){ float a=texture(uV,u+vec2(uPx.x,0.)).x-texture(uV,u-vec2(uPx.x,0.)).x+texture(uV,u+vec2(0.,uPx.y)).y-texture(uV,u-vec2(0.,uPx.y)).y; o=vec4(a*.5,0.,0.,1.); }`,
+  presion: `uniform sampler2D uP, uD; void main(){ float a=texture(uP,u+vec2(uPx.x,0.)).x+texture(uP,u-vec2(uPx.x,0.)).x+texture(uP,u+vec2(0.,uPx.y)).x+texture(uP,u-vec2(0.,uPx.y)).x; o=vec4((a-texture(uD,u).x)*.25,0.,0.,1.); }`,
+  suelta: `uniform sampler2D uV, uP; void main(){ vec2 g=vec2(texture(uP,u+vec2(uPx.x,0.)).x-texture(uP,u-vec2(uPx.x,0.)).x,texture(uP,u+vec2(0.,uPx.y)).x-texture(uP,u-vec2(0.,uPx.y)).x)*.5; o=vec4(texture(uV,u).xy-g,0.,1.); }`,
+  /* r: el destello, corto. g: la leche azul que queda. Nacen donde el agua se corta contra sí misma */
+  prende: `uniform sampler2D uE, uV; uniform float uDt, uSube; uniform vec2 uPv; uniform vec4 uG[8], uGv[8], uGa[8]; void main(){ vec2 v=texture(uV,u).xy; vec4 e=lee(uE,u-(v*uDt+vec2(0.,uSube))/uTam); e.r*=exp(-uDt*2.6); e.g*=exp(-uDt*(.11+.15*exp(-e.g*5.)));
+    vec2 dx=texture(uV,u+vec2(uPv.x,0.)).xy-texture(uV,u-vec2(uPv.x,0.)).xy, dy=texture(uV,u+vec2(0.,uPv.y)).xy-texture(uV,u-vec2(0.,uPv.y)).xy; float corte=length(vec4(dx,dy)); vec2 or=smoothstep(vec2(0.),uPv*5.,u)*smoothstep(vec2(0.),uPv*5.,1.-u); float n=smoothstep(40.,190.,corte)*or.x*or.y; n*=smoothstep(.03,.25,e.g); e.r+=n*uDt*1.6; e.g+=n*uDt*.5;
+    for(int i=0;i<8;i++){ if(uG[i].z<=0.) continue; vec2 a=uGa[i].xy, ab=uG[i].xy-a; vec2 d=u*uTam-a; d-=ab*clamp(dot(d,ab)/(dot(ab,ab)+.01),0.,1.); float R=uG[i].z*.44, k=exp(-dot(d,d)/(R*R))*uGv[i].w*uDt*30.; e.r+=k*.85; e.g+=k*.72; } o=vec4(min(e.rg,vec2(2.6,1.7)),0.,1.); }`,
+  ve: `uniform sampler2D uE, uP, uK, uN; uniform float uGrano, uT, uDpr, uBaja, uLuna, uKt, uKl, uKf, uHay; uniform vec2 uKp, uAt; uniform vec4 uHueco[8];
+    float az(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); } vec2 az2(vec2 p){ return vec2(az(p),az(p+17.3)); }
+    float ru(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(az(i),az(i+vec2(1,0)),f.x),mix(az(i+vec2(0,1)),az(i+vec2(1,1)),f.x),f.y); }
+    float chispa(vec2 p, float celda, float e, float t){ vec2 c=floor(p/celda), f=p/celda-c; vec2 r=az2(c); float q=az(c+3.7); float viva=smoothstep(q,q+.05,e*.62)*(.35+.65*pow(.5+.5*sin(t*(5.+9.*r.x)+r.y*40.),3.)); float d=length(f-.18-.64*r)*celda; return viva*exp(-d*d*1.35); }
+    vec2 gr(vec2 p){ float a=az(p)*6.28318; return vec2(cos(a),sin(a)); }
+    float su(vec2 p){ vec2 i=floor(p),f=fract(p),w=f*f*f*(f*(f*6.-15.)+10.); return .5+.7*mix(mix(dot(gr(i),f),dot(gr(i+vec2(1,0)),f-vec2(1,0)),w.x),mix(dot(gr(i+vec2(0,1)),f-vec2(0,1)),dot(gr(i+vec2(1,1)),f-vec2(1,1)),w.x),w.y); }
+    float olas(vec2 p){ const mat2 g1=mat2(.80,.60,-.60,.80); return su(p*vec2(.0060,.0096)+vec2(uT*.08,-uT*.05))*1.5+su(g1*p*.0175+vec2(-uT*.13,uT*.10))*.62; }
+    /* CAMBIA ESTO: tenue, media y fuerte, en luz lineal */ vec3 azul(float x){ return mix(mix(vec3(.10,.006,.20),vec3(.95,.07,.42),smoothstep(0.,.75,x)),vec3(1.,.72,.55),smoothstep(.75,2.3,x))*x; }
+    void main(){ vec2 px=vec2(gl_FragCoord.x,uTam.y*uDpr-gl_FragCoord.y)/uDpr, P=px+vec2(0.,uBaja);
+      float calma=0.; for(int i=0;i<8;i++){ vec4 h=uHueco[i]; if(h.z<=0.) continue; calma=max(calma,smoothstep(150.,0.,length(max(abs(P-h.xy)-h.zw,0.)))); }
+      const float e=1.6; vec2 Pw=P+16.*vec2(sin(P.y*.013+uT*.11+sin(P.x*.007)),cos(P.x*.011-uT*.09+sin(P.y*.009))); float h0=olas(Pw); vec2 g=vec2(olas(Pw+vec2(e,0.))-h0,olas(Pw+vec2(0.,e))-h0)/e*17.; vec2 gp=vec2(texture(uP,u+vec2(uPx.x,0.)).x-texture(uP,u-vec2(uPx.x,0.)).x,texture(uP,u-vec2(0.,uPx.y)).x-texture(uP,u+vec2(0.,uPx.y)).x)*.010; vec3 n=normalize(vec3(-g-gp,1.));
+      vec2 uo=u+n.xy*vec2(-1.,1.)*.0045; vec4 E=texture(uE,uo); float grano=.55+.75*ru(P*.16+uT*.2)*ru(P*.047-uT*.1)*2.; float leche=E.g*grano, dest=E.r*(.55+.7*ru(P*.33+uT));
+      float halo=textureLod(uE,u,3.).g*.20+textureLod(uE,u,4.4).g*.20+textureLod(uE,u,5.6).g*.16+textureLod(uE,u,4.).r*.13;
+      float x=pow(leche*.74+dest*.70,1.25); vec3 c=azul(x)*.95; c+=vec3(.36,.02,.30)*halo; float ch=chispa(P,6.,E.r+E.g*.55,uT)+.7*chispa(P+31.,3.6,E.r*.9+E.g*.32,uT*1.3); c+=vec3(1.,.80,.86)*ch*(.35+1.5*min(E.r+E.g*.4,1.2));
+      /* el agua negra tiene cuerpo: agarra un poco de cielo, y la luna si la hay */
+      vec3 cielo=vec3(.0016,.0030,.0058)*(1.+2.2*n.y)+vec3(.016,.025,.040)*uLuna*(.5+.8*n.y); vec3 L=normalize(vec3(.42,.52,.74)); float br=pow(max(dot(reflect(vec3(0,0,-1),n),L),0.),70.)+.25*pow(max(dot(reflect(vec3(0,0,-1),n),L),0.),14.); cielo+=vec3(.62,.72,.86)*br*(.006+1.9*uLuna)*(1.-.75*calma)*(.45+.55*smoothstep(.35,.9,ru(P*.006+4.)));
+      c=c*(1.-.62*uLuna)*mix(1.,.16,calma)+cielo;
+      /* la linterna del guía, tibia y corta */
+      float ca=cos(uKt), sa=sin(uKt); vec2 d=px-uKp, q=vec2(d.x*ca+d.y*sa,-d.x*sa+d.y*ca)/uKl; /* q.y<0: hacia la proa */
+      if(uHay>.5){ float ad=-q.y-.30; float cono=smoothstep(.16+ad*.42,.0,abs(q.x))*smoothstep(0.,.16,ad)*exp(-ad*3.1); c+=vec3(1.,.60,.27)*cono*(.030+.10*max(n.y*ca+n.x*sa,0.)+.06*br)*(1.-.6*calma); }
+      vec2 so=q; float som=smoothstep(.085,.03,abs(so.x)*(1.+pow(abs(so.y)*2.05,3.)))*smoothstep(.50,.44,abs(so.y)); c*=1.-.75*som*uHay;
+      if(uHay>.5&&abs(q.x)<.5&&abs(q.y)<.5){ float f=floor(uKf); vec2 uv=(vec2(mod(f,uAt.x),floor(f/uAt.x))+clamp(q+.5,.004,.996))/uAt; vec4 k=texture(uK,uv); if(k.a>.004){ vec3 al=pow(k.rgb,vec3(2.2)), nk=texture(uN,uv).xyz*2.-1.; vec2 ns=vec2(nk.x*ca+nk.y*sa,nk.x*sa-nk.y*ca); /* a pantalla, y hacia abajo */
+          vec2 pa=vec2(16.,16.)/uTam; float eb=textureLod(uE,u,4.).g+.6*textureLod(uE,u,3.6).r; vec2 ge=vec2(textureLod(uE,u+vec2(pa.x,0.),3.8).g-textureLod(uE,u-vec2(pa.x,0.),3.8).g,textureLod(uE,u-vec2(0.,pa.y),3.8).g-textureLod(uE,u+vec2(0.,pa.y),3.8).g); float lado=dot(ns,ge/(length(ge)+.04)); 
+          vec3 lz=vec3(.035,.050,.072)+vec3(.05,.36,.95)*eb*(.16+1.25*max(lado,0.)*(1.-.5*nk.z)); lz+=vec3(.60,.70,.85)*uLuna*.42*max(dot(vec3(ns,nk.z),normalize(vec3(.42,-.52,.74))),0.); float ad=-q.y; lz+=vec3(1.,.62,.30)*.26*smoothstep(.02,.16,ad)*exp(-ad*3.4)*(.4+.6*nk.z);
+          c=mix(c,al*lz*mix(1.,.28,calma),k.a); } }
+      c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14); c=pow(clamp(c,0.,1.),vec3(1./2.2)); o=vec4(c+(az(gl_FragCoord.xy+fract(uT)*61.)-.5)/80.*uGrano,1.); }`,
+};
+/* cosa: { color, relieve, columnas, filas, cuadros }, dos imágenes ya cargadas de un objeto visto desde arriba con la proa hacia arriba. Sin ella, cruza solo la luz.
+   puntas: por cada cuadro, dónde toca el agua a cada lado y cuánto se hunde. */
+function mar(cv, { cosa = null, puntas = null, huecos = '[data-hueco]', meta }) {
+  const gl = cv.getContext('webgl2', { antialias: false, alpha: false, powerPreference: 'high-performance' }); if (!gl || !(gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))) return null; gl.getExtension('OES_texture_float_linear');
+  const sh = (t, c) => { const s = gl.createShader(t); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + c); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; };
+  const vs = sh(gl.VERTEX_SHADER, 'out vec2 u; void main(){ vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*2.; u=p; gl_Position=vec4(p*2.-1.,0,1); }'), pr = {};
+  for (const n of ['corre', 'giro', 'abre', 'presion', 'suelta', 'prende', 've']) { const g = gl.createProgram(); gl.attachShader(g, vs); gl.attachShader(g, sh(gl.FRAGMENT_SHADER, MAR.cab + MAR[n])); gl.linkProgram(g); const l = {}; pr[n] = { g, u: k => l[k] ??= gl.getUniformLocation(g, k) }; }
+  const tex = (w, h, f, mip) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texStorage2D(gl.TEXTURE_2D, mip ? Math.floor(Math.log2(Math.max(w, h))) + 1 : 1, f, w, h); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); const b = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, b); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT); return { t, b, w, h }; };
+  const foto = im => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, im); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); for (const e of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, e, gl.CLAMP_TO_EDGE); return { t }; };
+  const K = cosa && foto(cosa.color), N = cosa && foto(cosa.relieve), NC = cosa?.cuadros ?? 12; let V, V2, R, D, Pr, Pr2, E, E2, W = 0, H = 0;
+  const pasa = (n, a, us) => { const p = pr[n]; gl.useProgram(p.g); gl.bindFramebuffer(gl.FRAMEBUFFER, a ? a.b : null); gl.viewport(0, 0, a ? a.w : cv.width, a ? a.h : cv.height); let i = 0; gl.uniform2f(p.u('uTam'), W, H); for (const k in us) { const v = us[k]; if (v.t) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, v.t); gl.uniform1i(p.u(k), i++); } else if (v.length > 4) gl.uniform4fv(p.u(k), v); else if (v.length === 2) gl.uniform2f(p.u(k), ...v); else gl.uniform1f(p.u(k), v); } gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  const G = new Float32Array(32), Gv = new Float32Array(32), Ga = new Float32Array(32), antes = {}; let ng = 0; /* cada golpe es un trazo desde donde estaba, para que la estela no salga en puntos */
+  let corrio = 0; const golpe = (x, y, r, vx, vy, rad, luz, id) => { if (ng > 7) return; const a = id && antes[id], ok = a && a[2] === cuenta - 1 && Math.hypot(a[0] - x, a[1] - corrio - y) < 160; Ga.set(ok ? [a[0], H - (a[1] - corrio), 0, 0] : [x, H - y, 0, 0], ng * 4); if (id) antes[id] = [x, y, cuenta]; G.set([x, H - y, r, 0], ng * 4); Gv.set([vx, -vy, rad, luz], ng * 4); ng++; };
+  /* lo que cruza: va más fuerte cuando bajas, se da vuelta cuando subes, y va hacia tu mano */
+  const k = { x: 0, y: 0, vx: 0, a: Math.PI, f: 0, av: 74, lado: 1, l: 230 }, peces = [0, 1].map(i => ({ k: i, x: 0, y: 0, a: 0, t: -2 - i * 2.6, v: 0 })); let cuenta = 0, sPrev = scrollY, vs1 = 0, baja = 0, luna = 0, manoX = null, dedo = null, toques = [];
+  const paso = (dt, t, dScroll) => {
+    vs1 += (dScroll / dt - vs1) * (1 - Math.exp(-dt * 9)); if (Math.abs(vs1) > 60) k.lado = Math.sign(vs1); k.av += ((74 + Math.min(520, Math.abs(vs1) * .9)) * k.lado - k.av) * (1 - Math.exp(-dt * 2.4)); const deriva = 74 * k.lado * dt, sube = dScroll + deriva; baja += sube; corrio = sube; cuenta++;
+    const m = meta(W, H, t, manoX); if (W <= 820) { /* en celular busca el claro entre los textos */ let mejor = 1e9, L = k.l * .5; for (let y = H * .20; y <= H * .84; y += H * .04) { let c = Math.abs(y - H * .60) * .35 + Math.abs(y - k.y) * .10; for (let i = 0; i < 8; i++) if (H8[i * 4 + 2]) { const a = H8[i * 4 + 1] - scrollY, h = H8[i * 4 + 3]; c += 3 * Math.max(0, Math.min(y + L, a + h) - Math.max(y - L, a - h)); } if (c < mejor) { mejor = c; m.y = y; } } } const ax = (m.x - k.x) * 1.5 - k.vx * 2.1; k.vx += ax * dt; k.x += k.vx * dt; k.y += (m.y + Math.max(-90, Math.min(90, vs1 * .10)) - k.y) * (1 - Math.exp(-dt * 1.6));
+    const quiere = Math.atan2(k.vx * 1.15, -k.av); let da = quiere - k.a; da -= Math.round(da / 6.28318) * 6.28318; k.a += Math.max(-1.9, Math.min(1.9, da * 2.6)) * dt; const v = Math.abs(k.av), ritmo = .50 + Math.min(1.0, v / 330); k.f = (k.f - ritmo * NC * dt + NC * 100) % NC;
+    const c = Math.cos(k.a), s = Math.sin(k.a), aP = (x, y) => [k.x + (x * c + y * s) * k.l, k.y + (x * s - y * c) * k.l]; /* y hacia la proa */ const fx = s, fy = -c; ng = 0;
+    const emp = Math.min(1.6, .55 + v / 260); for (const l of [-1, 1]) { const [x, y] = aP(l * .030, .40); golpe(x, y, 11, (c * l * 34 + fx * 16) * emp, (s * l * 34 + fy * 16) * emp, 0, .30 * emp, 'p' + l); }
+    { const [x, y] = aP(.02 * Math.sin(t * 9), -.44); golpe(x, y, 11, fx * 20 * emp + c * Math.sin(t * 8) * 34, fy * 20 * emp + s * Math.sin(t * 8) * 34, 0, .34 * emp, 'cola'); }
+    const q = puntas?.[Math.floor(k.f) % NC], w = q?.[4] ?? 0, der = w > 0, hondo = Math.abs(w); if (hondo > .3) { const [x, y] = aP(der ? q[0] : q[2], der ? q[1] : q[3]); golpe(x, y, 13, (-fx * 66 + (der ? c : -c) * 18) * hondo * emp, (-fy * 66 + (der ? s : -s) * 18) * hondo * emp, 0, (hondo > .8 ? .62 : .40) * emp, der ? 'd' : 'i'); }
+    if (dedo) { const vv = Math.hypot(dedo.vx, dedo.vy); if (vv > 12) golpe(dedo.x, dedo.y, 18, dedo.vx * .11, dedo.vy * .11, 0, Math.min(.5, vv / 1100), 'dedo'); dedo.vx *= .72; dedo.vy *= .72; } const to = toques.shift(); if (to) golpe(to[0], to[1], 44, 0, 0, 380, 1.7);
+    for (const p of peces) { p.t += dt; if (p.t < 0) continue; if (p.t > 1.5 || !p.v) { p.t = -1.4 - Math.random() * 4; p.x = Math.random() * W; p.y = Math.random() * H; p.a = Math.random() * 6.28; p.v = 170 + Math.random() * 150; continue; } const e = Math.exp(-p.t * 1.9); p.a += Math.sin(p.t * 7 + p.v) * dt * 2.4; p.x += Math.cos(p.a) * p.v * e * dt; p.y += Math.sin(p.a) * p.v * e * dt - sube; if (ng < 8) golpe(p.x, p.y, 7, Math.cos(p.a) * 30 * e, Math.sin(p.a) * 30 * e, 0, .30 * e, 'z' + p.k); }
+    for (let i = ng; i < 8; i++) G[i * 4 + 2] = 0; const us = { uDt: dt, uSube: sube, uG: G, uGv: Gv, uGa: Ga }, pv = [1 / V.w, 1 / V.h];
+    pasa('giro', R, { uV: V, uPx: pv }); pasa('corre', V2, { uV: V, uR: R, uE: E, uPx: pv, uBajaS: baja % 9000, uT: t, ...us }); [V, V2] = [V2, V]; pasa('abre', D, { uV: V, uPx: pv }); for (let i = 0; i < 12; i++) { pasa('presion', Pr2, { uP: Pr, uD: D, uPx: pv }); [Pr, Pr2] = [Pr2, Pr]; } pasa('suelta', V2, { uV: V, uP: Pr, uPx: pv }); [V, V2] = [V2, V]; pasa('prende', E2, { uE: E, uV: V, uPv: pv, uPx: [1 / E.w, 1 / E.h], ...us }); [E, E2] = [E2, E]; };
+  let dibujo = 0; const api = { luna: 0 }, H8 = new Float32Array(32);
+  api.escena = lienzo(cv, { tope: 1.5, piso: .6,
+    medida(p) { H8.fill(0); [...document.querySelectorAll(huecos)].slice(0, 8).forEach((e, i) => { const r = e.getBoundingClientRect(); H8.set([r.left + r.width / 2, r.top + scrollY + r.height / 2, r.width / 2 + 6, r.height / 2 + 4], i * 4); });
+      if (p.ancho === W && Math.abs(p.alto - H) < 2) return; W = p.ancho; H = p.alto; const c = Math.sqrt(W * H), f = Math.max(5, c / 190), fe = Math.max(2, c / 560); V = tex(W / f | 0, H / f | 0, gl.RGBA16F); V2 = tex(W / f | 0, H / f | 0, gl.RGBA16F); R = tex(V.w, V.h, gl.RGBA16F); D = tex(V.w, V.h, gl.RGBA16F); Pr = tex(V.w, V.h, gl.RGBA16F); Pr2 = tex(V.w, V.h, gl.RGBA16F); E = tex(W / fe | 0, H / fe | 0, gl.RGBA16F, 1); E2 = tex(W / fe | 0, H / fe | 0, gl.RGBA16F, 1);
+      const m = meta(W, H, 0, null); k.x = m.x; k.y = m.y; k.l = W > 820 ? Math.max(190, Math.min(330, H * .33)) : Math.max(170, H * .26); sPrev = scrollY; for (let i = 0; i < 300; i++) paso(.022, i * .022, 0); },
+    dibuja(p) { if (!W) return; const dS = scrollY - sPrev; sPrev = scrollY; const dt = Math.max(.008, Math.min(.034, p.dt || .016)); if (p.dt) { const ahora = performance.now(), real = Math.min(.1, (ahora - (dibujo || ahora - 16)) / 1000), n = Math.max(1, Math.min(3, Math.round(real / .02))); dibujo = ahora; for (let i = 0; i < n; i++) paso(Math.max(.006, real / n), p.t + 4 + i * real / n, Math.max(-H, Math.min(H, dS)) / n); } luna += (api.luna - luna) * (p.dt ? 1 - Math.exp(-dt * 1.8) : 1); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, E.t); gl.generateMipmap(gl.TEXTURE_2D);
+      pasa('ve', null, { uE: E, uP: Pr, ...(cosa ? { uK: K, uN: N } : {}), uHay: cosa ? 1 : 0, uAt: cosa ? [cosa.columnas, cosa.filas] : [1, 1], uPx: [1 / V.w, 1 / V.h], uT: p.t + 4, uDpr: p.dpr, uGrano: p.grano, uBaja: scrollY, uLuna: luna, uKp: [k.x, k.y], uKt: k.a, uKl: k.l, uKf: Math.floor(k.f) % NC, uHueco: H8 }); } });
+  addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; if (e.pointerType === 'mouse') manoX = x; if (dedo) { dedo.vx = dedo.vx * .4 + (x - dedo.x) * 36; dedo.vy = dedo.vy * .4 + (y - dedo.y) * 36; dedo.x = x; dedo.y = y; } else dedo = { x, y, vx: 0, vy: 0 }; }, { passive: true });
+  addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); dedo = { x: e.clientX - r.left, y: e.clientY - r.top, vx: 0, vy: 0 }; if (!e.target.closest('a,button,input,label')) toques.push([dedo.x, dedo.y]); }, { passive: true }); for (const t of ['pointerup', 'pointercancel']) addEventListener(t, e => { if (e.pointerType !== 'mouse') dedo = null; }, { passive: true });
+  return api;
+}
+/* CAMBIA ESTO: por dónde anda la luz. mx es dónde está el mouse, o null */
+mar(document.getElementById('mar'), { meta: (W, H, t, mx) => ({ x: W > 820 ? (mx === null ? W * (.70 + .10 * Math.sin(t * .4)) : Math.max(W * .5, Math.min(W * .93, mx))) : W * (.5 + .24 * Math.sin(t * .5)), y: H * .62 }) });
+</script></body></html>

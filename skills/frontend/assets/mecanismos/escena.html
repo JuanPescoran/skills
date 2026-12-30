@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escena con luces</title>
+<!-- ESCENA CON LUCES. Una foto calculada en Blender que la página prende, apaga y tiñe, con profundidad de verdad.
+     Para qué: un lugar, un producto, un momento del día que cambia al bajar. Es el mecanismo que más impresiona: empieza por aquí.
+     CAMBIA ESTO: 1) tu escena, hecha con scripts/taller.py; 2) momento(), que dice cuánto alumbra y de qué color cada luz; 3) camara, cuánto se acerca; 4) alTocar.
+     PARA VERLO con el ejemplo: copia este archivo como index.html en tu carpeta y corre  python scripts/taller.py mete index.html assets/escenas/rincon.fotos.json
+     Cuida: el texto va sobre una zona pareja de la foto, sin caja. -->
+<style>
+*{box-sizing:border-box;margin:0}body{background:#120c09;color:#fff3e4;font:400 1.125rem/1.5 Georgia,serif;overflow-x:clip}
+#escena{position:fixed;inset:0;z-index:-1;width:100%;height:100lvh;background:radial-gradient(90vw 60vh at 30% 40%,#d9b98c,#a87c50)}.sin-escena section{color:#2a1507}
+main{height:420svh}section{position:fixed;top:14svh;left:7vw;right:7vw}[data-cuando]:not([data-cuando^="0 "]){visibility:hidden}h1,h2{font-weight:400;font-size:clamp(2.2rem,5vw,4rem);line-height:1.05;letter-spacing:-.02em;max-width:12ch;}p{margin-top:16px;max-width:30ch}@media(min-width:760px){section{left:44vw}}.dia{color:#2a1507}
+</style></head><body>
+<canvas id="escena" role="img" aria-label="Una mesa con una lámpara, un cuenco con naranjas y una botella verde"></canvas>
+<main><section class="dia" data-cuando="0 .26"><h1>La tarde entra</h1><p>Baja, y se va haciendo de noche.</p></section><section data-cuando=".46 .74"><h2>Queda la lámpara</h2><p>Tócala.</p></section><section data-cuando=".84 1"><h2>Y después, nada</h2></section></main>
+<script src="fotos.js"></script>
+<script>
+const FOTOS = /*FOTOS*/window.FOTOS || {}/*FIN FOTOS*/;
+/* BASE, igual en todos. Cuida el celular: tope de resolución, baja sola si va lento, se detiene si no se ve
+   y deja un solo cuadro si la persona pidió menos movimiento. dibuja(p) recibe:
+   p.t segundos · p.dt · p.x, p.y dedo suavizado de 0 a 1 · p.abajo · p.avance scroll de la zona de 0 a 1 · p.ancho, p.alto, p.dpr
+   Devuelve quita(), para desmontarlo: en React va en el return de useEffect. */
+function lienzo(cv, { dibuja, medida, toca, zona = null, tope = 2, piso = 0.5, cuadroQuieto = 2.4 }) {
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+  const p = { t: 0, dt: 0, x: .62, y: .4, meta: { x: .62, y: .4 }, usado: false, abajo: false, avance: 0, ancho: 1, alto: 1, dpr: 1 };
+  const fin = new AbortController(), oye = { passive: true, signal: fin.signal };
+  let dpr = Math.min(devicePixelRatio || 1, tope), id = 0, previo = 0, lentos = 0, visto = true, desde = 0, largo = 1;
+  const alBajar = () => { p.avance = Math.min(1, Math.max(0, (scrollY - desde) / largo)); if (quieto.matches) uno(); };
+  const lugar = () => { // dónde empieza y cuánto mide la zona; se rehace si la página crece
+    const z = zona ? zona.getBoundingClientRect() : { top: -scrollY, height: document.documentElement.scrollHeight };
+    desde = z.top + scrollY; largo = Math.max(1, z.height - innerHeight); medida?.(p); alBajar();
+  };
+  const talla = () => {
+    const r = cv.getBoundingClientRect();
+    Object.assign(p, { ancho: r.width, alto: r.height, dpr, grano: dpr < (devicePixelRatio || 1) - .01 ? .35 : 1 }); // al estirar la imagen, el grano se vuelve un tejido
+    cv.width = Math.max(1, Math.round(r.width * dpr)); cv.height = Math.max(1, Math.round(r.height * dpr));
+    lugar(); if (quieto.matches) uno(); else { dibuja(p); sigue(); } // cambiar el tamaño borra el lienzo: se pinta en el acto
+  };
+  const uno = () => { if (quieto.matches) { p.t = cuadroQuieto; p.dt = 0; dibuja(p); } else sigue(); };
+  const ciclo = ahora => {
+    id = 0;
+    const ms = previo ? ahora - previo : 16; previo = ahora;
+    p.dt = Math.min(ms, 50) / 1000; p.t += p.dt;
+    const k = 1 - Math.exp(-p.dt * 7); p.x += (p.meta.x - p.x) * k; p.y += (p.meta.y - p.y) * k;
+    dibuja(p);
+    lentos = ms > 24 ? lentos + 1 : Math.max(0, lentos - 1);
+    if (lentos > 8 && dpr > piso) { dpr = Math.max(piso, dpr * .72); lentos = 0; talla(); }
+    sigue();
+  };
+  const sigue = () => { if (!id && visto && !document.hidden && !quieto.matches) id = requestAnimationFrame(ciclo); };
+  const dedo = e => { const r = cv.getBoundingClientRect(); p.usado = true; p.meta.x = (e.clientX - r.left) / r.width; p.meta.y = (e.clientY - r.top) / r.height; };
+  addEventListener('pointermove', dedo, oye);
+  addEventListener('pointerdown', e => { dedo(e); p.abajo = true; toca?.(p.meta.x, p.meta.y, p); uno(); }, oye);
+  for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => p.abajo = false, oye);
+  addEventListener('scroll', alBajar, oye);
+  document.addEventListener('visibilitychange', () => { previo = 0; sigue(); }, oye);
+  quieto.addEventListener('change', () => { previo = 0; uno(); }, oye);
+  const ojos = [new IntersectionObserver(([e]) => { visto = e.isIntersecting; previo = 0; sigue(); }), new ResizeObserver(talla), new ResizeObserver(lugar)];
+  ojos[0].observe(cv); ojos[1].observe(cv); ojos[2].observe(document.body);
+  document.fonts?.ready.then(() => fin.signal.aborted || talla());
+  return { p, talla, uno, quita() { fin.abort(); ojos.forEach(o => o.disconnect()); cancelAnimationFrame(id); id = -1; } };
+}
+/* La foto va pegada sobre una malla con la profundidad de la escena: al acercarse, lo de adelante se abre y lo del fondo no. */
+const MALLA = `uniform sampler2D uZ; uniform vec2 uImg, uEsc, uFuga, uZz; uniform vec3 uCam; uniform float uFo; uniform ivec2 uN; out vec2 u, vV;
+void main(){ int c=gl_VertexID/6, e=gl_VertexID%6; ivec2 a=ivec2(c%uN.x,c/uN.x)+ivec2(e==1||e==2||e==4?1:0,e==2||e==4||e==5?1:0); vec2 v=vec2(a)/vec2(uN), h=.5/vec2(uN), k=vec2(1.,uImg.y/uImg.x); float m=0.; for(int j=-1;j<=1;j++) for(int i=-1;i<=1;i++) m=max(m,textureLod(uZ,clamp(v+vec2(i,j)*h,0.,1.),0.).r);
+  float z=1./mix(1./uZz.y,1./uZz.x,m), w=max(z-uCam.z,uZz.x*.02); vec2 q=((v-uFuga)*k*z-uFo*uCam.xy)/w, im=uFuga+q/k; u=(im-.5)/uEsc+.5; vec2 bo=step(vec2(.0001),v)*step(v,vec2(.9999)); u+=(1.-bo.x)*vec2(sign(v.x-.5)*.10,0.)+(1.-bo.y)*vec2(0.,sign(v.y-.5)*.10); vV=v; gl_Position=vec4(u*2.-1.,1.-1.9*min(1.,uZz.x*.02/w)-.05,1.); }`;
+const MEZCLA = n => `in vec2 u, vV; uniform sampler2D ${Array.from({ length: n }, (_, i) => 'uL' + i).join(', ')}, uToca; uniform vec3 uK[${n}]; uniform vec2 uImg; uniform float uSel, uExpo, uT, uAire, uGrano; out vec4 o; float az(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); } vec3 li(sampler2D s){ return pow(texture(s,clamp(vV,.001,.999)).rgb,vec3(2.2)); }
+void main(){ vec3 c=vec3(0.); ${Array.from({ length: n }, (_, i) => `c+=li(uL${i})*uK[${i}];`).join(' ')} c*=uExpo;
+  if(uSel>0.){ vec2 g=vV*uImg-.5, f=fract(g); ivec2 b=ivec2(floor(g)); float m=0.; for(int j=0;j<2;j++) for(int i=0;i<2;i++) m+=step(abs(texelFetch(uToca,clamp(b+ivec2(i,j),ivec2(0),ivec2(uImg)-1),0).r*255.-uSel),1.5)*(i==0?1.-f.x:f.x)*(j==0?1.-f.y:f.y); c*=1.+m*.55; }
+  float L=dot(c,vec3(.2126,.7152,.0722)); c=mix(vec3(L),c,1.05); c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14); c=pow(clamp(c,0.,1.),vec3(1./2.2)); vec2 v=u-.5; c*=1.-uAire*dot(v,v); o=vec4(c+(az(gl_FragCoord.xy+floor(uT*24.)*17.)-.5)*.024*uGrano,1.); }`;
+async function escena(cv, { nombre, momento, camara = () => ({}), alTocar, gira = 1.02 }) {
+  const gl = FOTOS[nombre + '-pc'] && cv.getContext('webgl2', { antialias: false, alpha: false }); if (!gl) { document.documentElement.classList.add('sin-escena'); return null; } const media = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float');
+  const sh = (t, c) => { const s = gl.createShader(t); gl.shaderSource(s, '#version 300 es\nprecision highp float;\n' + c); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(s)); return s; }, hace = (v, f) => { const g = gl.createProgram(), l = {}; gl.attachShader(g, sh(gl.VERTEX_SHADER, v)); gl.attachShader(g, sh(gl.FRAGMENT_SHADER, f)); gl.linkProgram(g); return { g, u: k => l[k] ??= gl.getUniformLocation(g, k) }; };
+  const luces = FOTOS[nombre + '-pc'].luces, P = hace(MALLA, MEZCLA(luces.length)), A = hace('void main(){ vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.; gl_Position=vec4(p,0,1); }', 'uniform sampler2D uZ; out vec4 o; void main(){ ivec2 t=textureSize(uZ,0), b=ivec2(gl_FragCoord.xy); float c=texelFetch(uZ,b,0).r, s=0., w=0.; for(int j=-5;j<=5;j++) for(int i=-5;i<=5;i++){ float v=texelFetch(uZ,clamp(b+ivec2(i,j),ivec2(0),t-1),0).r; if(abs(v-c)<.0095){ s+=v; w++; } } o=vec4(s/w,0.,0.,1.); }');
+  const ajusta = f => { for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, f], [gl.TEXTURE_MAG_FILTER, f], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); }, img = s => new Promise((si, no) => { const i = new Image(); i.onload = () => si(i); i.onerror = no; i.src = s; }), listas = {};
+  const trae = async n => { if (listas[n]) return listas[n]; const J = { ...FOTOS[n] }, claves = [...luces, 'z', ...(J.fotos.toca ? ['toca'] : [])], im = await Promise.all(claves.map(k => img(J.fotos[k]))); J.tx = im.map((i, j) => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); ajusta(claves[j] === 'toca' ? gl.NEAREST : gl.LINEAR); return t; });
+    if (media) { /* la distancia llega en 256 pasos: se alisa una vez para que no se noten */ const n2 = gl.createTexture(), b = gl.createFramebuffer(), zi = luces.length; gl.bindTexture(gl.TEXTURE_2D, n2); gl.texStorage2D(gl.TEXTURE_2D, 1, gl.R16F, J.w, J.h); ajusta(gl.LINEAR); gl.bindFramebuffer(gl.FRAMEBUFFER, b); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, n2, 0); if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) { gl.viewport(0, 0, J.w, J.h); gl.useProgram(A.g); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, J.tx[zi]); gl.uniform1i(A.u('uZ'), 0); gl.drawArrays(gl.TRIANGLES, 0, 3); J.tx[zi] = n2; } gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
+    if (J.fotos.toca) { const c = document.createElement('canvas'); c.width = J.w; c.height = J.h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im[claves.length - 1], 0, 0); J.mapa = x.getImageData(0, 0, J.w, J.h).data; } return listas[n] = J; };
+  const cual = (w, h) => FOTOS[nombre + '-cel'] && w / h < gira ? nombre + '-cel' : nombre + '-pc'; let J = await trae(cual(innerWidth, innerHeight)), W = 1, H = 1, esc = [1, 1], sel = 0; const K = new Float32Array(luces.length * 3), cam = { x: 0, y: 0, z: 0 }; let listo = false;
+  /* qué hay bajo el dedo. Vale mientras la cámara esté cerca de su sitio */
+  const busca = (px, py) => { if (!J.mapa) return null; const x = Math.round(((px / W - .5) * esc[0] + .5) * J.w), y = Math.round(((py / H - .5) * esc[1] + .5) * J.h), v = Math.round(J.mapa[(Math.min(J.h - 1, Math.max(0, y)) * J.w + Math.min(J.w - 1, Math.max(0, x))) * 4] / J.paso); return Object.keys(J.toca).find(k => J.toca[k] === v) ?? null; };
+  const M = lienzo(cv, { tope: 1.5, piso: .6, cuadroQuieto: 3,
+    medida(p) { W = p.ancho; H = p.alto; const n = cual(W, H); if (listas[n]) J = listas[n]; else trae(n).then(j => { J = j; M.talla(); }); const i = J.w / J.h, a = W / H; esc = a > i ? [1, i / a] : [a / i, 1]; },
+    dibuja(p) { const s = (v, t, r) => p.dt && listo ? v + (t - v) * (1 - Math.exp(-p.dt * r)) : t, m = momento(p), c = camara(p), n = J.w > J.h ? [360, 203] : [170, 340]; luces.forEach((l, i) => { const v = m[l] ?? 0, a = typeof v === 'number' ? [v, v, v] : v; for (let k = 0; k < 3; k++) K[i * 3 + k] = s(K[i * 3 + k], a[k] * J.escalas[l], 3); }); const vivo = p.usado && p.dt; cam.z = s(cam.z, c.acerca ?? 0, 4); cam.x = s(cam.x, (c.x ?? 0) + (vivo ? (p.x - .5) * J.z[0] * .07 : 0), 2.4); cam.y = s(cam.y, (c.y ?? 0) + (vivo ? (.5 - p.y) * J.z[0] * .035 : 0), 2.4); listo = true;
+      gl.useProgram(P.g); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); J.tx.forEach((t, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, t); gl.uniform1i(P.u(i < luces.length ? 'uL' + i : i === luces.length ? 'uZ' : 'uToca'), i); }); gl.uniform2f(P.u('uImg'), J.w, J.h); gl.uniform2f(P.u('uEsc'), ...esc); gl.uniform2f(P.u('uFuga'), J.fuga[0], J.fuga[1]); gl.uniform2f(P.u('uZz'), ...J.z); gl.uniform3f(P.u('uCam'), cam.x, cam.y, cam.z); gl.uniform1f(P.u('uFo'), J.f); gl.uniform2i(P.u('uN'), ...n); gl.uniform3fv(P.u('uK'), K); gl.uniform1f(P.u('uSel'), sel); gl.uniform1f(P.u('uExpo'), J.expo * (c.expo ?? 1)); gl.uniform1f(P.u('uT'), p.t); gl.uniform1f(P.u('uGrano'), p.grano); gl.uniform1f(P.u('uAire'), c.aire ?? .5); gl.enable(gl.DEPTH_TEST); gl.clear(gl.DEPTH_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, n[0] * n[1] * 6); gl.disable(gl.DEPTH_TEST); } });
+  const libre = e => !e.target.closest('a,button,input,label,select,textarea'); addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || !J.mapa) return; const q = libre(e) ? busca(e.clientX, e.clientY) : null; sel = q ? J.toca[q] * J.paso : 0; document.body.style.cursor = q && alTocar ? 'pointer' : ''; }, { passive: true }); addEventListener('click', e => { const q = libre(e) && busca(e.clientX, e.clientY); if (q) { alTocar?.(q); M.uno(); } });
+  return { ...M, busca, elige: q => { sel = q ? J.toca[q] * J.paso : 0; M.uno(); } };
+}
+/* CAMBIA ESTO: p.avance va de 0 a 1 al bajar. Cada luz recibe un número o un color [r, g, b]. */
+let prendida = 1; const sube = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+escena(document.getElementById('escena'), { nombre: 'rincon',
+  momento: p => ({ tarde: 1.15 * (1 - sube(.10, .50, p.avance)), noche: .16 + .34 * sube(.25, .6, p.avance), lampara: prendida * 1.5 * sube(.30, .48, p.avance) * (1 - sube(.78, .95, p.avance)) }),
+  camara: p => ({ acerca: p.avance * .32, expo: 1.05 }), alTocar: q => { if (q === 'lampara') prendida = prendida ? 0 : 1; } });
+/* Los textos salen cada uno en su momento y siempre en la zona pareja de la foto. Si bajaran con la página, cruzarían por encima de las cosas. data-cuando="desde hasta", de 0 a 1 */
+{ const ts = [...document.querySelectorAll('[data-cuando]')].map(e => [e, ...e.dataset.cuando.split(' ').map(Number)]), pon = () => { const a = scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight); for (const [e, de, hasta] of ts) { const o = Math.min(1, Math.max(0, Math.min(de ? (a - de) / .05 : 1, hasta < 1 ? (hasta - a) / .05 : 1))); e.style.opacity = o; e.style.visibility = o > .02 ? 'visible' : 'hidden'; e.style.translate = `0 ${(1 - o) * (a < (de + hasta) / 2 ? 14 : -14)}px`; } }; addEventListener('scroll', pon, { passive: true }); addEventListener('resize', pon); pon(); }
+</script></body></html>

@@ -8,7 +8,7 @@ Ocho skills en español para trabajar con agentes de IA sin perder el control de
 
 | Skill | Versión | Qué hace | Cuándo usarla |
 |---|---|---|---|
-| [`developer`](skills/developer/SKILL.md) | 0.2.0 | Desarrolla un cambio de código y lo deja explicado archivo por archivo. Hace commits solo donde el repositorio lo permite. | Un cambio de código, un error, una vulnerabilidad o una PoC |
+| [`developer`](skills/developer/SKILL.md) | 0.3.0 | Desarrolla un cambio de código y lo deja explicado archivo por archivo. Hace commits solo donde el repositorio lo permite. | Un cambio de código, un error, una vulnerabilidad o una PoC |
 | [`po`](skills/po/SKILL.md) | 0.3.0 | Convierte un pedido vago en uno claro, busca si ya está hecho y registra lo acordado con su fuente. | Llega un pedido que no se entiende |
 | [`investigar`](skills/investigar/SKILL.md) | 0.2.0 | Dice si algo va o no va hoy, con lo que está a favor, lo que está en contra y sus fuentes comprobadas. | ¿Vale la pena esta herramienta?, buscar papers, citar |
 | [`tribunal`](skills/tribunal/SKILL.md) | 0.1.0 | Pone a prueba una idea o una decisión cara de deshacer y dice si pasa. | Antes de una decisión que cuesta deshacer |

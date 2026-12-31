@@ -4,7 +4,7 @@ description: Desarrolla un cambio de código y lo deja explicado archivo por arc
 compatibility: El script de alcance pide Python 3.10 o superior, sin paquetes. Necesita ver el repositorio; en un chat sin acceso al código solo sirve para armar el plan.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.3.0"
   responsable: "JuanPescoran"
 ---
 
@@ -76,6 +76,10 @@ Para preguntar: la etiqueta, qué pasa en una frase, archivo y línea, dos o tre
 ## 6. Que lo revise otro
 
 Quien escribió el código defiende su código. Si puedes lanzar un agente aparte, dale solo el pedido, el diff y `references/revisor.md`, sin contarle lo que pensaste. Corrige lo importante y repite, dos vueltas como máximo. Si no puedes, sigue tú esa guía después de releer el diff completo.
+
+**Al terminar una aplicación, o una parte que cobra, acusa o decide por alguien,** lanza además otro agente sobre una copia, con este pedido y nada más: «Revisa las pruebas y agrega las que falten. No cambies el código. Cada error real va con una prueba que hoy falla». No le digas dónde mirar. Reproduce cada error antes de corregirlo.
+
+Si no puedes lanzarlo, es lo primero que dice la entrega: «Falta la revisión de otro agente», con ese pedido listo para copiar. Revisarte tú no lo reemplaza: una aplicación terminada así, con 108 pruebas en verde, todavía tenía 11 errores.
 
 Después corre `python scripts/alcance.py --plan <plan.md> --repo <repo> --antes <antes.json> --entrega <entrega.md>`, con `--base <rama principal>` si ya hiciste commits. Lo que sobre y sea tuyo se revierte; no se agrega al plan.
 

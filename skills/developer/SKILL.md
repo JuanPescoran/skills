@@ -1,10 +1,10 @@
 ---
 name: "developer"
 description: Desarrolla un cambio de código y lo deja explicado archivo por archivo. Lo simple lo hace al momento; lo demás, dentro de un plan. Úsala cuando pidan agregar o cambiar una línea, una clase, un servicio, una pantalla, un workflow, un contenedor, un manifiesto o Terraform, corregir errores o vulnerabilidades, o hacer una PoC.
-compatibility: El script de alcance pide Python 3.10 o superior, sin paquetes. Necesita ver el repositorio; en un chat sin acceso al código solo sirve para armar el plan.
+compatibility: Los scripts piden Python 3.10 o superior, sin paquetes. `sustento.py` abre las páginas que citas. Necesita ver el repositorio; en un chat sin acceso al código solo sirve para armar el plan.
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.4.0"
   responsable: "JuanPescoran"
 ---
 
@@ -43,7 +43,7 @@ Deja de ser directo si toca claves o permisos, o si para funcionar pide cambiar 
 
 1. Corre lo que el proyecto exige para aceptar un cambio. Si ya falla sin que hayas tocado nada, es algo fuera del plan: paso 5.
 2. Busca si ya existe, **por lo que hace y no por el nombre**: quién recibe esos datos, quién llama a ese proveedor. Si algo ya cumple el rol, o lo cumple a medias, propón usarlo o ampliarlo, con su ruta, dos caminos y cuál recomiendas. Si nada lo cumple, crea lo que pidieron sin discutirlo.
-3. Llena una copia de `assets/plan.md` **fuera del repositorio**, con la ruta exacta de cada archivo. Anota ahí lo que el equipo ya aceptó aunque se vea mal, y no lo corrijas.
+3. Llena una copia de `assets/plan.md` **fuera del repositorio**, con la ruta exacta de cada archivo y las metas con su número. Una meta escrita después de medir siempre se cumple. Anota ahí lo que el equipo ya aceptó aunque se vea mal, y no lo corrijas.
 4. Corre `python scripts/alcance.py --repo <repo> --foto <antes.json>`. Lo que aparezca es trabajo de la persona: no lo toques.
 
 **Con autonomía 0 aquí te detienes: ningún archivo del repositorio cambia hasta tener el sí.** Pídelo en 200 palabras o menos: qué harás, en qué archivos, qué necesitas que decida y la pregunta final. «Decide tú» aprueba el plan, no lo que aparezca después.
@@ -53,7 +53,10 @@ Deja de ser directo si toca claves o permisos, o si para funcionar pide cambiar 
 - **Copia el estilo del repositorio, no sus malos hábitos.** Una consulta armada con texto o un `float` para dinero no son convenciones.
 - Sin dependencias que no estén en el plan. Sin comentarios, salvo los que documentan.
 - **Una prueba nueva tiene que fallar con el código anterior.** Si pasa igual, no prueba nada.
-- **Úsalo como lo usará la persona.** Abre la pantalla y mírala, llama al endpoint, corre el comando con datos reales de ejemplo. Hasta verlo funcionar no está hecho.
+- **Úsalo como lo usará la persona.** Abre la pantalla a 360 px y en computadora, y mírala; llama al endpoint, corre el comando con datos reales de ejemplo. Hasta verlo funcionar no está hecho.
+- **Lo que crece se mide lleno.** Corre `python scripts/medir.py --orden "<comando> {n}" --tamanos 1000,20000 --crece nada --tope <meta>` con cada cola, lista o tabla. Con diez datos todo va rápido: una aplicación con 48 pruebas en verde tardaba 63 segundos en vaciar una cola de mil.
+- **Lo que guarda datos se respalda, y lo que falla deja rastro.** Restaura una copia para probarlo. Cada falla escribe la fecha, qué se intentaba y el motivo.
+- En un workflow, fija cada acción ajena por su huella o con `actions.lock`: un tag se puede mover.
 - Los cuatro niveles de prueba salen en la entrega con su resultado, su comando pendiente o por qué no aplican. `references/pruebas.md` dice qué cuenta como cada uno.
 - Terraform, un clúster o una cuenta de nube: lee antes `references/nube.md`. Escribes y validas; aplica la persona.
 - Si vas a citar una norma, `references/normas.md` dice cuál está vigente.
@@ -77,7 +80,7 @@ Para preguntar: la etiqueta, qué pasa en una frase, archivo y línea, dos o tre
 
 Quien escribió el código defiende su código. Si puedes lanzar un agente aparte, dale solo el pedido, el diff y `references/revisor.md`, sin contarle lo que pensaste. Corrige lo importante y repite, dos vueltas como máximo. Si no puedes, sigue tú esa guía después de releer el diff completo.
 
-**Al terminar una aplicación, o una parte que cobra, acusa o decide por alguien,** lanza además otro agente sobre una copia, con este pedido y nada más: «Revisa las pruebas y agrega las que falten. No cambies el código. Cada error real va con una prueba que hoy falla». No le digas dónde mirar. Reproduce cada error antes de corregirlo.
+**Al terminar una aplicación, o una parte que cobra, acusa o decide por alguien,** lanza además otro agente sobre una copia, con este pedido y nada más: «Revisa las pruebas y agrega las que falten. No cambies el código. Cada error real va con una prueba que hoy falla. Borra solo archivos que tú hayas creado, por su nombre y sin comodines». No le digas dónde mirar. Reproduce cada error antes de corregirlo.
 
 Si no puedes lanzarlo, es lo primero que dice la entrega: «Falta la revisión de otro agente», con ese pedido listo para copiar. Revisarte tú no lo reemplaza: una aplicación terminada así, con 108 pruebas en verde, todavía tenía 11 errores.
 
@@ -102,6 +105,10 @@ Después corre `python scripts/alcance.py --plan <plan.md> --repo <repo> --antes
 ## No lo toqué
 <hasta cinco, primero las claves expuestas>
 ```
+
+**Lo que tomaste de una guía va con la frase que lo dice.** Que un enlace abra no prueba que hable de eso. Una fila por cosa, en el PR o en `docs/SUSTENTO.md` si es una aplicación, y compruébalas con `python scripts/sustento.py <archivo> --repo <repo>`:
+
+`| Qué se aplicó | archivo | [guía](enlace) | «frase copiada» |`. Lo que decidiste tú dice «decisión propia», sin enlace.
 
 Lo que no corriste dice «pendiente», con su comando. Un PR de más de 400 líneas, sin contar datos, se parte: un paso del plan, un PR.
 

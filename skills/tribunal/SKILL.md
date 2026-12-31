@@ -10,6 +10,8 @@ metadata:
 
 # Tribunal
 
+> **Retirada el 31-12-2026.** Empató con un prompt de una línea y costaba unas 6 veces más. El resultado está en el [README](../../README.md#retirada-tribunal). La carpeta se queda como registro.
+
 La persona trae una idea y tiene que salir pudiendo decidir. Lo que más le cuesta no es la crítica: es el «olvidé comentarte» que llega cuando ya hay trabajo hecho encima. Por eso lo que falta va primero.
 
 ## Lo que no cambia

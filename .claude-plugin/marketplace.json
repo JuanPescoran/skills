@@ -5,7 +5,7 @@
     "url": "https://github.com/JuanPescoran"
   },
   "metadata": {
-    "description": "Ocho skills en español para trabajar con agentes sin perder el control"
+    "description": "Siete skills en español, y una retirada, para trabajar con agentes sin perder el control"
   },
   "plugins": [
     {
@@ -43,7 +43,7 @@
     },
     {
       "name": "tribunal",
-      "description": "Pone a prueba una idea o una decisión cara de deshacer y dice si pasa.",
+      "description": "Retirada el 31-12-2026: empató con un prompt de una línea y costaba unas 6 veces más. Se queda como registro.",
       "version": "0.1.0",
       "source": "./",
       "strict": false,

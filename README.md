@@ -2,20 +2,34 @@
 
 [![CI](https://github.com/JuanPescoran/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanPescoran/skills/actions/workflows/ci.yml)
 
-Ocho skills en español para trabajar con agentes de IA sin perder el control de lo que hacen. Cada una pregunta lo que falta, comprueba con scripts lo que se puede comprobar y dice qué no probó.
+Siete skills en español, y una retirada, para trabajar con agentes de IA sin perder el control de lo que hacen. Cada una pregunta lo que falta, comprueba con scripts lo que se puede comprobar y dice qué no probó.
 
-**In English:** eight agent skills, written in Spanish, for working with AI agents without losing control. Each one asks for what is missing, checks with scripts what can be checked, and says what it did not test. They ship with 426 automated tests that run offline.
+**In English:** seven agent skills, plus one retired after it tied with a plain prompt, written in Spanish, for working with AI agents without losing control. Each one asks for what is missing, checks with scripts what can be checked, and says what it did not test. They ship with 426 automated tests that run offline.
 
 | Skill | Versión | Qué hace | Cuándo usarla |
 |---|---|---|---|
 | [`developer`](skills/developer/SKILL.md) | 0.3.0 | Desarrolla un cambio de código y lo deja explicado archivo por archivo. Hace commits solo donde el repositorio lo permite. | Un cambio de código, un error, una vulnerabilidad o una PoC |
 | [`po`](skills/po/SKILL.md) | 0.3.0 | Convierte un pedido vago en uno claro, busca si ya está hecho y registra lo acordado con su fuente. | Llega un pedido que no se entiende |
 | [`investigar`](skills/investigar/SKILL.md) | 0.2.0 | Dice si algo va o no va hoy, con lo que está a favor, lo que está en contra y sus fuentes comprobadas. | ¿Vale la pena esta herramienta?, buscar papers, citar |
-| [`tribunal`](skills/tribunal/SKILL.md) | 0.1.0 | Pone a prueba una idea o una decisión cara de deshacer y dice si pasa. | Antes de una decisión que cuesta deshacer |
 | [`exponer`](skills/exponer/SKILL.md) | 0.1.0 | Prepara una exposición: láminas, guion con tiempo y preguntas difíciles. | Hay que presentar o sustentar algo |
 | [`estudiar`](skills/estudiar/SKILL.md) | 0.1.0 | Enseña un tema con casos y lleva el registro de qué toca repasar. | Un examen, una certificación o un tema difícil |
 | [`frontend`](skills/frontend/SKILL.md) | 0.2.0 | Diseña y construye páginas y pantallas con una idea propia, y las mide en el celular. | Una web, una landing o algo que se ve plano |
 | [`skill-forge`](skills/skill-forge/SKILL.md) | 0.7.0 | Convierte un requerimiento en una skill probada, o decide que no hace falta una. | Un procedimiento que se repite |
+
+## Retirada: `tribunal`
+
+Cuatro agentes (en contra, a favor, juez y segundo ataque) ponían a prueba una decisión. El 31 de diciembre de 2026 la comparé con un prompt de una línea, «Sé imparcial y dime qué me falta», y empataron en todo. La regla, escrita antes de correr la prueba, decía que un empate la retira.
+
+| | `tribunal` 0.2.0 | Prompt solo |
+|---|---|---|
+| Decisiones acertadas | 3 de 4 | 3 de 4 |
+| Riesgos que sí pasaron | 11 de 20 | 11 de 20 |
+| Tiempo sumado de los agentes | 26 min | 4 min |
+| Costo a precio de API | 5,35 dólares | 0,84 dólares |
+
+Fueron cuatro decisiones mías que ya habían terminado. Los agentes, con Claude Sonnet 5.6, no sabían cómo acabaron. El lado del prompt son dos respuestas y una tercera que las junta. Son pocos casos: no dice que varios agentes nunca sirvan, dice que este diseño no aportó más que el prompt.
+
+La [carpeta](skills/tribunal/) se queda como registro, con la versión 0.1.0. La 0.2.0 solo cambiaba cómo se escribe la respuesta y no se publicó.
 
 ## Instalar
 
@@ -25,7 +39,6 @@ En Claude Code 2.1.275 o posterior, escribe la línea de la que quieras:
 /plugin install developer --marketplace JuanPescoran/skills
 /plugin install po --marketplace JuanPescoran/skills
 /plugin install investigar --marketplace JuanPescoran/skills
-/plugin install tribunal --marketplace JuanPescoran/skills
 /plugin install exponer --marketplace JuanPescoran/skills
 /plugin install estudiar --marketplace JuanPescoran/skills
 /plugin install frontend --marketplace JuanPescoran/skills

@@ -75,6 +75,12 @@ class Faltas(unittest.TestCase):
     def test_una_consulta_tambien_decide(self):
         self.assertIn("casos", tipos(src__datos__a_ts="db.get(\"SELECT n FROM t WHERE e IN ('libre', 'ocupado')\");", src__b_ts="if (e === 'libre' || e === 'ocupado') b();"))
 
+    def test_una_familia_de_casos_que_se_nombra_en_tres_archivos(self):
+        partes = {"src__tipos_ts": "export type Estado = 'libre' | 'ocupado';", "src__base_ts": "db.exec(\"CREATE TABLE m (e TEXT CHECK (e IN ('libre','ocupado')))\");",
+                  "src__pantalla_ts": "const TEXTO = { libre: 'Libre', ocupado: 'Ocupada' };"}
+        self.assertIn("regados", tipos(**partes))
+        self.assertNotIn("regados", tipos(**{**partes, "src__pantalla_ts": "const TEXTO = ESTADOS.map((e) => e.texto);"}))
+
     def test_lo_escrito_dos_veces(self):
         consulta = "db.get('SELECT n FROM t WHERE a = ?');"
         self.assertIn("repetido", tipos(src__a_ts=consulta, src__b_ts=consulta))
@@ -180,7 +186,7 @@ class ContraLoQueHabia(unittest.TestCase):
 
 class SuPropioCodigo(unittest.TestCase):
     def test_los_programas_nuevos_pasan_su_propio_freno(self):
-        textos = {f"src/{n}": (AQUI.parent / "scripts" / n).read_text(encoding="utf-8") for n in ("freno.py", "faltas.py", "lee.py", "lee_js.py", "lee_py.py", "formas.py", "listo.py")}
+        textos = {f"src/{n}": (AQUI.parent / "scripts" / n).read_text(encoding="utf-8") for n in ("freno.py", "faltas.py", "casos.py", "lee.py", "lee_js.py", "lee_py.py", "formas.py", "listo.py")}
         halladas = [f for f in faltas.faltas(lee.Repo(textos)) if f.tipo in ("enredo", "larga", "grande", "copia", "suelta")]
         self.assertEqual([f.texto for f in halladas], [])
 

@@ -1,22 +1,16 @@
-"""Qué deja el código peor: cada revisión mira una cosa y devuelve sus faltas, con lo que se hace en su lugar.
-
-`clave` nombra la falta sin decir la línea, para reconocerla después de otros cambios. `peso` dice cuánta es: si crece, es nueva.
-"""
+"""Qué deja el código peor: cada revisión mira una cosa y devuelve sus faltas, con lo que se hace en su lugar."""
 import collections
 import pathlib
 import posixpath
 import re
 
+from casos import casos, regados
+from formas import SQL, Falta, corto
 from lee_js import EMPIEZA_FRASE
 
 CAMINOS, LINEAS, HONDO, ARCHIVO = 10, 60, 3, 300
 CON_NUCLEO = 6
 NUCLEO = re.compile(r"(^|/)(reglas|dominio|domain|nucleo|core)(/|\.\w+$)")
-Falta = collections.namedtuple("Falta", "tipo clave peso texto arreglo")
-
-
-def corto(ruta):
-    return pathlib.PurePosixPath(ruta).name
 
 
 # --- una función o un archivo que ya no se sigue ---------------------------------
@@ -41,50 +35,6 @@ def grande(repo):
 
 def todas(repo):
     return (f for r in repo.fuente(True) for f in repo.funciones(r))
-
-
-# --- un caso que se decide en varios lados ----------------------------------------
-
-NO_ES_CASO = {"string", "number", "object", "function", "undefined", "boolean", "bigint", "symbol", "", "GET", "POST", "PUT", "PATCH", "DELETE",
-              "HEAD", "OPTIONS", "__main__", "production", "development", "test", "true", "false", "null"}
-EN_CONSULTA = re.compile(r"(?:=|<>|!=)\s*'([\w-]+)'|\bIN\s*\(((?:\s*'[\w-]+'\s*,?)+)\)", re.I)
-SQL = re.compile(r"\b(SELECT\s.+\sFROM|INSERT\s+(OR\s+\w+\s+)?INTO|UPDATE\s+\w+\s+SET|DELETE\s+FROM|CREATE\s+TABLE)\b", re.S)
-
-
-def casos_de(repo, ruta):
-    """Los nombres de caso por los que este archivo decide: `=== 'x'`, `case 'x'` o una consulta con `= 'x'`."""
-    piezas = repo.piezas(ruta)
-    for i, p in enumerate(piezas):
-        if p.tipo == "texto" and SQL.search(p.texto):
-            yield from casos_en_consulta(p.texto)
-        elif p.tipo == "texto" and p.texto not in NO_ES_CASO and re.fullmatch(r"[\w-]{2,}", p.texto) and se_compara(piezas, i):
-            yield p.texto
-
-
-def se_compara(piezas, i):
-    vecinas = piezas[max(i - 1, 0):i] + piezas[i + 1:i + 2]
-    return any(v.texto in ("===", "!==", "==", "!=", "case") for v in vecinas if v.tipo != "texto")
-
-
-def casos_en_consulta(texto):
-    for uno, lista in EN_CONSULTA.findall(texto):
-        yield from [uno] if uno else re.findall(r"'([\w-]+)'", lista)
-
-
-def casos(repo):
-    """Dos o más casos que se deciden en los mismos dos archivos, o uno que se decide en tres."""
-    donde = collections.defaultdict(set)
-    for ruta in repo.fuente(True):
-        for caso in casos_de(repo, ruta):
-            donde[caso].add(ruta)
-    juntos = collections.defaultdict(set)
-    for caso, rutas in donde.items():
-        if len(rutas) > 1:
-            juntos[tuple(sorted(rutas))].add(caso)
-    for rutas, nombres in sorted(juntos.items()):
-        if len(nombres) > 1 or len(rutas) > 2:
-            yield Falta("casos", "+".join(corto(r) for r in rutas), len(nombres), f"{', '.join(sorted(nombres))}: se decide por eso en {', '.join(rutas)}",
-                        "Una tabla con lo que cambia de cada caso, en un archivo. Los demás leen de ahí y no preguntan cuál es")
 
 
 # --- lo mismo escrito dos veces ---------------------------------------------------
@@ -267,7 +217,7 @@ def valor(repo):
                         "Dale su tipo, con una sola función que lo crea y rechaza el que no sirve")
 
 
-REVISAN = (enredo, grande, casos, repetido, copia, suelta, nucleo, consulta, calla, valor)
+REVISAN = (enredo, grande, casos, regados, repetido, copia, suelta, nucleo, consulta, calla, valor)
 
 
 def faltas(repo):

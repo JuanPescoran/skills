@@ -14,16 +14,9 @@ Licencia, formateador y analizador, y el CI. Parte de `assets/ci-node.yml` o `as
 
 ## 3. Cómo se arma
 
-**Las reglas del negocio viven aparte y no conocen a nadie.** Reciben datos y devuelven una decisión: sin base, sin red, sin pantalla, sin reloj y sin azar. Así se prueban miles de casos en un segundo.
+La forma sale de `references/diseno.md`. En una aplicación, además:
 
-```ts
-// reglas/cupo.ts
-export const decidirEntrada = (dentro: number, cupos: number): 'dentro' | 'espera' => (dentro < cupos ? 'dentro' : 'espera');
-```
-
-Quien la llama cuenta, pregunta y guarda **en la misma transacción**. La base puede tener su propio seguro; la regla no.
-
-Una prueba vigila ese límite, y corre en el CI:
+- **Una prueba vigila que las reglas no importen nada de afuera,** y corre en el CI:
 
 ```ts
 // test/limites.test.ts
@@ -33,10 +26,8 @@ for (const f of readdirSync('src/reglas')) {
 }
 ```
 
-- **Un caso nuevo se agrega en un lugar.** Los estados, tipos o permisos van en una tabla con su nombre, su texto y a cuál pueden pasar. La pantalla, la base y la descarga leen de ahí, y el compilador se queja si falta uno.
-- **Cada cosa se escribe una vez:** límites, rutas, textos y consultas. Si la pantalla y el servidor necesitan el mismo máximo, los dos lo importan. Lo que cambia de una instalación a otra es una variable, se comprueba al arrancar y el error la nombra.
 - **El archivo de arranque solo arma las piezas.** Cada grupo de rutas tiene el suyo.
-- **Lo que llega de afuera se convierte una vez, en la entrada:** un formulario, un archivo o una fila de la base pasan por una función que los comprueba. Decirle al compilador «confía» no comprueba nada.
+- Lo que cambia de una instalación a otra es una variable, se comprueba al arrancar y el error la nombra.
 
 ## 4. Si queda corriendo
 
@@ -55,7 +46,7 @@ Pregúntate a quién deja fuera. Contar los intentos solo por cuenta frena a qui
 ## 6. Antes de decir que está
 
 ```
-python scripts/listo.py <repo> --nucleo <carpeta de las reglas>
+python scripts/listo.py <repo>
 ```
 
-Corrige cada FALTA y decide cada MIRA. Lo que de verdad no toca se descarta en «No aplica» con su motivo; que falte tiempo no es un motivo. El programa ve si algo está, no si está bien: para eso va el paso 6 de la skill, con otro agente.
+Corrige cada FALTA y decide cada MIRA. Lo que de verdad no toca se descarta en «No aplica» con su motivo; que falte tiempo no es un motivo. El programa ve si algo está, no si está bien: para eso va el paso 5 de la skill, con otro agente.

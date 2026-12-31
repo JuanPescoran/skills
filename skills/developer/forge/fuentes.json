@@ -1,156 +1,226 @@
 [
-  {
-    "id": "owasp-top10",
-    "afirmacion": "La edición vigente es la de 2025; A03 es la cadena de suministro y A10, el mal manejo de condiciones excepcionales",
-    "url": "https://owasp.org/Top10/2025/",
-    "tipo": "primaria",
-    "estado": "vigente",
-    "respaldo": "Leída en top10.owasp.org/2025, adonde redirige",
-    "comprobado": "2026-12-28",
-    "revisar": "2027-06-28",
-    "cubre": [
-      "OWASP Top 10"
-    ],
-    "sostiene": "references/normas.md"
-  },
-  {
-    "id": "owasp-asvs",
-    "afirmacion": "La versión estable es la 5.0.0, del 30 de mayo de 2025. Un requisito se cita con su versión, como v5.0.0-1.2.5",
-    "url": "https://owasp.org/www-project-application-security-verification-standard/",
-    "tipo": "primaria",
-    "estado": "vigente",
-    "respaldo": "Leída en asvs.owasp.org, adonde redirige",
-    "comprobado": "2026-12-28",
-    "revisar": "2027-06-28",
-    "cubre": [
-      "OWASP ASVS"
-    ],
-    "sostiene": "references/normas.md"
-  },
-  {
-    "id": "cwe-top25",
-    "afirmacion": "La edición más reciente es la de 2026, en una página actualizada el 16 de diciembre de 2026; CWE-306 pasó del puesto 21 al 4 y CWE-284 del 19 al 5",
-    "url": "https://cwe.mitre.org/top25/",
-    "tipo": "primaria",
-    "estado": "vigente",
-    "respaldo": "La lista de 2026 y sus cambios de puesto, en el mismo sitio",
-    "comprobado": "2026-12-28",
-    "revisar": "2027-06-28",
-    "cubre": [
-      "CWE Top 25"
-    ],
-    "sostiene": "references/normas.md"
-  },
-  {
-    "id": "sonar-way",
-    "afirmacion": "La puerta Sonar way pide cero problemas nuevos, 80 % de cobertura y 3 % de duplicación como máximo en el código nuevo; no cuenta cobertura ni duplicación con menos de 20 líneas. Los security hotspots se están retirando",
-    "url": "https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates.md",
-    "tipo": "primaria",
-    "estado": "vigente",
-    "respaldo": "La misma página de la edición Community y la de la versión 2025.3",
-    "comprobado": "2026-12-28",
-    "revisar": "2027-03-28",
-    "cubre": [
-      "SonarQube"
-    ],
-    "sostiene": "references/normas.md"
-  },
-  {
-    "id": "iso-25010",
-    "afirmacion": "La edición vigente es la segunda, de noviembre de 2023, con nueve características de calidad",
-    "url": "https://www.iso.org/standard/78176.html",
-    "tipo": "primaria",
-    "estado": "vigente",
-    "respaldo": "Sonar explica las nueve características en su biblioteca; BSI confirma que la de 2011 está retirada",
-    "comprobado": "2026-12-28",
-    "revisar": "2027-12-28",
-    "cubre": [
-      "ISO/IEC 25010"
-    ],
-    "sostiene": "references/normas.md"
-  },
-  {
-    "id": "iso-27002",
-    "afirmacion": "La edición vigente es la tercera, de febrero de 2022; reemplaza a la de 2013",
-    "url": "https://www.iso.org/standard/75652.html",
-    "tipo": "primaria",
-    "estado": "vigente",
-    "respaldo": "Los controles 8.28 y 8.29 salen de fuentes secundarias que coinciden: el texto de la norma es de pago",
-    "comprobado": "2026-12-28",
-    "revisar": "2027-12-28",
-    "cubre": [
-      "ISO/IEC 27002"
-    ],
-    "sostiene": "references/normas.md"
-  },
-  {
-    "id": "nist-ssdf",
-    "afirmacion": "La versión 1.1 es la final, de febrero de 2022; la 1.2 es un borrador del 17 de diciembre de 2025",
-    "url": "https://csrc.nist.gov/projects/ssdf/publications",
-    "tipo": "primaria",
-    "estado": "vigente",
-    "respaldo": "csrc.nist.gov, página del borrador SP 800-218 Rev. 1",
-    "comprobado": "2026-12-28",
-    "revisar": "2027-03-28",
-    "cubre": [
-      "NIST SSDF"
-    ],
-    "sostiene": "references/normas.md"
-  },
-  {
-    "id": "k8s-versiones",
-    "afirmacion": "La más reciente es la 1.38, del 16 de diciembre de 2026; la 1.35 termina su soporte el 28 de febrero de 2027",
-    "url": "https://kubernetes.io/releases/",
-    "tipo": "primaria",
-    "estado": "vigente",
-    "respaldo": "El calendario de parches del mismo sitio",
-    "comprobado": "2026-12-28",
-    "revisar": "2027-03-28",
-    "cubre": [
-      "Kubernetes"
-    ],
-    "sostiene": "references/normas.md"
-  },
-  {
-    "id": "gha-lockfile",
-    "afirmacion": "Desde el 28 de octubre de 2026, actions.lock fija el commit de cada acción y de sus dependencias; no dice si el commit es seguro",
-    "url": "https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/",
-    "tipo": "primaria",
-    "estado": "vigente",
-    "respaldo": "docs.github.com, secure-use: lo llama la protección más fuerte y dice que reemplaza al SHA donde se adopta",
-    "comprobado": "2026-12-28",
-    "revisar": "2027-03-28",
-    "cubre": [
-      "GitHub Actions"
-    ],
-    "sostiene": "references/normas.md"
-  },
-  {
-    "id": "gha-checkout",
-    "afirmacion": "Desde el 18 de junio (v7) y el 20 de julio de 2026 (v4 en adelante), actions/checkout no trae código de un fork en pull_request_target ni en workflow_run iniciado por un PR",
-    "url": "https://github.blog/changelog/2026-06-18-safer-pull_request_target-defaults-for-github-actions-checkout/",
-    "tipo": "primaria",
-    "estado": "vigente",
-    "respaldo": "docs.github.com, securely-using-pull_request_target, describe allow-unsafe-pr-checkout; la fecha del cambio en versiones anteriores sale de varias fuentes secundarias que coinciden",
-    "comprobado": "2026-12-28",
-    "revisar": "2027-03-28",
-    "cubre": [
-      "GitHub Actions"
-    ],
-    "sostiene": "references/normas.md"
-  },
-  {
-    "id": "gha-prt",
-    "afirmacion": "Desde el 2 de diciembre de 2026, pull_request_target está bloqueado por defecto en repositorios públicos; no en privados, internos ni Enterprise Server",
-    "url": "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/",
-    "tipo": "primaria",
-    "estado": "vigente",
-    "respaldo": "docs.github.com, securely-using-pull_request_target",
-    "comprobado": "2026-12-28",
-    "revisar": "2027-03-28",
-    "cubre": [
-      "GitHub Actions"
-    ],
-    "sostiene": "references/normas.md"
-  }
+ {
+  "id": "owasp-top10",
+  "afirmacion": "La edición vigente es la de 2025; A03 es la cadena de suministro y A10, el mal manejo de condiciones excepcionales",
+  "url": "https://owasp.org/Top10/2025/",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "Leída en top10.owasp.org/2025, adonde redirige",
+  "comprobado": "2026-12-28",
+  "revisar": "2027-06-28",
+  "cubre": [
+   "OWASP Top 10"
+  ],
+  "sostiene": "references/normas.md"
+ },
+ {
+  "id": "owasp-asvs",
+  "afirmacion": "La versión estable es la 5.0.0, del 30 de mayo de 2025. Un requisito se cita con su versión, como v5.0.0-1.2.5",
+  "url": "https://owasp.org/www-project-application-security-verification-standard/",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "Leída en asvs.owasp.org, adonde redirige",
+  "comprobado": "2026-12-28",
+  "revisar": "2027-06-28",
+  "cubre": [
+   "OWASP ASVS"
+  ],
+  "sostiene": "references/normas.md"
+ },
+ {
+  "id": "cwe-top25",
+  "afirmacion": "La edición más reciente es la de 2026, en una página actualizada el 16 de diciembre de 2026; CWE-306 pasó del puesto 21 al 4 y CWE-284 del 19 al 5",
+  "url": "https://cwe.mitre.org/top25/",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "La lista de 2026 y sus cambios de puesto, en el mismo sitio",
+  "comprobado": "2026-12-28",
+  "revisar": "2027-06-28",
+  "cubre": [
+   "CWE Top 25"
+  ],
+  "sostiene": "references/normas.md"
+ },
+ {
+  "id": "sonar-way",
+  "afirmacion": "La puerta Sonar way pide cero problemas nuevos, 80 % de cobertura y 3 % de duplicación como máximo en el código nuevo; no cuenta cobertura ni duplicación con menos de 20 líneas. Los security hotspots se están retirando",
+  "url": "https://docs.sonarsource.com/sonarqube-server/quality-standards-administration/managing-quality-gates/introduction-to-quality-gates.md",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "La misma página de la edición Community y la de la versión 2025.3",
+  "comprobado": "2026-12-28",
+  "revisar": "2027-03-28",
+  "cubre": [
+   "SonarQube"
+  ],
+  "sostiene": "references/normas.md"
+ },
+ {
+  "id": "iso-25010",
+  "afirmacion": "La edición vigente es la segunda, de noviembre de 2023, con nueve características de calidad",
+  "url": "https://www.iso.org/standard/78176.html",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "Sonar explica las nueve características en su biblioteca; BSI confirma que la de 2011 está retirada",
+  "comprobado": "2026-12-28",
+  "revisar": "2027-12-28",
+  "cubre": [
+   "ISO/IEC 25010"
+  ],
+  "sostiene": "references/normas.md"
+ },
+ {
+  "id": "iso-27002",
+  "afirmacion": "La edición vigente es la tercera, de febrero de 2022; reemplaza a la de 2013",
+  "url": "https://www.iso.org/standard/75652.html",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "Los controles 8.28 y 8.29 salen de fuentes secundarias que coinciden: el texto de la norma es de pago",
+  "comprobado": "2026-12-28",
+  "revisar": "2027-12-28",
+  "cubre": [
+   "ISO/IEC 27002"
+  ],
+  "sostiene": "references/normas.md"
+ },
+ {
+  "id": "nist-ssdf",
+  "afirmacion": "La versión 1.1 es la final, de febrero de 2022; la 1.2 es un borrador del 17 de diciembre de 2025",
+  "url": "https://csrc.nist.gov/projects/ssdf/publications",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "csrc.nist.gov, página del borrador SP 800-218 Rev. 1",
+  "comprobado": "2026-12-28",
+  "revisar": "2027-03-28",
+  "cubre": [
+   "NIST SSDF"
+  ],
+  "sostiene": "references/normas.md"
+ },
+ {
+  "id": "k8s-versiones",
+  "afirmacion": "La más reciente es la 1.38, del 16 de diciembre de 2026; la 1.35 termina su soporte el 28 de febrero de 2027",
+  "url": "https://kubernetes.io/releases/",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "El calendario de parches del mismo sitio",
+  "comprobado": "2026-12-28",
+  "revisar": "2027-03-28",
+  "cubre": [
+   "Kubernetes"
+  ],
+  "sostiene": "references/normas.md"
+ },
+ {
+  "id": "gha-lockfile",
+  "afirmacion": "Desde el 28 de octubre de 2026, actions.lock fija el commit de cada acción y de sus dependencias; no dice si el commit es seguro",
+  "url": "https://github.blog/changelog/2026-10-28-github-actions-workflow-lockfiles-are-generally-available/",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "docs.github.com, secure-use: lo llama la protección más fuerte y dice que reemplaza al SHA donde se adopta",
+  "comprobado": "2026-12-28",
+  "revisar": "2027-03-28",
+  "cubre": [
+   "GitHub Actions"
+  ],
+  "sostiene": "references/normas.md"
+ },
+ {
+  "id": "gha-checkout",
+  "afirmacion": "Desde el 18 de junio (v7) y el 20 de julio de 2026 (v4 en adelante), actions/checkout no trae código de un fork en pull_request_target ni en workflow_run iniciado por un PR",
+  "url": "https://github.blog/changelog/2026-06-18-safer-pull_request_target-defaults-for-github-actions-checkout/",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "docs.github.com, securely-using-pull_request_target, describe allow-unsafe-pr-checkout; la fecha del cambio en versiones anteriores sale de varias fuentes secundarias que coinciden",
+  "comprobado": "2026-12-28",
+  "revisar": "2027-03-28",
+  "cubre": [
+   "GitHub Actions"
+  ],
+  "sostiene": "references/normas.md"
+ },
+ {
+  "id": "gha-prt",
+  "afirmacion": "Desde el 2 de diciembre de 2026, pull_request_target está bloqueado por defecto en repositorios públicos; no en privados, internos ni Enterprise Server",
+  "url": "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "docs.github.com, securely-using-pull_request_target",
+  "comprobado": "2026-12-28",
+  "revisar": "2027-03-28",
+  "cubre": [
+   "GitHub Actions"
+  ],
+  "sostiene": "references/normas.md"
+ },
+ {
+  "id": "calidad-con-mismo-gasto",
+  "afirmacion": "Con el mismo gasto, varios intentos y un analizador que elige empatan o ganan a instrucciones, plan, autocorrección y revisor en 13 a 16 de 16 comparaciones; las instrucciones de calidad solas casi no cambian la complejidad",
+  "url": "https://arxiv.org/html/2610.38977v1",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "Leída en parte, con un asistente que resume",
+  "comprobado": "2026-12-31",
+  "revisar": "2027-06-30",
+  "cubre": [
+   "Calidad del código de un agente"
+  ],
+  "sostiene": "references/diseno.md"
+ },
+ {
+  "id": "reglas-del-proyecto",
+  "afirmacion": "Con las reglas de cada proyecto revisadas por un programa de afuera, Sonnet 5.5 corrige 90 % en vez de 46 %; nueve analizadores generales ven 8 de 31 fallas",
+  "url": "https://arxiv.org/pdf/2611.29162",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "El autor trabaja en la empresa que vende el programa",
+  "comprobado": "2026-12-31",
+  "revisar": "2027-06-30",
+  "cubre": [
+   "Comprobar en vez de aconsejar"
+  ],
+  "sostiene": "scripts/faltas.py"
+ },
+ {
+  "id": "se-dania-al-crecer",
+  "afirmacion": "El código de un agente se enreda en 77 % de los casos cuando crece en varios pedidos; pedir calidad mejora el inicio y no frena la caída",
+  "url": "https://arxiv.org/pdf/2603.24755",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "SlopCodeBench, 15 agentes, solo Python",
+  "comprobado": "2026-12-31",
+  "revisar": "2027-06-30",
+  "cubre": [
+   "Código que crece"
+  ],
+  "sostiene": "SKILL.md"
+ },
+ {
+  "id": "lista-de-funciones",
+  "afirmacion": "Darle al agente la lista de funciones que ya existen sube el reúso de 30 % a 67,8 %; darle el código entero no ayuda",
+  "url": "https://arxiv.org/html/2609.35357v1",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "RepoReuse",
+  "comprobado": "2026-12-31",
+  "revisar": "2027-06-30",
+  "cubre": [
+   "Código repetido"
+  ],
+  "sostiene": "scripts/freno.py"
+ },
+ {
+  "id": "contrato-callado",
+  "afirmacion": "Lo que explica que cueste más construir sobre código de un agente son los cambios callados en lo que una función recibe y en el error que da, no su complejidad",
+  "url": "https://arxiv.org/html/2606.21804v1",
+  "tipo": "primaria",
+  "estado": "vigente",
+  "respaldo": "Leída en parte, con un asistente que resume",
+  "comprobado": "2026-12-31",
+  "revisar": "2027-06-30",
+  "cubre": [
+   "Código que crece"
+  ],
+  "sostiene": "references/diseno.md"
+ }
 ]

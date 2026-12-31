@@ -9,6 +9,16 @@ Estado: por aprobar
 | Práctica | Fuente | Qué cambia aquí | ¿Choca con el equipo? |
 |---|---|---|---|
 
+## Metas
+
+| Qué | Número | De dónde sale | Cómo se mide |
+|---|---|---|---|
+| <lo que la persona va a esperar mirando> | <segundos, con cuántos datos> | <la persona, una guía o «propuesta mía»> | <comando> |
+
+## Por qué así
+
+<Cómo se arma, qué otra forma descartaste y por qué, y qué se rompe primero con diez veces más datos. Una frase por cosa>
+
 ## Archivos
 
 - `ruta/exacta.py`: <qué cambia>

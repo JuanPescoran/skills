@@ -10,8 +10,8 @@
   "plugins": [
     {
       "name": "developer",
-      "description": "Desarrolla un cambio de código y lo deja explicado archivo por archivo. Hace commits solo donde el repositorio lo permite.",
-      "version": "0.2.0",
+      "description": "Desarrolla un cambio de código, o una aplicación desde cero, la hace crecer sin que se enrede y la deja explicada archivo por archivo. Hace commits solo donde el repositorio lo permite.",
+      "version": "0.6.0",
       "source": "./",
       "strict": false,
       "license": "MIT",

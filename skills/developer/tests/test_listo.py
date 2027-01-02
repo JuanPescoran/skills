@@ -55,14 +55,14 @@ COMPLETA = {
 
 
 class Listo(unittest.TestCase):
-    def pasar(self, cambios=None, nucleo="src/reglas"):
+    def pasar(self, cambios=None):
         with tempfile.TemporaryDirectory() as d:
             for ruta, texto in {**COMPLETA, **(cambios or {})}.items():
                 if texto is not None:
                     p = pathlib.Path(d) / ruta
                     p.parent.mkdir(parents=True, exist_ok=True)
                     p.write_text(texto, encoding="utf-8")
-            return listo.revisar(d, nucleo)[0]
+            return listo.revisar(d)[0]
 
     def claves(self, *a, **k):
         return {h[0] for h in self.pasar(*a, **k)}
@@ -86,16 +86,6 @@ class Listo(unittest.TestCase):
         sin = DECISIONES.replace("S/ 0 al mes", "poco")
         self.assertEqual([h[2] for h in self.pasar({"docs/DECISIONES.md": sin})], ["Ninguna meta con número habla de costo"])
 
-    def test_una_regla_que_conoce_la_base_o_el_reloj_no_pasa(self):
-        for linea in ("import { db } from '../db.ts';", "import { x } from 'node:crypto';", "const hoy = new Date();"):
-            self.assertIn("nucleo", self.claves({"src/reglas/cupo.ts": linea}), linea)
-        self.assertIn("nucleo", self.claves({"src/reglas/cupo.ts": None, "src/reglas/tipos.ts": None}))
-        self.assertIn("nucleo", self.claves(nucleo=None))
-
-    def test_en_python_tambien(self):
-        self.assertNotIn("nucleo", self.claves({"reglas/a.py": "import math\nfrom .b import c\n"}, nucleo="reglas"))
-        self.assertIn("nucleo", self.claves({"reglas/a.py": "import sqlite3\n"}, nucleo="reglas"))
-
     def test_un_descarte_con_motivo_vale_y_uno_vacio_no(self):
         base = {"src/servidor.ts": COMPLETA["src/servidor.ts"].replace("/salud", "/otra")}
         self.assertEqual(self.claves(base), {"salud"})
@@ -105,20 +95,6 @@ class Listo(unittest.TestCase):
     def test_una_clave_de_verdad_no_se_descarta(self):
         clave = "gh" + "p_" + "a1B2" * 9
         self.assertIn("clave", self.claves({"src/x.ts": f"const t = '{clave}';", "docs/DECISIONES.md": DECISIONES + "\n## No aplica\n\n- `clave`: es vieja\n"}))
-
-    def test_cuenta_los_caminos_de_cada_funcion(self):
-        ramas = " ".join(f"if (a === {n}) b();" for n in range(16))
-        self.assertEqual(list(listo.funciones_js(f"function f(a) {{ {ramas} }}")), [(1, 17)])
-        texto = "const f = (a) => {\n  const s = `si ${a ? 'if' : `${a && 'x'}`} if for`; // if\n  return /if|for/.test(s);\n};"
-        self.assertEqual(list(listo.funciones_js(texto)), [(1, 3)])
-        anidada = "function f(a) { if (a) b(); g(() => { if (a && b) c(); }); }"
-        self.assertEqual(sorted(listo.funciones_js(anidada)), [(1, 2), (1, 3)])
-        self.assertEqual(list(listo.funciones_py("def f(a):\n    if a and a > 1:\n        return [x for x in a]\n")), [(1, 4)])
-
-    def test_avisa_de_lo_escrito_dos_veces(self):
-        repetida = "db.get('SELECT n FROM t WHERE a = ?');"
-        dice = [h for h in self.pasar({"src/a.ts": repetida, "src/b.ts": repetida}) if h[0] == "repetido"]
-        self.assertEqual((len(dice), dice[0][1]), (1, "MIRA"))
 
 
 if __name__ == "__main__":

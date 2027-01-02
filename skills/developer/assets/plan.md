@@ -17,7 +17,12 @@ Estado: por aprobar
 
 ## Por qué así
 
-<Cómo se arma, qué otra forma descartaste y por qué, y qué se rompe primero con diez veces más datos. Una frase por cosa>
+| Forma | Qué piezas y qué sabe cada una | Si luego piden <uno> | Si luego piden <otro> |
+|---|---|---|---|
+| Elegida | | <archivos que toca> | |
+| Descartada | | | |
+
+<Qué se rompe primero con diez veces más datos. Una frase>
 
 ## Archivos
 

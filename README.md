@@ -8,7 +8,7 @@ Siete skills en español, y una retirada, para trabajar con agentes de IA sin pe
 
 | Skill | Versión | Qué hace | Cuándo usarla |
 |---|---|---|---|
-| [`developer`](skills/developer/SKILL.md) | 0.5.0 | Desarrolla un cambio de código, o una aplicación desde cero, y lo deja explicado archivo por archivo. Hace commits solo donde el repositorio lo permite. | Un cambio de código, un error, una vulnerabilidad o una PoC |
+| [`developer`](skills/developer/SKILL.md) | 0.6.0 | Desarrolla un cambio de código, o una aplicación desde cero, la hace crecer sin que se enrede y la deja explicada archivo por archivo. Hace commits solo donde el repositorio lo permite. | Un cambio de código, un error, una vulnerabilidad o una PoC |
 | [`po`](skills/po/SKILL.md) | 0.3.0 | Convierte un pedido vago en uno claro, busca si ya está hecho y registra lo acordado con su fuente. | Llega un pedido que no se entiende |
 | [`investigar`](skills/investigar/SKILL.md) | 0.2.0 | Dice si algo va o no va hoy, con lo que está a favor, lo que está en contra y sus fuentes comprobadas. | ¿Vale la pena esta herramienta?, buscar papers, citar |
 | [`exponer`](skills/exponer/SKILL.md) | 0.1.0 | Prepara una exposición: láminas, guion con tiempo y preguntas difíciles. | Hay que presentar o sustentar algo |

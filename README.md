@@ -2,9 +2,9 @@
 
 [![CI](https://github.com/JuanPescoran/skills/actions/workflows/ci.yml/badge.svg)](https://github.com/JuanPescoran/skills/actions/workflows/ci.yml)
 
-Siete skills en español, y una retirada, para trabajar con agentes de IA sin perder el control de lo que hacen. Cada una pregunta lo que falta, comprueba con scripts lo que se puede comprobar y dice qué no probó.
+Seis skills en español, y dos retiradas, para trabajar con agentes de IA sin perder el control de lo que hacen. Cada una pregunta lo que falta, comprueba con scripts lo que se puede comprobar y dice qué no probó.
 
-**In English:** seven agent skills, plus one retired after it tied with a plain prompt, written in Spanish, for working with AI agents without losing control. Each one asks for what is missing, checks with scripts what can be checked, and says what it did not test. They ship with 426 automated tests that run offline.
+**In English:** six agent skills, plus two retired after they tied with a plain prompt, written in Spanish, for working with AI agents without losing control. Each one asks for what is missing, checks with scripts what can be checked, and says what it did not test. They ship with 426 automated tests that run offline.
 
 | Skill | Versión | Qué hace | Cuándo usarla |
 |---|---|---|---|
@@ -14,7 +14,6 @@ Siete skills en español, y una retirada, para trabajar con agentes de IA sin pe
 | [`exponer`](skills/exponer/SKILL.md) | 0.1.0 | Prepara una exposición: láminas, guion con tiempo y preguntas difíciles. | Hay que presentar o sustentar algo |
 | [`estudiar`](skills/estudiar/SKILL.md) | 0.1.0 | Enseña un tema con casos y lleva el registro de qué toca repasar. | Un examen, una certificación o un tema difícil |
 | [`frontend`](skills/frontend/SKILL.md) | 0.2.0 | Diseña y construye páginas y pantallas con una idea propia, y las mide en el celular. | Una web, una landing o algo que se ve plano |
-| [`skill-forge`](skills/skill-forge/SKILL.md) | 0.7.0 | Convierte un requerimiento en una skill probada, o decide que no hace falta una. | Un procedimiento que se repite |
 
 ## Retirada: `tribunal`
 
@@ -31,6 +30,14 @@ Fueron cuatro decisiones mías que ya habían terminado. Los agentes, con Claude
 
 La [carpeta](skills/tribunal/) se queda como registro, con la versión 0.1.0. La 0.2.0 solo cambiaba cómo se escribe la respuesta y no se publicó.
 
+## Retirada: `skill-forge`
+
+Convertía un requerimiento en una skill probada. El 31 de diciembre de 2026 comparé lo que salía de ella con un pedido de 60 palabras escrito por otro agente, en cuatro casos y con dos skills hechas por lado: 57,6 contra 57,3 de 100. Hacer cada skill costaba unas 80 veces más que escribir el pedido. La regla pedía 5 puntos de ventaja.
+
+Después probé si servía para armar jueces, que son las preguntas con las que se revisa un trabajo. En una página con 12 fallas puestas a propósito, sus jueces encontraron 7 y 6; los de un pedido corto, 7 y 8.
+
+Las pruebas se hicieron con las versiones 0.8.1 y 0.9.0, que no se publicaron. La [carpeta](skills/skill-forge/) se queda como registro, con la 0.7.0.
+
 ## Instalar
 
 En Claude Code 2.1.275 o posterior, escribe la línea de la que quieras:
@@ -42,7 +49,6 @@ En Claude Code 2.1.275 o posterior, escribe la línea de la que quieras:
 /plugin install exponer --marketplace JuanPescoran/skills
 /plugin install estudiar --marketplace JuanPescoran/skills
 /plugin install frontend --marketplace JuanPescoran/skills
-/plugin install skill-forge --marketplace JuanPescoran/skills
 ```
 
 En la aplicación de Claude, comprime la carpeta de una skill, por ejemplo `skills/developer`, y súbela desde la configuración de skills. Tu plan o tu empresa tienen que permitirlo.

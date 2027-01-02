@@ -9,6 +9,8 @@ metadata:
 
 # Skill forge
 
+> **Retirada el 01-01-2027.** Empató con un pedido de 60 palabras y costaba unas 80 veces más. El resultado está en el [README](../../README.md#retirada-skill-forge). La carpeta se queda como registro.
+
 El objetivo es que, al terminar, un agente haga mejor una tarea concreta y se pueda demostrar. Una carpeta con buen formato que no mejora nada es un fracaso, y concluir que no hace falta una skill es un buen resultado.
 
 La razón de casi todo lo que sigue: una skill ayuda cuando lleva conocimiento que el modelo no tiene. Ese conocimiento está en la persona, en sus casos reales y en sus documentos. Una skill escrita solo con lo que tú ya sabes suele empeorar el resultado. La otra mitad está en quien hace ese trabajo muy bien, y se investiga siempre.
